@@ -25,7 +25,7 @@ import {
   ProductVariantItem,
   SECTION_VARIANTS_MAP,
 } from '@/data/sectionVariants';
-import { appendUtm, getMakerStats, trackMakerClick } from '@/utils/analytics';
+import { appendUtm, getMakerStats, trackLeadSubmit, trackMakerClick } from '@/utils/analytics';
 import { extractPhoneDigits, SITE_EMAIL } from '@/lib/siteConfig';
 import {
   CatalogCityCount,
@@ -198,6 +198,7 @@ export default function ChocoModalsAndDrawers({
         return;
       }
       setTenderSubmitted(true);
+      trackLeadSubmit('tender', { city: tenderCity, category: tenderCategory });
       setTenderDate('');
       setTenderDesc('');
       setTenderContact('');
@@ -245,6 +246,7 @@ export default function ChocoModalsAndDrawers({
         return;
       }
       setMakerSubmitted(true);
+      trackLeadSubmit('add_maker', { category: selectedPlanForModal });
       setMakerBrandName('');
       setMakerLink('');
       setMakerContact('');

@@ -4,6 +4,7 @@ import './globals.css';
 import { SITE_NAME, SITE_URL } from '@/lib/siteConfig';
 import { MAKERS } from '@/data/chocolateData';
 import { generateGlobalEntityGraph } from '@/utils/seoSchema';
+import GoogleAnalytics from '@/components/GoogleAnalytics';
 
 const inter = Inter({
   subsets: ['latin', 'cyrillic'],
@@ -108,6 +109,7 @@ export default function RootLayout({
           Перейти до основного змісту
         </a>
         {children}
+        <GoogleAnalytics />
       </body>
     </html>
   );

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { SITE_EMAIL } from '@/lib/siteConfig';
+import { trackLeadSubmit } from '@/utils/analytics';
 
 export default function ForMakersAuditForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -43,6 +44,7 @@ export default function ForMakersAuditForm() {
         return;
       }
       setSubmitted(true);
+      trackLeadSubmit('maker_audit', { city, category });
     } catch {
       setError('Помилка з’єднання. Перевірте інтернет або напишіть на пошту редакції.');
     } finally {

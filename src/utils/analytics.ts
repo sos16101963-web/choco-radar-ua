@@ -1,5 +1,12 @@
 'use client';
 
+declare global {
+  interface Window {
+    gtag?: (...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  }
+}
+
 // Real-time analytics tracker and persistent storage for genuine buyer clicks & referrals
 export interface ClickEvent {
   makerId: string;
@@ -8,6 +15,13 @@ export interface ClickEvent {
   category?: string;
   city?: string;
 }
+
+const GA_EVENT_MAP: Record<ClickEvent['type'], string> = {
+  website: 'maker_website_click',
+  instagram: 'maker_instagram_click',
+  phone: 'maker_phone_click',
+  modal_view: 'maker_modal_view',
+};
 
 export interface MakerStats {
   websiteClicks: number;
@@ -71,6 +85,42 @@ export function trackMakerClick(
   } catch {
     // Non-blocking
   }
+
+  // Forward event to Google Analytics 4 with beacon transport so external links never drop events
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', GA_EVENT_MAP[type], {
+        maker_id: makerId,
+        click_type: type,
+        category: extra?.category || 'all',
+        city: extra?.city || 'unknown',
+        page_path: window.location.pathname,
+        transport_type: 'beacon',
+      });
+    }
+  } catch {
+    // Non-blocking
+  }
+}
+
+export function trackLeadSubmit(
+  formType: 'tender' | 'add_maker' | 'maker_audit',
+  extra?: { city?: string; category?: string }
+) {
+  if (typeof window === 'undefined') return;
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'generate_lead', {
+        form_type: formType,
+        city: extra?.city || 'unknown',
+        category: extra?.category || 'all',
+        page_path: window.location.pathname,
+        transport_type: 'beacon',
+      });
+    }
+  } catch {
+    // Non-blocking
+  }
 }
 
 // Pure 100% genuine stats: starts strictly at 0 and increments ONLY when a real user performs an action
@@ -119,12 +169,12 @@ export function appendUtm(url: string, makerId: string): string {
     if (!u.searchParams.has('utm_source')) {
       u.searchParams.set('utm_source', 'crafohab');
       u.searchParams.set('utm_medium', 'referral');
-      u.searchParams.set('utm_campaign', 'catalog_2027');
+      u.searchParams.set('utm_campaign', 'catalog');
       u.searchParams.set('utm_content', makerId);
     }
     return u.toString();
   } catch {
     const glue = url.includes('?') ? '&' : '?';
-    return `${url}${glue}utm_source=crafohab&utm_medium=referral&utm_campaign=catalog_2027&utm_content=${makerId}`;
+    return `${url}${glue}utm_source=crafohab&utm_medium=referral&utm_campaign=catalog&utm_content=${makerId}`;
   }
 }
