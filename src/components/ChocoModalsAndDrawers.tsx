@@ -852,7 +852,7 @@ export default function ChocoModalsAndDrawers({
                     <a
                       href={`viber://chat?number=%2B${modalPhone}`}
                       onClick={() =>
-                        trackMakerClick(activeMakerModal.id, 'phone', {
+                        trackMakerClick(activeMakerModal.id, 'viber', {
                           category: activeMakerModal.mainCategory,
                           city: activeMakerModal.city,
                         })
@@ -865,7 +865,7 @@ export default function ChocoModalsAndDrawers({
                     <a
                       href={`https://t.me/+${modalPhone}`}
                       onClick={() =>
-                        trackMakerClick(activeMakerModal.id, 'phone', {
+                        trackMakerClick(activeMakerModal.id, 'telegram', {
                           category: activeMakerModal.mainCategory,
                           city: activeMakerModal.city,
                         })
@@ -1793,7 +1793,7 @@ export default function ChocoModalsAndDrawers({
                                     <a
                                       href={`viber://chat?number=%2B${phoneNum}`}
                                       onClick={() =>
-                                        trackMakerClick(maker.id, 'phone', {
+                                        trackMakerClick(maker.id, 'viber', {
                                           category: maker.mainCategory,
                                           city: maker.city,
                                         })
@@ -1805,7 +1805,7 @@ export default function ChocoModalsAndDrawers({
                                     <a
                                       href={`https://t.me/+${phoneNum}`}
                                       onClick={() =>
-                                        trackMakerClick(maker.id, 'phone', {
+                                        trackMakerClick(maker.id, 'telegram', {
                                           category: maker.mainCategory,
                                           city: maker.city,
                                         })
@@ -1943,12 +1943,24 @@ export default function ChocoModalsAndDrawers({
                                           <div className="flex flex-wrap gap-1">
                                             <a
                                               href={`viber://chat?number=%2B${pDigits}`}
+                                              onClick={() =>
+                                                trackMakerClick(m.id, 'viber', {
+                                                  category: m.mainCategory,
+                                                  city: m.city,
+                                                })
+                                              }
                                               className="rounded-full px-2 py-0.5 text-[10px] font-bold bg-[#7360f2]/15 text-[#5e35b1] dark:text-[#c4b5fd]"
                                             >
                                               Viber
                                             </a>
                                             <a
                                               href={`https://t.me/+${pDigits}`}
+                                              onClick={() =>
+                                                trackMakerClick(m.id, 'telegram', {
+                                                  category: m.mainCategory,
+                                                  city: m.city,
+                                                })
+                                              }
                                               target="_blank"
                                               rel="noopener noreferrer"
                                               className="rounded-full px-2 py-0.5 text-[10px] font-bold bg-[#229ed9]/15 text-[#0088cc] dark:text-[#7dd3fc]"

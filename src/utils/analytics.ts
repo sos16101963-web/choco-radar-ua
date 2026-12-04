@@ -8,17 +8,21 @@ declare global {
 }
 
 // Real-time analytics tracker and persistent storage for genuine buyer clicks & referrals
+export type MakerClickType = 'website' | 'instagram' | 'telegram' | 'viber' | 'phone' | 'modal_view';
+
 export interface ClickEvent {
   makerId: string;
-  type: 'website' | 'instagram' | 'phone' | 'modal_view';
+  type: MakerClickType;
   timestamp: number;
   category?: string;
   city?: string;
 }
 
-const GA_EVENT_MAP: Record<ClickEvent['type'], string> = {
+const GA_EVENT_MAP: Record<MakerClickType, string> = {
   website: 'maker_website_click',
   instagram: 'maker_instagram_click',
+  telegram: 'maker_telegram_click',
+  viber: 'maker_viber_click',
   phone: 'maker_phone_click',
   modal_view: 'maker_modal_view',
 };
@@ -48,7 +52,7 @@ export function getStoredClicks(): ClickEvent[] {
 // Track genuine click: persists to localStorage and fires asynchronous API call to /api/analytics
 export function trackMakerClick(
   makerId: string,
-  type: 'website' | 'instagram' | 'phone' | 'modal_view',
+  type: MakerClickType,
   extra?: { category?: string; city?: string }
 ) {
   if (typeof window === 'undefined') return;
@@ -135,7 +139,7 @@ export function getMakerStats(makerId: string): MakerStats {
   events.forEach((ev) => {
     if (ev.type === 'website') websiteClicks++;
     else if (ev.type === 'instagram') instagramClicks++;
-    else if (ev.type === 'phone') phoneClicks++;
+    else if (ev.type === 'phone' || ev.type === 'telegram' || ev.type === 'viber') phoneClicks++;
     else if (ev.type === 'modal_view') modalViews++;
   });
 

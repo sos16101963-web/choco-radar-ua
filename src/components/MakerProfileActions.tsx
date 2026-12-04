@@ -194,7 +194,7 @@ export default function MakerProfileActions({
             <a
               href={`viber://chat?number=%2B${phoneDigits}`}
               onClick={() =>
-                trackMakerClick(makerId, 'phone', { category: mainCategory, city })
+                trackMakerClick(makerId, 'viber', { category: mainCategory, city })
               }
               className="inline-flex items-center justify-center rounded-full px-3 py-1 text-[11px] font-bold bg-[#7360f2]/15 text-[#5e35b1] hover:bg-[#7360f2] hover:text-white border border-[#7360f2]/30 transition"
               title="Швидке замовлення у Viber"
@@ -204,7 +204,7 @@ export default function MakerProfileActions({
             <a
               href={`https://t.me/+${phoneDigits}`}
               onClick={() =>
-                trackMakerClick(makerId, 'phone', { category: mainCategory, city })
+                trackMakerClick(makerId, 'telegram', { category: mainCategory, city })
               }
               target="_blank"
               rel="noopener noreferrer"

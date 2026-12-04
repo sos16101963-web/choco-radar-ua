@@ -343,6 +343,7 @@ export default function ChocoRadarApp({
   const [selectedCity, setSelectedCity] = useState<string>(initialCity);
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllMakers, setShowAllMakers] = useState<boolean>(false);
+  const [showMobileFilters, setShowMobileFilters] = useState<boolean>(!seoOverride);
 
   // RIGHT SLIDE-OVER DRAWERS (Шторки справа — стандарт 2027)
   const [isAssortmentDrawerOpen, setIsAssortmentDrawerOpen] = useState<boolean>(false);
@@ -784,6 +785,10 @@ export default function ChocoRadarApp({
         : CATEGORY_SHORT_LABELS[effectiveCategory]?.ru;
 
     const phoneNum = extractPhoneDigits(maker.phone);
+    const extraInstaUrl =
+      maker.instagramHandle && !cleanDomain.includes('instagram.com')
+        ? `https://instagram.com/${maker.instagramHandle.replace(/^@/, '')}`
+        : null;
 
     return (
       <article
@@ -1112,31 +1117,48 @@ export default function ChocoRadarApp({
               </button>
             </div>
 
-            {/* Quick Order: Viber & Telegram (WhatsApp Removed) */}
-            {phoneNum && !maker.phone.startsWith('Замовлення') && (
+            {/* Quick Order: Viber, Telegram & Instagram (WhatsApp Removed) */}
+            {((phoneNum && !maker.phone.startsWith('Замовлення')) || extraInstaUrl) && (
               <div className="flex items-center gap-2 pt-0.5 text-xs text-[#6e5d50] dark:text-[#b8a99c]">
                 <span className="text-[11px] font-medium shrink-0">
                   {lang === 'uk' ? 'Швидке замовлення:' : 'Быстрый заказ:'}
                 </span>
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <a
-                    href={`viber://chat?number=%2B${phoneNum}`}
-                    onClick={() => trackMakerClick(maker.id, 'phone', { category: effectiveCategory, city: maker.city })}
-                    className="inline-flex items-center justify-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-[#7360f2]/15 text-[#5e35b1] dark:text-[#c4b5fd] hover:bg-[#7360f2] hover:text-white border border-[#7360f2]/30 transition"
-                    title={lang === 'uk' ? 'Швидке замовлення у Viber' : 'Быстрый заказ в Viber'}
-                  >
-                    Viber
-                  </a>
-                  <a
-                    href={`https://t.me/+${phoneNum}`}
-                    onClick={() => trackMakerClick(maker.id, 'phone', { category: effectiveCategory, city: maker.city })}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center rounded-full px-2.5 py-0.5 text-[11px] font-bold bg-[#229ed9]/15 text-[#0088cc] dark:text-[#7dd3fc] hover:bg-[#229ed9] hover:text-white border border-[#229ed9]/30 transition"
-                    title={lang === 'uk' ? 'Швидке замовлення у Telegram' : 'Быстрый заказ в Telegram'}
-                  >
-                    Telegram
-                  </a>
+                  {phoneNum && !maker.phone.startsWith('Замовлення') && (
+                    <>
+                      <a
+                        href={`viber://chat?number=%2B${phoneNum}`}
+                        onClick={() => trackMakerClick(maker.id, 'viber', { category: effectiveCategory, city: maker.city })}
+                        className="inline-flex items-center justify-center rounded-full px-3 py-1.5 text-xs font-bold bg-[#7360f2]/15 text-[#5e35b1] dark:text-[#c4b5fd] hover:bg-[#7360f2] hover:text-white border border-[#7360f2]/30 transition"
+                        title={lang === 'uk' ? 'Швидке замовлення у Viber' : 'Быстрый заказ в Viber'}
+                      >
+                        Viber
+                      </a>
+                      <a
+                        href={`https://t.me/+${phoneNum}`}
+                        onClick={() => trackMakerClick(maker.id, 'telegram', { category: effectiveCategory, city: maker.city })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center rounded-full px-3 py-1.5 text-xs font-bold bg-[#229ed9]/15 text-[#0088cc] dark:text-[#7dd3fc] hover:bg-[#229ed9] hover:text-white border border-[#229ed9]/30 transition"
+                        title={lang === 'uk' ? 'Швидке замовлення у Telegram' : 'Быстрый заказ в Telegram'}
+                      >
+                        Telegram
+                      </a>
+                    </>
+                  )}
+                  {extraInstaUrl && (
+                    <a
+                      href={appendUtm(extraInstaUrl, maker.id)}
+                      onClick={() => trackMakerClick(maker.id, 'instagram', { category: effectiveCategory, city: maker.city })}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold bg-[#c75b7a]/15 text-[#a63a5a] dark:text-[#f5a7be] hover:bg-[#c75b7a] hover:text-white border border-[#c75b7a]/30 transition"
+                      title="Instagram"
+                    >
+                      <Instagram className="w-3 h-3" />
+                      <span>Instagram</span>
+                    </a>
+                  )}
                 </div>
               </div>
             )}
@@ -2185,7 +2207,7 @@ export default function ChocoRadarApp({
                         </span>
                       </div>
                     )}
-                    <p className="text-xs sm:text-sm font-bold text-[#b06a1e] mt-1.5">
+                    <p className={`${seoOverride ? 'hidden sm:block' : ''} text-xs sm:text-sm font-bold text-[#b06a1e] mt-1.5`}>
                       {lang === 'uk'
                         ? 'Крок 1. Оберіть потрібний варіант продукту:'
                         : 'Шаг 1. Выберите нужный вариант продукта:'}
@@ -2204,6 +2226,46 @@ export default function ChocoRadarApp({
                   </button>
                 </div>
               </div>
+
+              {/* MOBILE COMPACT FILTER BAR FOR SEO LANDING PAGES (brings #1 maker card above the fold) */}
+              {seoOverride && (
+                <div
+                  className={`sm:hidden flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-xs ${
+                    isDark
+                      ? 'bg-[#1a120e] border-white/15 text-[#eee7dd]'
+                      : 'bg-white border-[#e1d5c8] text-[#302016]'
+                  }`}
+                >
+                  <div className="min-w-0 truncate font-bold">
+                    <span>{activeVariant.emoji} </span>
+                    <span>
+                      {selectedCity !== 'all'
+                        ? localizeText(selectedCity, lang)
+                        : lang === 'uk'
+                        ? 'Вся Україна'
+                        : 'Вся Украина'}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setShowMobileFilters((prev) => !prev)}
+                    className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-3 py-1.5 text-[11px] font-extrabold shadow-xs transition"
+                  >
+                    <Filter className="w-3 h-3" />
+                    <span>
+                      {showMobileFilters
+                        ? lang === 'uk'
+                          ? 'Сховати фільтр ▴'
+                          : 'Скрыть фильтр ▴'
+                        : lang === 'uk'
+                        ? 'Змінити фільтр ▾'
+                        : 'Изменить фильтр ▾'}
+                    </span>
+                  </button>
+                </div>
+              )}
+
+              <div className={!seoOverride || showMobileFilters ? 'space-y-3' : 'hidden sm:block space-y-3'}>
 
               {/* COMPACT PRODUCT VARIANT SELECTOR: ONLY 1 ACTIVE ROW VISIBLE, OTHERS IN DROPDOWN MENU */}
               <div
@@ -2449,6 +2511,7 @@ export default function ChocoRadarApp({
                     </span>
                   </button>
                 </div>
+              </div>
               </div>
             </div>
 
@@ -2993,6 +3056,66 @@ export default function ChocoRadarApp({
                   </div>
                 </details>
               ))}
+            </div>
+          </section>
+
+          {/* BOTTOM CONVERSION CTA CARD (catches deep-scroll visitors) */}
+          <section
+            aria-label={lang === 'uk' ? 'Швидкий підбір майстерні' : 'Быстрый подбор мастерской'}
+            className={`rounded-3xl border-2 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-md ${
+              isDark
+                ? 'bg-gradient-to-br from-[#2e1e16] to-[#1a110c] border-[#e39851]/50 text-[#eee7dd]'
+                : 'bg-gradient-to-br from-[#fff8ef] to-[#f4e6d4] border-[#e39851] text-[#302016]'
+            }`}
+          >
+            <div className="space-y-1.5 max-w-2xl">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e39851] px-3 py-1 text-[11px] font-extrabold text-[#26140b]">
+                <Sparkles className="w-3.5 h-3.5" />
+                <span>{lang === 'uk' ? 'Персональний підбір • 0% комісії' : 'Персональный подбор • 0% комиссии'}</span>
+              </span>
+              <h2 className="font-serif text-xl sm:text-2xl font-bold leading-snug pt-1">
+                {lang === 'uk'
+                  ? 'Не знайшли потрібного майстра чи вільну дату?'
+                  : 'Не нашли нужного мастера или свободную дату?'}
+              </h2>
+              <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'}`}>
+                {lang === 'uk'
+                  ? 'Залиште 1 коротку заявку — перевірені майстерні вашого міста самі надішлють фото й ціни у Telegram або Viber напряму без націнки платформи.'
+                  : 'Оставьте 1 короткую заявку — проверенные мастерские вашего города сами пришлют фото и цены в Telegram или Viber напрямую без наценки платформы.'}
+              </p>
+            </div>
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setTenderCategory(
+                    activeSection === 'cakes'
+                      ? 'cake'
+                      : activeSection === 'zefir'
+                      ? 'zefir'
+                      : 'chocolate'
+                  );
+                  setIsTenderModalOpen(true);
+                }}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#b06a1e] to-[#8c4f12] hover:brightness-110 text-white px-5 py-3 text-xs sm:text-sm font-extrabold shadow-md transition active:scale-[0.98]"
+              >
+                <span>{lang === 'uk' ? 'Залишити заявку на підбір' : 'Оставить заявку на подбор'}</span>
+                <ArrowUpRight className="w-4 h-4 shrink-0" />
+              </button>
+              <Link
+                href="/maysternya"
+                className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-full border px-4 py-3 text-xs font-bold transition ${
+                  isDark
+                    ? 'border-white/20 bg-white/5 hover:border-[#e39851] text-[#eee7dd]'
+                    : 'border-[#d4c3b3] bg-white hover:border-[#b06a1e] text-[#302016]'
+                }`}
+              >
+                <span>
+                  {lang === 'uk'
+                    ? `Переглянути всі ${totalMakersCount} майстерень`
+                    : `Смотреть все ${totalMakersCount} мастерских`}
+                </span>
+              </Link>
             </div>
           </section>
         </div>

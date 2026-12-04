@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 export interface GlobalEventRecord {
   makerId: string;
-  type: 'website' | 'instagram' | 'phone' | 'modal_view';
+  type: 'website' | 'instagram' | 'telegram' | 'viber' | 'phone' | 'modal_view';
   timestamp: number;
   category?: string;
   city?: string;
@@ -34,7 +34,7 @@ export async function GET(request: Request) {
     makerEvents.forEach((e) => {
       if (e.type === 'website') websiteClicks++;
       else if (e.type === 'instagram') instagramClicks++;
-      else if (e.type === 'phone') phoneClicks++;
+      else if (e.type === 'phone' || e.type === 'telegram' || e.type === 'viber') phoneClicks++;
       else if (e.type === 'modal_view') modalViews++;
     });
 
@@ -74,7 +74,7 @@ export async function GET(request: Request) {
     const rec = aggregatesByMaker[e.makerId];
     if (e.type === 'website') rec.website++;
     else if (e.type === 'instagram') rec.instagram++;
-    else if (e.type === 'phone') rec.phone++;
+    else if (e.type === 'phone' || e.type === 'telegram' || e.type === 'viber') rec.phone++;
     else if (e.type === 'modal_view') rec.views++;
 
     rec.total = rec.website + rec.instagram + rec.phone;
