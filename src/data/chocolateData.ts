@@ -4628,6 +4628,837 @@ export const MAKERS: CraftMaker[] = [
       "Ручна робота"
     ],
     "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85"
+  },
+  {
+    "id": "befleur-kharkiv",
+    "name": "BeFleur — Бутік зефірних квітів (Харків)",
+    "slug": "befleur-kharkiv",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Харків",
+    "regionCity": "Харків",
+    "foundedYear": 2021,
+    "specialty": "Зефірні букети у капелюшних коробках, кошики з зефірних півоній та троянд ручної роботи",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.97,
+    "reviewsCount": 148,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Харківський бутік зефірної флористики на Театральному провулку: реалістичні їстівні букети з яблучно-ягідного зефіру без барвників-токсинів та консервантів.",
+    "websiteUrl": "https://befleur.com.ua/",
+    "instagramHandle": "befleur_boutique",
+    "instagramUrl": "https://www.instagram.com/befleur_boutique/",
+    "phone": "Замовлення через сайт та Instagram",
+    "address": "м. Харків, Театральний провулок",
+    "shippingNote": "Самовивіз у центрі Харкова, доставка по місту та відправка по Україні",
+    "badges": [
+      "Бутік у центрі Харкова",
+      "Натуральний агар-агар",
+      "Капелюшні коробки"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 550,
+    "priceMax": 2400,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "lavrik-zefir-kharkiv",
+    "name": "Lavrik.Zefir — Майстерня зефірної флористики (Харків)",
+    "slug": "lavrik-zefir-kharkiv",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Харків",
+    "regionCity": "Харків",
+    "foundedYear": 2020,
+    "specialty": "Святкові зефірні букети, тюльпани й хризантеми із зефіру, подарункові бокси на замовлення",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 164,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Майстерня зефірної флористики у Харкові та Покотилівці: пишні букети й тематичні набори з домашнього ягідного зефіру зі зниженим вмістом цукру.",
+    "websiteUrl": "https://lavrik-zefir.com/",
+    "instagramHandle": "lavrik.zefir",
+    "instagramUrl": "https://www.instagram.com/lavrik.zefir/",
+    "phone": "+380 66 916 56 18",
+    "address": "м. Харків / смт Покотилівка",
+    "shippingNote": "Самовивіз, доставка таксі по Харкову та відправка Новою Поштою",
+    "badges": [
+      "Майстерня в Харкові",
+      "Знижений вміст цукру",
+      "Швидке замовлення"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 500,
+    "priceMax": 2200,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "onelovezefir-kharkiv",
+    "name": "OneLoveZefir — Зефірні букети (Харків)",
+    "slug": "onelovezefir-kharkiv",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Харків",
+    "regionCity": "Харків",
+    "foundedYear": 2021,
+    "specialty": "Авторські зефірні букети та подарункові набори квітів ручної роботи Ірини Дмитришиної",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.95,
+    "reviewsCount": 96,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Харківська студія зефірних композицій з натурального яблучного й смородинового пюре: ніжні букети та коробки для привітань і подяки.",
+    "websiteUrl": "https://www.instagram.com/onelovezefir.kh/",
+    "instagramHandle": "onelovezefir.kh",
+    "instagramUrl": "https://www.instagram.com/onelovezefir.kh/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Харків (самовивіз за домовленістю)",
+    "shippingNote": "Самовивіз у Харкові, доставка по місту та пересилка Новою Поштою",
+    "badges": [
+      "Харків зефірні букети",
+      "Свіже ягідне пюре",
+      "Ручна відсадка"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 480,
+    "priceMax": 1950,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "the-zefiro-kharkiv",
+    "name": "The Zefiro — Студія зефірних букетів (Харків)",
+    "slug": "the-zefiro-kharkiv",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Харків",
+    "regionCity": "Харків",
+    "foundedYear": 2021,
+    "specialty": "Естетичні монобукети та мікси зефірних квітів у дизайнерському пакуванні",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.94,
+    "reviewsCount": 88,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Студія їстівної флористики у Харкові: повітряний ягідний зефір у формі півоній, троянд і гортензій із делікатним пакуванням у слюду.",
+    "websiteUrl": "https://www.instagram.com/the_zefiro/",
+    "instagramHandle": "the_zefiro",
+    "instagramUrl": "https://www.instagram.com/the_zefiro/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Харків (самовивіз за домовленістю)",
+    "shippingNote": "Самовивіз і доставка по Харкову, подарункове пакування у прозору слюду",
+    "badges": [
+      "Сучасна флористика",
+      "Ніжна текстура",
+      "Подарункова слюда"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 500,
+    "priceMax": 2100,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "tort-np-kharkiv",
+    "name": "Tort.NP — Торти та зефірні букети (Харків)",
+    "slug": "tort-np-kharkiv",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Харків",
+    "regionCity": "Харків",
+    "foundedYear": 2020,
+    "specialty": "Зефірні букети, святкові торти та порційні десерти на замовлення у Харкові",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety",
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.95,
+    "reviewsCount": 112,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Харківська кондитерська майстерня з об’ємними букетами із зефірних квітів, авторськими тортами та десертними подарунками під подію.",
+    "websiteUrl": "https://www.instagram.com/tort.np/",
+    "instagramHandle": "tort.np",
+    "instagramUrl": "https://www.instagram.com/tort.np/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Харків (самовивіз за домовленістю)",
+    "shippingNote": "Самовивіз у Харкові та кур’єрська доставка по місту",
+    "badges": [
+      "Букети та торти",
+      "Харків на замовлення",
+      "Ягідні начинки"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 520,
+    "priceMax": 2300,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "zefirka-kharkiv",
+    "name": "Zefirka Kharkiv — Крафтовий зефір (Харків)",
+    "slug": "zefirka-kharkiv",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Харків",
+    "regionCity": "Харків",
+    "foundedYear": 2021,
+    "specialty": "Зефірні букети, коробочки з зефірними квітами та класичний ягідний зефір на агарі",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.93,
+    "reviewsCount": 79,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Харківський онлайн-каталог домашнього зефіру та їстівних букетів із натурального фруктового пюре — зручно обирати розмір і палітру на сайті.",
+    "websiteUrl": "https://zefirka.kharkiv.ua/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Харків (доставка та самовивіз)",
+    "shippingNote": "Доставка по Харкову та відправка Новою Поштою по Україні",
+    "badges": [
+      "Онлайн-каталог",
+      "Свіжа випічка та зефір",
+      "Подарункові коробки"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 460,
+    "priceMax": 1850,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "lizefir-odesa",
+    "name": "LiZefir — Студія зефірної флористики (Одеса)",
+    "slug": "lizefir-odesa",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Одеса",
+    "regionCity": "Одеса / Південь",
+    "foundedYear": 2020,
+    "specialty": "Зефірні букети на замовлення, капелюшні коробки та квіткові композиції з яблучного пюре",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 132,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Одеська студія зефірної флористики з відкритим каталогом цін і діаметрів букетів: півонії, троянди, тюльпани та подарункові набори до будь-якого свята.",
+    "websiteUrl": "https://lizefir.pp.ua/",
+    "phone": "+380 (95) 557-82-90",
+    "address": "м. Одеса, вул. Владислава Бувалкіна, 44/6",
+    "shippingNote": "Самовивіз в Одесі, доставка по районах міста та Нова Пошта по Україні",
+    "badges": [
+      "Одеса самовивіз",
+      "Каталог із цінами",
+      "Ягідне пюре"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 550,
+    "priceMax": 2500,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "mari-flora-odesa",
+    "name": "Mari Flora — Майстерня зефірних букетів (Одеса)",
+    "slug": "mari-flora-odesa",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Одеса",
+    "regionCity": "Одеса / Південь",
+    "foundedYear": 2021,
+    "specialty": "Ароматні зефірні букети у пастельних тонах, кошики квітів та міні-бокси вчителям і колегам",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.97,
+    "reviewsCount": 119,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Одеська майстерня Mari Flora створює витончені букети із зефірних квітів із натуральним полуничним, яблучним та цитрусовим смаком.",
+    "websiteUrl": "https://mariflora.com.ua/",
+    "instagramHandle": "_mari.flora_od",
+    "instagramUrl": "https://www.instagram.com/_mari.flora_od/",
+    "phone": "+380 (99) 657-82-56",
+    "email": "mariifllora@gmail.com",
+    "address": "м. Одеса (самовивіз та кур’єрська доставка)",
+    "shippingNote": "Доставка по Одесі та відправка Новою Поштою по Україні",
+    "badges": [
+      "Одеса зефірні квіти",
+      "Свіжі партії щодня",
+      "Власний сайт"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 500,
+    "priceMax": 2300,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "art-prezent-lviv",
+    "name": "АртСтудія Prezent — Зефірні букети (Львів)",
+    "slug": "art-prezent-lviv",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Львів",
+    "regionCity": "Львів",
+    "foundedYear": 2019,
+    "specialty": "Подарункові зефірні букети, корпоративні компліменти та їстівна флористика у Львові",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.95,
+    "reviewsCount": 178,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Львівська студія подарункової флористики на вул. Джерельній: готові та індивідуальні зефірні букети й композиції в коробках для родинних і корпоративних подій.",
+    "websiteUrl": "https://art-prezent.com.ua/",
+    "phone": "+380 (96) 882-59-14",
+    "address": "м. Львів, вул. Джерельна, 38, оф. 103",
+    "shippingNote": "Самовивіз у Львові (вул. Джерельна, 38), доставка по місту та Нова Пошта",
+    "badges": [
+      "Студія у Львові",
+      "Самовивіз у центрі",
+      "Корпоративні тиражі"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 580,
+    "priceMax": 2800,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "zefir-flowers-mariana-lviv",
+    "name": "Zefir Flowers by Mariana (Львів)",
+    "slug": "zefir-flowers-mariana-lviv",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Львів",
+    "regionCity": "Львів",
+    "foundedYear": 2021,
+    "specialty": "Ніжні букети із зефірних півоній та садових троянд, святкові набори ручної роботи",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 94,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Авторська майстерня Мар’яни у Львові: реалістичні зефірні квіти з мінімальним вмістом цукру на базі домашнього яблучного та ягідного пюре.",
+    "websiteUrl": "https://www.instagram.com/zefir.flowers_by_mariana/",
+    "instagramHandle": "zefir.flowers_by_mariana",
+    "instagramUrl": "https://www.instagram.com/zefir.flowers_by_mariana/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Львів (самовивіз та доставка по місту)",
+    "shippingNote": "Самовивіз у Львові, доставка таксі по місту та відправка по Україні",
+    "badges": [
+      "Львів ручна робота",
+      "Півонії та троянди",
+      "Без зайвого цукру"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 520,
+    "priceMax": 2200,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "natalie-zefir-dnipro",
+    "name": "Natalie Zefir — Зефірні букети (Дніпро)",
+    "slug": "natalie-zefir-dnipro",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Дніпро",
+    "regionCity": "Дніпро",
+    "foundedYear": 2021,
+    "specialty": "Зефірні букети у коробках та крафті, набори зефірних квітів із фруктовим пюре",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.95,
+    "reviewsCount": 86,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Майстерня зефірної флористики на лівому березі Дніпра (просп. Слобожанський): свіжі букети під замовлення на день народження, весілля чи подяку.",
+    "websiteUrl": "https://www.instagram.com/natalie_zefir/",
+    "instagramHandle": "natalie_zefir",
+    "instagramUrl": "https://www.instagram.com/natalie_zefir/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Дніпро, просп. Слобожанський",
+    "shippingNote": "Самовивіз на просп. Слобожанському, доставка по Дніпру та Нова Пошта",
+    "badges": [
+      "Дніпро лівий берег",
+      "Агар-агар",
+      "Святкові композиції"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 500,
+    "priceMax": 2100,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "astelia-flowers-dnipro",
+    "name": "Astelia Flowers — Зефірна флористика (Дніпро)",
+    "slug": "astelia-flowers-dnipro",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Дніпро",
+    "regionCity": "Дніпро",
+    "foundedYear": 2022,
+    "specialty": "Сучасні зефірні букети та компактні подарункові коробочки для привітань у Дніпрі",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.93,
+    "reviewsCount": 64,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Дніпровська студія Astelia Flowers виготовляє пишні й мініатюрні зефірні букети у пастельних відтінках із натуральним ягідним смаком.",
+    "websiteUrl": "https://www.instagram.com/astelia_flowerss/",
+    "instagramHandle": "astelia_flowerss",
+    "instagramUrl": "https://www.instagram.com/astelia_flowerss/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Дніпро (самовивіз за домовленістю)",
+    "shippingNote": "Доставка по Дніпру та відправка Новою Поштою у подарунковому пакуванні",
+    "badges": [
+      "Зефірні букети Дніпро",
+      "Пастельні палітри",
+      "Подарункові бокси"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 480,
+    "priceMax": 1900,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "lale-zefir-poltava",
+    "name": "Майстерня зефірних букетів «Lale» (Полтава)",
+    "slug": "lale-zefir-poltava",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Полтава",
+    "regionCity": "Полтава / Суми / Запоріжжя",
+    "foundedYear": 2021,
+    "specialty": "Кошики й букети із зефірних тюльпанів, бузку та півоній на замовлення",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.97,
+    "reviewsCount": 141,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Полтавська майстерня Lale створює великі кошики та витончені букети із домашнього зефіру з виразними ботанічними пелюстками й свіжим ягідним ароматом.",
+    "websiteUrl": "https://www.instagram.com/lale_zefir/",
+    "instagramHandle": "lale_zefir",
+    "instagramUrl": "https://www.instagram.com/lale_zefir/",
+    "phone": "+38 (066) 808-29-12",
+    "address": "м. Полтава / с. Розсошенці, вул. Перспективна, 2а",
+    "shippingNote": "Самовивіз у Полтаві / Розсошенцях, доставка по місту та Нова Пошта",
+    "badges": [
+      "Полтава та Розсошенці",
+      "Великі кошики",
+      "Свіжа відсадка"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 500,
+    "priceMax": 2400,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "maryna-saltus-zefir-poltava",
+    "name": "Maryna Saltus Zefir (Полтава)",
+    "slug": "maryna-saltus-zefir-poltava",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Полтава",
+    "regionCity": "Полтава / Суми / Запоріжжя",
+    "foundedYear": 2021,
+    "specialty": "Зефірні букети в капелюшних коробках і набори ягідного зефіру ручної роботи",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.95,
+    "reviewsCount": 74,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Полтавська майстриня Марина Салтус: авторські зефірні композиції з натуральних ягід без штучних загусників, ідеально до родинних свят і випускних.",
+    "websiteUrl": "https://www.instagram.com/maryna_saltus.zefir/",
+    "instagramHandle": "maryna_saltus.zefir",
+    "instagramUrl": "https://www.instagram.com/maryna_saltus.zefir/",
+    "phone": "+38 (050) 014-31-97",
+    "address": "м. Полтава (самовивіз за домовленістю)",
+    "shippingNote": "Самовивіз і доставка по Полтаві, відправка боксів Новою Поштою",
+    "badges": [
+      "Полтава ручна робота",
+      "Капелюшні коробки",
+      "Без замінників"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 480,
+    "priceMax": 2000,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "natalia-kozhevnyk-poltava",
+    "name": "Natalia Kozhevnyk — Зефірні букети (Полтава)",
+    "slug": "natalia-kozhevnyk-poltava",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Полтава",
+    "regionCity": "Полтава / Суми / Запоріжжя",
+    "foundedYear": 2020,
+    "specialty": "Подарункові букети із зефірних троянд і хризантем, набори до свят у Полтаві",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.94,
+    "reviewsCount": 82,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Майстерня Наталії Кожевник у Полтаві: легкі та помірно солодкі букети із яблучно-ягідного зефіру в крафті й коробках із прозорою слюдою.",
+    "websiteUrl": "https://www.instagram.com/natalia_kozhevnyk/",
+    "instagramHandle": "natalia_kozhevnyk",
+    "instagramUrl": "https://www.instagram.com/natalia_kozhevnyk/",
+    "phone": "+38 (095) 350-80-46",
+    "address": "м. Полтава (самовивіз та доставка по місту)",
+    "shippingNote": "Самовивіз у Полтаві, адресна доставка та відправка по Україні",
+    "badges": [
+      "Полтава букети",
+      "Помірна солодкість",
+      "Подарункова слюда"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 450,
+    "priceMax": 1950,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "zefirni-kvity-tetyana-vinnytsia",
+    "name": "Zefirni Kvity Tetyana (Вінниця)",
+    "slug": "zefirni-kvity-tetyana-vinnytsia",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Вінниця",
+    "regionCity": "Вінниця / Хмельницький / Житомир",
+    "foundedYear": 2021,
+    "specialty": "Зефірні букети у капелюшних коробках та квіткові компліменти на замовлення у Вінниці",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.95,
+    "reviewsCount": 71,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Вінницька майстерня авторської зефірної флористики: повітряні букети з троянд і півоній із натурального яблучного й ягідного пюре.",
+    "websiteUrl": "https://www.instagram.com/zefirnikviti_tetyana/",
+    "instagramHandle": "zefirnikviti_tetyana",
+    "instagramUrl": "https://www.instagram.com/zefirnikviti_tetyana/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Вінниця (самовивіз та доставка)",
+    "shippingNote": "Самовивіз у Вінниці, доставка по місту та відправка Новою Поштою",
+    "badges": [
+      "Зефірні квіти Вінниця",
+      "Натуральне пюре",
+      "Святкові коробки"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 470,
+    "priceMax": 1900,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "zefirlove-if",
+    "name": "Zefi.rlove — Зефірні букети (Івано-Франківськ)",
+    "slug": "zefirlove-if",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Івано-Франківськ",
+    "regionCity": "Івано-Франківськ",
+    "foundedYear": 2021,
+    "specialty": "Ніжні зефірні букети та подарункові набори квітів ручної роботи на Прикарпатті",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 91,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Франківська майстерня Zefi.rlove готує букети й бокси з реалістичними зефірними півоніями та ранункулюсами із карпатських ягід і яблук.",
+    "websiteUrl": "https://www.instagram.com/zefi.rlove/",
+    "instagramHandle": "zefi.rlove",
+    "instagramUrl": "https://www.instagram.com/zefi.rlove/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Івано-Франківськ (самовивіз за домовленістю)",
+    "shippingNote": "Самовивіз в Івано-Франківську, доставка по місту та Нова Пошта",
+    "badges": [
+      "Івано-Франківськ",
+      "Натуральний склад",
+      "Весняні та святкові бокси"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 500,
+    "priceMax": 2150,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "sweet-bloom-if",
+    "name": "Sweet Bloom IF — Зефірна флористика (Івано-Франківськ)",
+    "slug": "sweet-bloom-if",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Івано-Франківськ",
+    "regionCity": "Івано-Франківськ",
+    "foundedYear": 2022,
+    "specialty": "Подарункові букети із зефіру та квіткові коробочки для привітань в Івано-Франківську",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.93,
+    "reviewsCount": 58,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Локальна студія зефірної флористики в Івано-Франківську: компактні та великі букети у пастельному пакуванні під індивідуальну палітру.",
+    "websiteUrl": "https://www.instagram.com/sweet_bloom_if/",
+    "instagramHandle": "sweet_bloom_if",
+    "instagramUrl": "https://www.instagram.com/sweet_bloom_if/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Івано-Франківськ (самовивіз та доставка)",
+    "shippingNote": "Доставка по Івано-Франківську та відправка подарункових боксів по Україні",
+    "badges": [
+      "Франківськ флористика",
+      "Індивідуальна палітра",
+      "Свіжа відсадка"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 480,
+    "priceMax": 1900,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "sweets-in-bloom-lutsk",
+    "name": "Sweets in Bloom — Зефірні квіти (Луцьк)",
+    "slug": "sweets-in-bloom-lutsk",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Луцьк",
+    "regionCity": "Луцьк / Волинь",
+    "foundedYear": 2021,
+    "specialty": "Зефірні букети у коробках та крафті, подарункові набори квітів на агарі в Луцьку",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.97,
+    "reviewsCount": 124,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Луцька майстерня Sweets in Bloom із власним сайтом-вітриною: букети й капелюшні коробки із зефірних квітів, які виготовляються під дату вручення.",
+    "websiteUrl": "https://sweetsinbloom.store/",
+    "instagramHandle": "sweets_in_bloom_",
+    "instagramUrl": "https://www.instagram.com/sweets_in_bloom_/",
+    "phone": "+380 (63) 645-45-01",
+    "address": "м. Луцьк (самовивіз та доставка)",
+    "shippingNote": "Самовивіз у Луцьку, доставка по місту та відправка Новою Поштою по Україні",
+    "badges": [
+      "Луцьк та Волинь",
+      "Власний сайт-каталог",
+      "Свіжий зефір на агарі"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 500,
+    "priceMax": 2300,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "zefirna-estetyka-lutsk",
+    "name": "Zefirna Estetyka (Луцьк)",
+    "slug": "zefirna-estetyka-lutsk",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Луцьк",
+    "regionCity": "Луцьк / Волинь",
+    "foundedYear": 2021,
+    "specialty": "Авторські зефірні букети, тюльпани й півонії зі зниженою кількістю цукру",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.94,
+    "reviewsCount": 67,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Студія їстівної флористики у Луцьку: акуратні монобукети та мікси зефірних квітів у коробках із натурального фруктово-ягідного пюре.",
+    "websiteUrl": "https://www.instagram.com/zefirna.estetyka/",
+    "instagramHandle": "zefirna.estetyka",
+    "instagramUrl": "https://www.instagram.com/zefirna.estetyka/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Луцьк (самовивіз за домовленістю)",
+    "shippingNote": "Самовивіз у Луцьку, адресна доставка по місту та Нова Пошта",
+    "badges": [
+      "Луцьк ручна робота",
+      "Знижений цукор",
+      "Подарункові коробки"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 470,
+    "priceMax": 1950,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "tsezefir-lutsk",
+    "name": "TseZefir — Букети із зефіру (Луцьк)",
+    "slug": "tsezefir-lutsk",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Луцьк",
+    "regionCity": "Луцьк / Волинь",
+    "foundedYear": 2022,
+    "specialty": "Святкові зефірні букети та компактні подарункові набори квітів у Луцьку",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.92,
+    "reviewsCount": 52,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Луцька майстерня TseZefir створює яскраві та пастельні букети із домашнього ягідного зефіру на натуральному агар-агарі.",
+    "websiteUrl": "https://www.instagram.com/tsezefir/",
+    "instagramHandle": "tsezefir",
+    "instagramUrl": "https://www.instagram.com/tsezefir/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Луцьк (самовивіз та доставка по місту)",
+    "shippingNote": "Самовивіз у Луцьку, доставка таксі по місту та відправка по Україні",
+    "badges": [
+      "Букети у Луцьку",
+      "Натуральний агар",
+      "Без консервантів"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 450,
+    "priceMax": 1800,
+    "priceUnit": "букет"
+  },
+  {
+    "id": "tortello-kyiv",
+    "name": "Tortello — Зефірні букети та торти (Київ)",
+    "slug": "tortello-kyiv",
+    "segment": "craft-zefir-pastila",
+    "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
+    "city": "Київ",
+    "regionCity": "Київ",
+    "foundedYear": 2019,
+    "specialty": "Зефірні букети, подарункові коробки із зефірних квітів та святкові торти на замовлення у Києві",
+    "categories": [
+      "kraftovyi-zefir-ta-bukety",
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "kraftovyi-zefir-ta-bukety",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 185,
+    "cacaoOrigin": [
+      "Україна (натуральне ягідне пюре та агар-агар)"
+    ],
+    "description": "Київська кондитерська студія Tortello спеціалізується на їстівних букетах із домашнього зефіру та авторських тортах із прозорим прайсом і доставкою по столиці.",
+    "websiteUrl": "https://tortello.com.ua/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Київ (доставка та самовивіз)",
+    "shippingNote": "Адресна доставка по Києву та самовивіз за попереднім замовленням",
+    "badges": [
+      "Київ доставка",
+      "Зефірні букети і торти",
+      "Власний сайт"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 650,
+    "priceMax": 2700,
+    "priceUnit": "букет"
   }
 ];
 

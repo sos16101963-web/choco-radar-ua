@@ -5,7 +5,7 @@ export const SITE_URL = (
 export const SITE_NAME = 'CrafoHab';
 export const SITE_DOMAIN_LABEL = 'crafohab.com.ua';
 export const SITE_EMAIL = 'crafohab@ukr.net';
-export const SITE_LAST_UPDATED = '2026-11-30';
+export const SITE_LAST_UPDATED = '2026-12-05';
 export const INDEXNOW_KEY = 'c7f4a9e2b1d84f6a9c3e5b7d2a8f1e4c';
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-75E2P26L20';
 
