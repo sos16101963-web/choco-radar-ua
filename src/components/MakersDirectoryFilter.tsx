@@ -47,6 +47,10 @@ const FEATURED_CITIES = [
   'Одеса',
   'Запоріжжя',
   'Івано-Франківськ',
+  'Полтава',
+  'Вінниця',
+  'Луцьк',
+  'Черкаси',
 ];
 
 function matchesCity(maker: DirectoryMaker, cityFilter: string): boolean {
@@ -70,8 +74,15 @@ export default function MakersDirectoryFilter({
   const allCities = useMemo(() => {
     const citySet = new Set<string>();
     makers.forEach((m) => {
-      if (m.regionCity) citySet.add(m.regionCity);
-      else if (m.city) citySet.add(m.city);
+      const rawCity = (m.city || m.regionCity || '').trim();
+      if (!rawCity) return;
+      const parts = rawCity.split(/[,/]/);
+      parts.forEach((part) => {
+        const clean = part.split('(')[0].replace(/^м\.\s*/i, '').trim();
+        if (!clean || clean === 'Вся Україна' || clean === 'Україна') return;
+        if (clean.toLowerCase().includes('область')) return;
+        citySet.add(clean);
+      });
     });
     return Array.from(citySet).sort((a, b) => a.localeCompare(b, 'uk'));
   }, [makers]);

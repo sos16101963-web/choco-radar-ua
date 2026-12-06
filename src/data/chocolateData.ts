@@ -3659,7 +3659,7 @@ export const MAKERS: CraftMaker[] = [
     "segment": "craft-zefir-pastila",
     "segmentTitle": "5. Крафтовий зефір ручної роботи, зефірні квіти та пастила",
     "city": "Суми, Сумська область",
-    "regionCity": "Полтава / Суми / Запоріжжя",
+    "regionCity": "Суми",
     "foundedYear": 2020,
     "specialty": "Зефірні букети, їстівні букети, відправка НП, Суми",
     "categories": [
@@ -5088,7 +5088,7 @@ export const MAKERS: CraftMaker[] = [
     "segment": "craft-zefir-pastila",
     "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
     "city": "Полтава",
-    "regionCity": "Полтава / Суми / Запоріжжя",
+    "regionCity": "Полтава",
     "foundedYear": 2021,
     "specialty": "Кошики й букети із зефірних тюльпанів, бузку та півоній на замовлення",
     "categories": [
@@ -5126,7 +5126,7 @@ export const MAKERS: CraftMaker[] = [
     "segment": "craft-zefir-pastila",
     "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
     "city": "Полтава",
-    "regionCity": "Полтава / Суми / Запоріжжя",
+    "regionCity": "Полтава",
     "foundedYear": 2021,
     "specialty": "Зефірні букети в капелюшних коробках і набори ягідного зефіру ручної роботи",
     "categories": [
@@ -5164,7 +5164,7 @@ export const MAKERS: CraftMaker[] = [
     "segment": "craft-zefir-pastila",
     "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
     "city": "Полтава",
-    "regionCity": "Полтава / Суми / Запоріжжя",
+    "regionCity": "Полтава",
     "foundedYear": 2020,
     "specialty": "Подарункові букети із зефірних троянд і хризантем, набори до свят у Полтаві",
     "categories": [
@@ -5202,7 +5202,7 @@ export const MAKERS: CraftMaker[] = [
     "segment": "craft-zefir-pastila",
     "segmentTitle": "5. Крафтовий зефір, пастила та суфле",
     "city": "Вінниця",
-    "regionCity": "Вінниця / Хмельницький / Житомир",
+    "regionCity": "Вінниця",
     "foundedYear": 2021,
     "specialty": "Зефірні букети у капелюшних коробках та квіткові компліменти на замовлення у Вінниці",
     "categories": [

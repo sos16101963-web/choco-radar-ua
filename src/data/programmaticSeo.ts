@@ -125,6 +125,17 @@ export const PROGRAMMATIC_CITIES: ProgrammaticCityMeta[] = [
     deliveryNoteUk: 'майстерні Черкас і швидка доставка шоколадних і зефірних букетів по центру України',
     deliveryNoteRu: 'мастерские Черкасс и быстрая доставка шоколадных и зефирных букетов по центру Украины',
   },
+  {
+    slug: 'lutsk-volyn',
+    regionFilterId: 'Луцьк',
+    nameUk: 'Луцьк та Волинь',
+    inUk: 'у Луцьку та на Волині',
+    genitiveUk: 'Луцька',
+    nameRu: 'Луцк и Волынь',
+    inRu: 'в Луцке и на Волыни',
+    deliveryNoteUk: 'місцеві майстерні Луцька й Волині, самовивіз та відправка Новою Поштою по Україні',
+    deliveryNoteRu: 'местные мастерские Луцка и Волыни, самовывоз и отправка Новой Почтой по Украине',
+  },
 ];
 
 interface GeoVariantTemplate {

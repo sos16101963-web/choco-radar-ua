@@ -49,6 +49,8 @@ interface ChocoModalsAndDrawersProps {
   getVariantUrl: (variant: ProductVariantItem) => string;
   handleSelectVariant: (variant: ProductVariantItem) => void;
   catalogSummary: CatalogSummary;
+  cityCountsForModal?: Record<string, number>;
+  activeRubricTotal?: number;
 
   isAssortmentDrawerOpen: boolean;
   setIsAssortmentDrawerOpen: (open: boolean) => void;
@@ -99,6 +101,8 @@ export default function ChocoModalsAndDrawers({
   getVariantUrl,
   handleSelectVariant,
   catalogSummary,
+  cityCountsForModal,
+  activeRubricTotal,
   isAssortmentDrawerOpen,
   setIsAssortmentDrawerOpen,
   drawerSectionTab,
@@ -1250,7 +1254,8 @@ export default function ChocoModalsAndDrawers({
               >
                 <span>🇺🇦 {lang === 'uk' ? 'Вся Україна (Всі міста)' : 'Вся Украина (Все города)'}</span>
                 <span className="opacity-70 text-xs">
-                  {catalogSummary.totalMakersCount} {lang === 'uk' ? 'майстерень' : 'мастерских'}
+                  {activeRubricTotal ?? catalogSummary.totalMakersCount}{' '}
+                  {lang === 'uk' ? 'майстерень' : 'мастерских'}
                 </span>
               </button>
 
@@ -1262,7 +1267,18 @@ export default function ChocoModalsAndDrawers({
                     c.uk.toLowerCase().includes(cityFilterSearch.toLowerCase()) ||
                     c.ru.toLowerCase().includes(cityFilterSearch.toLowerCase())
                 )
-                .map((city: CatalogCityCount) => {
+                .map((city: CatalogCityCount) => ({
+                  ...city,
+                  displayCount: cityCountsForModal
+                    ? (cityCountsForModal[city.id] ?? 0)
+                    : city.count,
+                }))
+                .sort((a, b) => {
+                  if (a.displayCount > 0 && b.displayCount === 0) return -1;
+                  if (a.displayCount === 0 && b.displayCount > 0) return 1;
+                  return 0;
+                })
+                .map((city) => {
                   const active = selectedCity === city.id;
                   return (
                     <button
@@ -1275,12 +1291,14 @@ export default function ChocoModalsAndDrawers({
                       className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
                         active
                           ? 'bg-[#b06a1e] text-white'
+                          : city.displayCount === 0
+                          ? 'bg-[#fff8ef] hover:bg-[#f1e6da] text-[#302016] opacity-55'
                           : 'bg-[#fff8ef] hover:bg-[#f1e6da] text-[#302016]'
                       }`}
                     >
                       <span>📍 {lang === 'uk' ? city.uk : city.ru}</span>
                       <span className="opacity-70 text-xs">
-                        {city.count} {lang === 'uk' ? 'майстерень' : 'мастерских'}
+                        {city.displayCount} {lang === 'uk' ? 'майстерень' : 'мастерских'}
                       </span>
                     </button>
                   );

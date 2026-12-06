@@ -9,6 +9,26 @@
 
 ## Changelog
 
+## 2026-12-07 — Fix City-Preserving Navigation & Per-City Zefir/Bouquet Filtering
+- **What changed:**
+  - `src/data/chocolateData.ts`: Separated composite `regionCity` labels for Sumy (`Суми`), Poltava (`Полтава`), and Vinnytsia (`Вінниця`) zefir makers to stop cross-city bleeding.
+  - `src/data/blogData.ts`: Normalized `regionFilterId` for `odesa` (`Одеса`) and `lutsk-volyn` (`Луцьк`).
+  - `src/data/programmaticSeo.ts`: Added `lutsk-volyn` to `PROGRAMMATIC_CITIES`, generating 12 bilingual geo-variant pages including `/misto/lutsk-volyn/zefirni-bukety`.
+  - `src/app/misto/[citySlug]/page.tsx` & `src/app/ru/misto/[citySlug]/page.tsx`: Added `relatedLinks` pointing directly to all 6 local category pages (`zefirni-bukety`, `shokoladni-kvity`, `bento-torty`, etc.) and matched `cityMakers` by `city.regionFilterId`.
+  - `src/components/ChocoRadarApp.tsx`: Added `getSectionHref` and city-aware `getVariantUrl` across top nav, hero section cards, Top-3 shortcuts, section tabs, and footer links; added `?city=` query param sync and `initialCity` prop sync; displayed live per-city maker counts on Home/CityHub section badges.
+  - `src/components/ChocoModalsAndDrawers.tsx`: Updated City Selector modal to display per-rubric counts (`cityCountsForModal` / `activeRubricTotal`) and sort cities with available makers first.
+  - `src/components/MakersDirectoryFilter.tsx`: Added `Полтава`, `Вінниця`, `Луцьк`, `Черкаси` to `FEATURED_CITIES` and parsed standalone city names into the `/maysternya` city filter dropdown.
+  - `src/app/robots.ts`: Added `/*?city=` to `disallow` rules.
+  - `src/lib/siteConfig.ts`: Bumped `SITE_LAST_UPDATED` to `2026-12-07`.
+- **Decisions & pitfalls avoided:**
+  - Prevented city reset when navigating from a selected city (on `/` or `/misto/poltava`) into `Зефір та букети`, `Торти`, or `Шоколад` by routing top-11 cities straight to `/misto/[citySlug]/[variantSlug]` and passing `?city=` for smaller cities.
+  - Eliminated cross-region bleed between Poltava, Sumy, and Zaporizhzhia zefir makers.
+  - Left Telegram bot (`/api/lead`) untouched.
+- **Verification:**
+  - `npm run build`: Exited `0`, 438 static pages generated cleanly (+12 for `lutsk-volyn` geo-variants).
+- **GitHub & Deploy:**
+  - Target branch: `main` (`https://www.crafohab.com.ua`).
+
 ## 2026-12-05 — Expand Zefir Bouquet Makers Across All Ukrainian Cities (117 → 139)
 - **What changed:**
   - `src/data/chocolateData.ts`: Added 22 verified local zefir bouquet makers across 9 Ukrainian cities under `segment: "craft-zefir-pastila"` and `categories: ["kraftovyi-zefir-ta-bukety"]`:

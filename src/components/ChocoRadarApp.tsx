@@ -175,6 +175,31 @@ function isDirectCityMatch(m: CatalogMaker, cityId: string): boolean {
   return (m.city || '').toLowerCase().includes(cityId.toLowerCase());
 }
 
+const CITY_TO_SEO_SLUG: Record<string, string> = {
+  'Київ': 'kyiv',
+  'Харків': 'kharkiv',
+  'Львів': 'lviv',
+  'Дніпро': 'dnipro',
+  'Одеса': 'odesa',
+  'Вінниця': 'vinnytsia',
+  'Полтава': 'poltava',
+  'Запоріжжя': 'zaporizhzhia',
+  'Івано-Франківськ': 'ivano-frankivsk',
+  'Черкаси': 'cherkasy',
+  'Луцьк': 'lutsk-volyn',
+};
+
+const TOP5_SECTION_CITY_SLUGS = new Set(['kyiv', 'kharkiv', 'lviv', 'dnipro', 'odesa']);
+
+const GEO_VARIANT_SLUGS = new Set([
+  'bento-torty',
+  'shokoladni-kvity',
+  'zefirni-bukety',
+  'dubaiskyi-shokolad',
+  'dytiachi-torty',
+  'tsukerky-ta-tryufeli',
+]);
+
 function formatCitiesButtonText(count: number, lang: 'uk' | 'ru'): string {
   if (lang === 'uk') {
     const mod10 = count % 10;
@@ -233,6 +258,10 @@ export default function ChocoRadarApp({
       const qParam = params.get('q');
       if (qParam && qParam.trim() !== '') {
         setSearchQuery(qParam.trim());
+      }
+      const cityParam = params.get('city');
+      if (cityParam && cityParam.trim() !== '') {
+        setSelectedCity(cityParam.trim());
       }
       if (initialLang === 'ru') {
         try {
@@ -320,16 +349,6 @@ export default function ChocoRadarApp({
     }
   }, [initialVariantId]);
 
-  const getVariantUrl = (variant: ProductVariantItem) => {
-    const sectionPath =
-      variant.section === 'chocolate'
-        ? '/shokolad'
-        : variant.section === 'cakes'
-        ? '/torty'
-        : '/zefir';
-    return getLocalizedHref(`${sectionPath}/${variant.slug}`);
-  };
-
   // Filters
   const [selectedCategory, setSelectedCategory] = useState<CategorySlug>(
     initialCategory !== 'all'
@@ -344,6 +363,56 @@ export default function ChocoRadarApp({
   const [searchQuery, setSearchQuery] = useState('');
   const [showAllMakers, setShowAllMakers] = useState<boolean>(false);
   const [showMobileFilters, setShowMobileFilters] = useState<boolean>(!seoOverride);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const cityParam = new URLSearchParams(window.location.search).get('city');
+      if (cityParam && cityParam.trim() !== '') {
+        setSelectedCity(cityParam.trim());
+        return;
+      }
+    }
+    setSelectedCity(initialCity);
+  }, [initialCity]);
+
+  const getSectionHref = (sec: Exclude<MacroSectionId, 'home'>) => {
+    const fallbackPath = sec === 'chocolate' ? '/shokolad' : sec === 'cakes' ? '/torty' : '/zefir';
+    if (!selectedCity || selectedCity === 'all') {
+      return getLocalizedHref(fallbackPath);
+    }
+    const citySlug = CITY_TO_SEO_SLUG[selectedCity];
+    if (citySlug) {
+      if (sec === 'zefir') {
+        return getLocalizedHref(`/misto/${citySlug}/zefirni-bukety`);
+      }
+      if (sec === 'cakes') {
+        return getLocalizedHref(
+          TOP5_SECTION_CITY_SLUGS.has(citySlug) ? `/misto/${citySlug}/torty` : `/misto/${citySlug}/bento-torty`
+        );
+      }
+      return getLocalizedHref(
+        TOP5_SECTION_CITY_SLUGS.has(citySlug) ? `/misto/${citySlug}/shokolad` : `/misto/${citySlug}/dubaiskyi-shokolad`
+      );
+    }
+    return `${getLocalizedHref(fallbackPath)}?city=${encodeURIComponent(selectedCity)}`;
+  };
+
+  const getVariantUrl = (variant: ProductVariantItem) => {
+    const sectionPath =
+      variant.section === 'chocolate'
+        ? '/shokolad'
+        : variant.section === 'cakes'
+        ? '/torty'
+        : '/zefir';
+    if (selectedCity && selectedCity !== 'all') {
+      const citySlug = CITY_TO_SEO_SLUG[selectedCity];
+      if (citySlug && GEO_VARIANT_SLUGS.has(variant.slug)) {
+        return getLocalizedHref(`/misto/${citySlug}/${variant.slug}`);
+      }
+      return `${getLocalizedHref(`${sectionPath}/${variant.slug}`)}?city=${encodeURIComponent(selectedCity)}`;
+    }
+    return getLocalizedHref(`${sectionPath}/${variant.slug}`);
+  };
 
   // RIGHT SLIDE-OVER DRAWERS (Шторки справа — стандарт 2027)
   const [isAssortmentDrawerOpen, setIsAssortmentDrawerOpen] = useState<boolean>(false);
@@ -511,6 +580,48 @@ export default function ChocoRadarApp({
       currentVariantsList.find((v) => v.id === selectedVariantId) || currentVariantsList[0]
     );
   }, [currentVariantsList, selectedVariantId]);
+
+  const citySectionCounts = useMemo(() => {
+    if (selectedCity === 'all') return null;
+    const cityMakers = initialMakers.filter((m) => isCityMatch(m, selectedCity));
+    const chocolate = cityMakers.filter(
+      (m) =>
+        m.segment === 'bean-to-bar' ||
+        m.segment === 'chocolatier-bonbons' ||
+        m.segment === 'healthy-vegan' ||
+        m.segment === 'flowers-berries-nuts' ||
+        m.categories.some(
+          (cat) => cat !== 'avtorski-torty-ta-deserty' && cat !== 'kraftovyi-zefir-ta-bukety'
+        )
+    ).length;
+    const cakes = cityMakers.filter((m) =>
+      m.categories.includes('avtorski-torty-ta-deserty')
+    ).length;
+    const zefir = cityMakers.filter((m) =>
+      m.categories.includes('kraftovyi-zefir-ta-bukety')
+    ).length;
+    return { chocolate, cakes, zefir };
+  }, [initialMakers, selectedCity]);
+
+  const activeRubricTotal = useMemo(() => {
+    if (activeSection === 'home') return totalMakersCount;
+    return initialMakers.filter((m) => m.categories.includes(activeVariant.categorySlug)).length;
+  }, [activeSection, activeVariant.categorySlug, initialMakers, totalMakersCount]);
+
+  const cityCountsForModal = useMemo(() => {
+    if (activeSection === 'home') return undefined;
+    const counts: Record<string, number> = {};
+    const targetCat = activeVariant.categorySlug;
+    popularCities.forEach((c) => {
+      counts[c.id] =
+        c.id === 'all'
+          ? activeRubricTotal
+          : initialMakers.filter(
+              (m) => m.categories.includes(targetCat) && isCityMatch(m, c.id)
+            ).length;
+    });
+    return counts;
+  }, [activeSection, activeVariant.categorySlug, activeRubricTotal, initialMakers, popularCities]);
 
   // Switch section helper
   const handleSelectSection = (sec: MacroSectionId) => {
@@ -1228,7 +1339,7 @@ export default function ChocoRadarApp({
               🏠 {lang === 'uk' ? 'Головна' : 'Главная'}
             </Link>
             <Link
-              href={getLocalizedHref('/shokolad')}
+              href={getSectionHref('chocolate')}
               onClick={() => handleSelectSection('chocolate')}
               className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                 activeSection === 'chocolate'
@@ -1241,7 +1352,7 @@ export default function ChocoRadarApp({
               🍫 {lang === 'uk' ? 'Шоколад і цукерки' : 'Шоколад и конфеты'}
             </Link>
             <Link
-              href={getLocalizedHref('/torty')}
+              href={getSectionHref('cakes')}
               onClick={() => handleSelectSection('cakes')}
               className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                 activeSection === 'cakes'
@@ -1254,7 +1365,7 @@ export default function ChocoRadarApp({
               🎂 {lang === 'uk' ? 'Торти і десерти' : 'Торты и десерты'}
             </Link>
             <Link
-              href={getLocalizedHref('/zefir')}
+              href={getSectionHref('zefir')}
               onClick={() => handleSelectSection('zefir')}
               className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
                 activeSection === 'zefir'
@@ -1561,7 +1672,7 @@ export default function ChocoRadarApp({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
               {/* CARD 1: CHOCOLATE */}
               <Link
-                href={getLocalizedHref('/shokolad')}
+                href={getSectionHref('chocolate')}
                 onClick={() => handleSelectSection('chocolate')}
                 className={`group relative flex flex-col overflow-hidden rounded-3xl border-2 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${
                   isDark
@@ -1582,7 +1693,11 @@ export default function ChocoRadarApp({
                   <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none" />
                   <div className="absolute top-4 left-4">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e39851] px-3 py-1 text-xs font-extrabold text-[#26140b] shadow-md">
-                      🍫 {chocolateMakersCount} {lang === 'uk' ? 'майстерень' : 'мастерских'}
+                      {selectedCity !== 'all' && citySectionCounts && citySectionCounts.chocolate > 0
+                        ? lang === 'uk'
+                          ? `🍫 ${citySectionCounts.chocolate} у місті ${selectedCity}`
+                          : `🍫 ${citySectionCounts.chocolate} в городе ${selectedCity}`
+                        : `🍫 ${chocolateMakersCount} ${lang === 'uk' ? 'майстерень' : 'мастерских'}`}
                     </span>
                   </div>
                   <div className="absolute bottom-4 left-4 right-4 text-white drop-shadow-md">
@@ -1655,7 +1770,7 @@ export default function ChocoRadarApp({
 
               {/* CARD 2: CAKES */}
               <Link
-                href={getLocalizedHref('/torty')}
+                href={getSectionHref('cakes')}
                 onClick={() => handleSelectSection('cakes')}
                 className={`group relative flex flex-col overflow-hidden rounded-3xl border-2 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${
                   isDark
@@ -1675,7 +1790,11 @@ export default function ChocoRadarApp({
                   <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none" />
                   <div className="absolute top-4 left-4">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#c75b7a] px-3 py-1 text-xs font-extrabold text-white shadow-md">
-                      🎂 {cakeMakersCount} {lang === 'uk' ? 'кондитерських' : 'кондитерских'}
+                      {selectedCity !== 'all' && citySectionCounts && citySectionCounts.cakes > 0
+                        ? lang === 'uk'
+                          ? `🎂 ${citySectionCounts.cakes} у місті ${selectedCity}`
+                          : `🎂 ${citySectionCounts.cakes} в городе ${selectedCity}`
+                        : `🎂 ${cakeMakersCount} ${lang === 'uk' ? 'кондитерських' : 'кондитерских'}`}
                     </span>
                   </div>
                   <div className="absolute bottom-4 left-4 right-4 text-white drop-shadow-md">
@@ -1748,7 +1867,7 @@ export default function ChocoRadarApp({
 
               {/* CARD 3: ZEFIR */}
               <Link
-                href={getLocalizedHref('/zefir')}
+                href={getSectionHref('zefir')}
                 onClick={() => handleSelectSection('zefir')}
                 className={`group relative flex flex-col overflow-hidden rounded-3xl border-2 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${
                   isDark
@@ -1768,7 +1887,11 @@ export default function ChocoRadarApp({
                   <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none" />
                   <div className="absolute top-4 left-4">
                     <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e0a866] px-3 py-1 text-xs font-extrabold text-[#26140b] shadow-md">
-                      🌸 {zefirMakersCount} {lang === 'uk' ? 'майстерень' : 'мастерских'}
+                      {selectedCity !== 'all' && citySectionCounts && citySectionCounts.zefir > 0
+                        ? lang === 'uk'
+                          ? `🌸 ${citySectionCounts.zefir} у місті ${selectedCity}`
+                          : `🌸 ${citySectionCounts.zefir} в городе ${selectedCity}`
+                        : `🌸 ${zefirMakersCount} ${lang === 'uk' ? 'майстерень' : 'мастерских'}`}
                     </span>
                   </div>
                   <div className="absolute bottom-4 left-4 right-4 text-white drop-shadow-md">
@@ -2003,11 +2126,25 @@ export default function ChocoRadarApp({
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <Link
-                    href={getLocalizedHref('/shokolad')}
+                    href={getSectionHref('chocolate')}
                     onClick={() => handleSelectSection('chocolate')}
                     className="rounded-full bg-[#f1e6da] hover:bg-[#e5d5c3] text-[#302016] px-4 py-2 text-xs font-extrabold transition"
                   >
-                    🍫 {lang === 'uk' ? 'Усі види шоколаду →' : 'Все виды шоколада →'}
+                    🍫 {lang === 'uk' ? 'Шоколад →' : 'Шоколад →'}
+                  </Link>
+                  <Link
+                    href={getSectionHref('cakes')}
+                    onClick={() => handleSelectSection('cakes')}
+                    className="rounded-full bg-[#f9e6ec] hover:bg-[#f2d0db] text-[#79243c] px-4 py-2 text-xs font-extrabold transition"
+                  >
+                    🎂 {lang === 'uk' ? 'Торти →' : 'Торты →'}
+                  </Link>
+                  <Link
+                    href={getSectionHref('zefir')}
+                    onClick={() => handleSelectSection('zefir')}
+                    className="rounded-full bg-[#faebd7] hover:bg-[#f2dbc0] text-[#8c4f12] px-4 py-2 text-xs font-extrabold transition"
+                  >
+                    🌸 {lang === 'uk' ? 'Зефірні букети →' : 'Зефирные букеты →'}
                   </Link>
                 </div>
               </div>
@@ -2053,7 +2190,7 @@ export default function ChocoRadarApp({
 
                   <div className="flex items-center gap-1 rounded-full p-1 bg-[#f1e6da] dark:bg-[#1a120e]">
                     <Link
-                      href={getLocalizedHref('/shokolad')}
+                      href={getSectionHref('chocolate')}
                       onClick={() => handleSelectSection('chocolate')}
                       className={`rounded-full px-3 py-1.5 text-xs font-extrabold transition ${
                         activeSection === 'chocolate'
@@ -2064,7 +2201,7 @@ export default function ChocoRadarApp({
                       🍫 {lang === 'uk' ? 'Шоколад' : 'Шоколад'}
                     </Link>
                     <Link
-                      href={getLocalizedHref('/torty')}
+                      href={getSectionHref('cakes')}
                       onClick={() => handleSelectSection('cakes')}
                       className={`rounded-full px-3 py-1.5 text-xs font-extrabold transition ${
                         activeSection === 'cakes'
@@ -2075,7 +2212,7 @@ export default function ChocoRadarApp({
                       🎂 {lang === 'uk' ? 'Торти' : 'Торты'}
                     </Link>
                     <Link
-                      href={getLocalizedHref('/zefir')}
+                      href={getSectionHref('zefir')}
                       onClick={() => handleSelectSection('zefir')}
                       className={`rounded-full px-3 py-1.5 text-xs font-extrabold transition ${
                         activeSection === 'zefir'
@@ -3140,13 +3277,13 @@ export default function ChocoRadarApp({
               : 'Шоколад • Авторские торты • Крафтовый зефир'}
           </div>
           <div className="flex flex-wrap justify-center gap-4 font-bold">
-            <Link href={getLocalizedHref('/shokolad')} onClick={() => handleSelectSection('chocolate')} className="hover:text-[#b06a1e]">
+            <Link href={getSectionHref('chocolate')} onClick={() => handleSelectSection('chocolate')} className="hover:text-[#b06a1e]">
               🍫 {lang === 'uk' ? 'Шоколад' : 'Шоколад'}
             </Link>
-            <Link href={getLocalizedHref('/torty')} onClick={() => handleSelectSection('cakes')} className="hover:text-[#b06a1e]">
+            <Link href={getSectionHref('cakes')} onClick={() => handleSelectSection('cakes')} className="hover:text-[#b06a1e]">
               🎂 {lang === 'uk' ? 'Торти' : 'Торты'}
             </Link>
-            <Link href={getLocalizedHref('/zefir')} onClick={() => handleSelectSection('zefir')} className="hover:text-[#b06a1e]">
+            <Link href={getSectionHref('zefir')} onClick={() => handleSelectSection('zefir')} className="hover:text-[#b06a1e]">
               🌸 {lang === 'uk' ? 'Зефір' : 'Зефир'}
             </Link>
             <Link href="/maysternya" className="hover:text-[#b06a1e]">
@@ -3310,6 +3447,8 @@ export default function ChocoRadarApp({
           getVariantUrl={getVariantUrl}
           handleSelectVariant={handleSelectVariant}
           catalogSummary={catalogSummary}
+          cityCountsForModal={cityCountsForModal}
+          activeRubricTotal={activeRubricTotal}
           isAssortmentDrawerOpen={isAssortmentDrawerOpen}
           setIsAssortmentDrawerOpen={setIsAssortmentDrawerOpen}
           drawerSectionTab={drawerSectionTab}

@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CITY_SEO_HUBS } from '@/data/blogData';
 import { MAKERS } from '@/data/chocolateData';
+import { GEO_VARIANT_TEMPLATES } from '@/data/programmaticSeo';
 import ChocoRadarApp from '@/components/ChocoRadarApp';
 import { getCatalogSummary, getMakersForSection } from '@/lib/catalogData';
 import { buildHreflangAlternates, SITE_NAME, SITE_URL } from '@/lib/siteConfig';
@@ -53,10 +54,11 @@ export default async function RuCityPage({ params }: CityPageProps) {
     notFound();
   }
 
+  const needle = (city.regionFilterId || city.cityNameUk).toLowerCase();
   const cityMakers = MAKERS.filter(
     (m) =>
-      (m.city || '').toLowerCase().includes(city.cityNameUk.toLowerCase()) ||
-      (m.regionCity || '').toLowerCase().includes(city.cityNameUk.toLowerCase())
+      (m.city || '').toLowerCase().includes(needle) ||
+      (m.regionCity || '').toLowerCase().includes(needle)
   );
 
   const url = `${SITE_URL}/ru/misto/${city.slug}`;
@@ -99,6 +101,18 @@ export default async function RuCityPage({ params }: CityPageProps) {
           articleTitleRu: `Крафтовые сладости: ${city.cityNameRu}`,
           articleUk: city.seoTextUk,
           articleRu: city.seoTextRu,
+          relatedLinks: [
+            {
+              titleUk: `Популярні розділи у місті ${city.cityNameUk}:`,
+              titleRu: `Популярные разделы (${city.cityNameRu}):`,
+              items: GEO_VARIANT_TEMPLATES.map((tpl) => ({
+                labelUk: `${tpl.shortUk} (${city.cityNameUk})`,
+                labelRu: `${tpl.shortRu} (${city.cityNameRu})`,
+                hrefUk: `/misto/${city.slug}/${tpl.variantSlug}`,
+                hrefRu: `/ru/misto/${city.slug}/${tpl.variantSlug}`,
+              })),
+            },
+          ],
           breadcrumbs: [
             { labelUk: 'Крафтові солодощі України', labelRu: 'Крафтовые сладости Украины', hrefUk: '/', hrefRu: '/ru' },
             { labelUk: 'Каталог майстерень України', labelRu: 'Каталог мастерских Украины', hrefUk: '/maysternya', hrefRu: '/maysternya' },

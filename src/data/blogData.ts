@@ -117,7 +117,7 @@ export const CITY_SEO_HUBS: CitySeoHub[] = [
     slug: 'odesa',
     cityNameUk: 'Одеса',
     cityNameRu: 'Одесса',
-    regionFilterId: 'Одеса / Південь',
+    regionFilterId: 'Одеса',
     h1Uk: 'Шоколадні букети, крафтовий шоколад без цукру та торти на замовлення в Одесі',
     h1Ru: 'Шоколадные букеты, крафтовый шоколад без сахара и торты на заказ в Одессе',
     descriptionUk:
@@ -133,7 +133,7 @@ export const CITY_SEO_HUBS: CitySeoHub[] = [
     slug: 'lutsk-volyn',
     cityNameUk: 'Луцьк та Волинь',
     cityNameRu: 'Луцк и Волынь',
-    regionFilterId: 'Луцьк / Волинь',
+    regionFilterId: 'Луцьк',
     h1Uk: 'Крафтові плитки шоколаду, шоколадні букети та сухофрукти в шоколаді — Луцьк і Волинь',
     h1Ru: 'Крафтовые плитки шоколада, шоколадные букеты и сухофрукты в шоколаде — Луцк и Волынь',
     descriptionUk:
