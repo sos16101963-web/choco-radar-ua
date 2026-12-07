@@ -222,8 +222,9 @@ export const CAKE_VARIANTS: ProductVariantItem[] = [
     shelfLifeUk: '48–72 години у холодильнику',
     shelfLifeRu: '48–72 часа в холодильнике',
     imageUrl: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85',
-    preferredMakerIds: ['bakerstreet-kyiv', 'tortiya-kharkiv', 'chebakery-kharkiv', 'syndykat-smaku-kharkiv'],
+    preferredMakerIds: ['tortonytusa-kharkiv', 'bakerstreet-kyiv', 'tortiya-kharkiv', 'chebakery-kharkiv', 'syndykat-smaku-kharkiv'],
     customDirectUrls: {
+      'tortonytusa-kharkiv': 'https://tortonytusa.com.ua/',
       'bakerstreet-kyiv': 'https://bakerstreet.ua/catalog/bento-torti',
       'tortiya-kharkiv': 'https://torti.kh.ua/bento-torty/',
       'chebakery-kharkiv': 'https://chebakery.com.ua/cake-gallery',

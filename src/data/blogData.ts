@@ -340,8 +340,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
       {
         hrefUk: '/maysternya',
-        labelUk: 'Усі 139 майстерень України',
-        labelRu: 'Все 139 мастерских Украины',
+        labelUk: 'Усі 159 майстерень України',
+        labelRu: 'Все 159 мастерских Украины',
       },
       {
         hrefUk: '/misto/kharkiv/shokolad',
@@ -838,8 +838,8 @@ export const BLOG_ARTICLES: BlogArticle[] = [
       },
       {
         hrefUk: '/maysternya',
-        labelUk: 'Прямі контакти 139 майстерень',
-        labelRu: 'Прямые контакты 139 мастерских',
+        labelUk: 'Прямі контакти 159 майстерень',
+        labelRu: 'Прямые контакты 159 мастерских',
       },
     ],
     sections: [

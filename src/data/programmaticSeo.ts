@@ -323,14 +323,23 @@ export function computeLandingStats(
 
 export const GEO_VARIANT_LANDINGS: GeoVariantLanding[] = PROGRAMMATIC_CITIES.flatMap((city) =>
   GEO_VARIANT_TEMPLATES.map((tpl) => {
-    const titleUk = `${tpl.labelUk} ${city.inUk} — від ${tpl.priceFallbackMin} грн, прямі контакти`;
-    const titleRu = `${tpl.labelRu} ${city.inRu} — от ${tpl.priceFallbackMin} грн, прямые контакты`;
+    const isBento = tpl.variantSlug === 'bento-torty';
+    const titleUk = isBento
+      ? `Бенто-торти ${city.inUk} (450–600 г) — від ${tpl.priceFallbackMin} грн, напис день у день`
+      : `${tpl.labelUk} ${city.inUk} — від ${tpl.priceFallbackMin} грн, прямі контакти`;
+    const titleRu = isBento
+      ? `Бенто-торты ${city.inRu} (450–600 г) — от ${tpl.priceFallbackMin} грн, надпись день в день`
+      : `${tpl.labelRu} ${city.inRu} — от ${tpl.priceFallbackMin} грн, прямые контакты`;
 
     const h1Uk = `${tpl.labelUk} ${city.inUk}`;
     const h1Ru = `${tpl.labelRu} ${city.inRu}`;
 
-    const metaDescUk = `${tpl.labelUk} ${city.inUk}: перевірені майстерні, чесне порівняння цін (орієнтовно ${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн), склад і прямий зв’язок у Telegram або Viber без комісії.`;
-    const metaDescRu = `${tpl.labelRu} ${city.inRu}: проверенные мастерские, честное сравнение цен (ориентировочно ${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн), состав и прямая связь в Telegram или Viber без комиссии.`;
+    const metaDescUk = isBento
+      ? `Замовити бенто-торт ${city.inUk} з вашим написом чи малюнком (450–600 г, ${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн). Перевірені кондитери міста, фото робіт, сайти та Instagram напряму без комісії.`
+      : `${tpl.labelUk} ${city.inUk}: перевірені майстерні, чесне порівняння цін (орієнтовно ${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн), склад і прямий зв’язок у Telegram або Viber без комісії.`;
+    const metaDescRu = isBento
+      ? `Заказать бенто-торт ${city.inRu} с вашей надписью или рисунком (450–600 г, ${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн). Проверенные кондитеры города, фото работ, сайты и Instagram напрямую без комиссии.`
+      : `${tpl.labelRu} ${city.inRu}: проверенные мастерские, честное сравнение цен (ориентировочно ${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн), состав и прямая связь в Telegram или Viber без комиссии.`;
 
     const leadUk = `Добірка перевірених виробників із замовленням ${city.inUk}: ${tpl.shelfOrLeadUk}. Прямі телефони, Instagram та сайти майстерень без націнок посередників.`;
     const leadRu = `Подборка проверенных производителей с заказом ${city.inRu}: ${tpl.shelfOrLeadRu}. Прямые телефоны, Instagram и сайты мастерских без наценок посредников.`;

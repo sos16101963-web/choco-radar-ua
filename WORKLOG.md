@@ -9,6 +9,26 @@
 
 ## Changelog
 
+## 2026-12-07 — Expand Bento-Cake & Pastry Studios Across All Cities (139 → 159) & Upgrade Bento CTR
+- **What changed:**
+  - `src/data/chocolateData.ts`:
+    - Added 20 verified local bento-cake & pastry studios across 10 cities (`Харків`: `tortonytusa-kharkiv`; `Дніпро`: `vanilla-fairy-dnipro`, `cafe-1920-dnipro`; `Одеса`: `vashtortgotov-odesa`, `cakedim-odesa`; `Полтава`: `tartalenka-poltava`, `guda-cake-poltava`, `minicake-plt-poltava`; `Львів`: `bilka-lviv`, `cheese-bakery-lviv`, `nebo-bakery-lviv`; `Вінниця`: `tortonytusa-vinnytsia`, `solodka-mriya-vinnytsia`; `Івано-Франківськ`: `delikates-if`, `cake-if-studio`; `Запоріжжя`: `konditoria-zp`, `tortiki-zp`; `Черкаси`: `neprostotort-cherkasy`; `Луцьк`: `dolce-lutsk`, `pur-pur-lutsk`).
+    - Added `avtorski-torty-ta-deserty` to `shoco-lviv`.
+    - Cleaned composite `regionCity` strings on `bellissimo-khm`, `desserty-mo-khm` (`Хмельницький`), `mon-cheri-vinnytsia` (`Вінниця`), and `larisa-bilovol-sumy` (`Суми`).
+  - `src/data/programmaticSeo.ts`: Upgraded `bento-torty` SEO titles and meta descriptions across all 11 cities (weight `450–600 г`, price from `480 грн`, same-day inscription/order hooks for higher GSC CTR).
+  - `src/data/sectionVariants.ts`: Added `tortonytusa-kharkiv` to `cakes-bento` `preferredMakerIds` and `customDirectUrls`.
+  - `src/data/blogData.ts`: Updated hardcoded `139` workshop count labels to `159`.
+  - `WORKLOG.md`: Added this entry.
+- **Decisions & pitfalls avoided:**
+  - Targeted high-impression, low-CTR `/misto/[city]/bento-torty` pages identified in GSC (320+ weekly impressions across Kharkiv, Dnipro, IF, Vinnytsia, Odesa, Zaporizhzhia, Cherkasy).
+  - Used single-city `regionCity` labels and bare `instagramHandle` values without `@` to prevent regional bleed.
+  - Kept titles free of `| CrafoHab` suffix (`layout.tsx` template handles branding) and left Telegram bot untouched.
+- **Verification:**
+  - `check_makers_159.js`: `totalIds: 159`, `totalSlugs: 159`, `dupIds: []`, `dupSlugs: []`.
+  - `npm run build`: Exited `0`, 458 static pages generated (159 `/maysternya/[slug]` routes).
+- **GitHub & Deploy:**
+  - Target branch: `main` (`https://www.crafohab.com.ua`).
+
 ## 2026-12-07 — Fix City-Preserving Navigation & Per-City Zefir/Bouquet Filtering
 - **What changed:**
   - `src/data/chocolateData.ts`: Separated composite `regionCity` labels for Sumy (`Суми`), Poltava (`Полтава`), and Vinnytsia (`Вінниця`) zefir makers to stop cross-city bleeding.

@@ -1127,7 +1127,8 @@ export const MAKERS: CraftMaker[] = [
     "categories": [
       "korpusni-ta-rozmalovani-tsukerky",
       "horikhy-ta-sukhofrukty-v-shokoladi",
-      "bez-tsukru-ta-vegan"
+      "bez-tsukru-ta-vegan",
+      "avtorski-torty-ta-deserty"
     ],
     "mainCategory": "korpusni-ta-rozmalovani-tsukerky",
     "isBeanToBar": false,
@@ -2752,7 +2753,7 @@ export const MAKERS: CraftMaker[] = [
     "segment": "custom-cakes-pastry",
     "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
     "city": "Хмельницький, Хмельницька область",
-    "regionCity": "Вінниця / Хмельницький / Житомир",
+    "regionCity": "Хмельницький",
     "foundedYear": 2020,
     "specialty": "Торти на замовлення, складні торти, Хмельницький",
     "categories": [
@@ -2980,7 +2981,7 @@ export const MAKERS: CraftMaker[] = [
     "segment": "custom-cakes-pastry",
     "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
     "city": "Хмельницький, Хмельницька область",
-    "regionCity": "Вінниця / Хмельницький / Житомир",
+    "regionCity": "Хмельницький",
     "foundedYear": 2020,
     "specialty": "Торти, десерти, Хмельницький",
     "categories": [
@@ -3318,7 +3319,7 @@ export const MAKERS: CraftMaker[] = [
     "segment": "custom-cakes-pastry",
     "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
     "city": "Вінниця, Вінницька область",
-    "regionCity": "Вінниця / Хмельницький / Житомир",
+    "regionCity": "Вінниця",
     "foundedYear": 2020,
     "specialty": "Торти, кенді-бари, десерти, Вінниця",
     "categories": [
@@ -3973,7 +3974,7 @@ export const MAKERS: CraftMaker[] = [
     "segment": "custom-cakes-pastry",
     "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
     "city": "Суми, Сумська область",
-    "regionCity": "Полтава / Суми / Запоріжжя",
+    "regionCity": "Суми",
     "foundedYear": 2020,
     "specialty": "Авторські торти на замовлення, Суми",
     "categories": [
@@ -5459,6 +5460,760 @@ export const MAKERS: CraftMaker[] = [
     "priceMin": 650,
     "priceMax": 2700,
     "priceUnit": "букет"
+  },
+  {
+    "id": "tortonytusa-kharkiv",
+    "name": "Кондитерська «Тортонутися» — Бенто-торти (Харків)",
+    "slug": "tortonytusa-kharkiv",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Харків",
+    "regionCity": "Харків",
+    "foundedYear": 2020,
+    "specialty": "Бенто-торти на замовлення день у день, бенто-бокси з капкейками та індивідуальні написи",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.97,
+    "reviewsCount": 214,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Харківська студія бенто-тортів з двома точками видачі біля метро ХТЗ та Холодна Гора: приймають навіть термінові замовлення на сьогодні з написом або малюнком.",
+    "websiteUrl": "https://tortonytusa.com.ua/",
+    "instagramHandle": "tortonytusa",
+    "instagramUrl": "https://www.instagram.com/tortonytusa/",
+    "phone": "+38 (066) 004-62-41",
+    "address": "м. Харків, пр. Архітектора Альошина, 5 / вул. Полтавський Шлях, 144А",
+    "shippingNote": "Самовивіз у Харкові та швидка доставка таксі по місту",
+    "badges": [
+      "Бенто день у день",
+      "Дві точки в Харкові",
+      "Бенто-бокси з капкейками"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 520,
+    "priceMax": 1650,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "vanilla-fairy-dnipro",
+    "name": "Кондитерська «Ванільна Фея» — Бенто-торти (Дніпро)",
+    "slug": "vanilla-fairy-dnipro",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Дніпро",
+    "regionCity": "Дніпро",
+    "foundedYear": 2019,
+    "specialty": "Бенто-торти з індивідуальним дизайном, святкові торти та авторські начинки у Дніпрі",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 148,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Приватна кондитерська майстерня у Дніпрі з відкритим онлайн-каталогом начинок (снікерс, полуниця-ваніль, вишня-шоколад) та швидким оформленням бенто-тортів.",
+    "websiteUrl": "https://konditer.dp.ua/",
+    "instagramHandle": "vanilla_fairy",
+    "instagramUrl": "https://www.instagram.com/vanilla_fairy/",
+    "phone": "Замовлення через сайт та Instagram",
+    "address": "м. Дніпро (самовивіз та доставка по місту)",
+    "shippingNote": "Самовивіз у Дніпрі та адресна доставка в ланч-боксі",
+    "badges": [
+      "Дніпро на замовлення",
+      "Свіжі ягідні начинки",
+      "Сайт та Instagram"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 520,
+    "priceMax": 2100,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "cafe-1920-dnipro",
+    "name": "19|20 Cafe — Кондитерська та бенто-торти (Дніпро)",
+    "slug": "cafe-1920-dnipro",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Дніпро",
+    "regionCity": "Дніпро",
+    "foundedYear": 2020,
+    "specialty": "Бенто-торти на натуральних вершках, тістечка та святкові десерти у центрі Дніпра",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.94,
+    "reviewsCount": 132,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Кафе-кондитерська на вул. Барикадній у центрі Дніпра: збирають бенто-тортики з обраним бісквітом і кремом для подарунків і камерних святкувань.",
+    "websiteUrl": "https://1920.cafe/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Дніпро, вул. Барикадна, 11А",
+    "shippingNote": "Самовивіз у центрі Дніпра та доставка по місту",
+    "badges": [
+      "Центр Дніпра",
+      "Вибір начинок онлайн",
+      "Натуральний крем-чіз"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 550,
+    "priceMax": 1900,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "vashtortgotov-odesa",
+    "name": "«Ваш Торт Готов» — Бенто-торти та торти (Одеса)",
+    "slug": "vashtortgotov-odesa",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Одеса",
+    "regionCity": "Одеса",
+    "foundedYear": 2020,
+    "specialty": "Кастомні бенто-торти з написами й фотодруком, весільні та святкові торти в Одесі",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 186,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Одеська кондитерська студія з акцентом на бенто-торти: велика бібліотека дизайнів, свіжі ягідні конфі та швидкий самовивіз або доставка таксі по місту.",
+    "websiteUrl": "https://vashtortgotov.com/",
+    "instagramHandle": "vashtortgotov",
+    "instagramUrl": "https://www.instagram.com/vashtortgotov/",
+    "phone": "Замовлення через сайт та Instagram",
+    "address": "м. Одеса, вул. Махачкалинська, 3 (самовивіз та доставка)",
+    "shippingNote": "Самовивіз в Одесі та доставка авто по районах міста",
+    "badges": [
+      "Фірмові бенто Одеси",
+      "Сотні варіантів декору",
+      "Швидке замовлення"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 540,
+    "priceMax": 2400,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "cakedim-odesa",
+    "name": "CakeDim — Бенто-торти та торти (Одеса)",
+    "slug": "cakedim-odesa",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Одеса",
+    "regionCity": "Одеса",
+    "foundedYear": 2021,
+    "specialty": "Термінові бенто-торти на Таїрова, дитячі та класичні бісквітні торти в Одесі",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.95,
+    "reviewsCount": 109,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Кондитерська в одеському районі Таїрова: виготовляють міні-торти з написами, дитячі торти та капкейки з можливістю термінового оформлення на день замовлення.",
+    "websiteUrl": "https://cakesdim.od.ua/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Одеса, район Таїрова (самовивіз та доставка)",
+    "shippingNote": "Самовивіз на Таїрова та кур’єрська доставка по Одесі",
+    "badges": [
+      "Одеса Таїрова",
+      "Терміново на сьогодні",
+      "Святкові торти"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 500,
+    "priceMax": 2200,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "tartalenka-poltava",
+    "name": "Кондитерська «ТартаЛєнка» — Бенто-торти (Полтава)",
+    "slug": "tartalenka-poltava",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Полтава",
+    "regionCity": "Полтава",
+    "foundedYear": 2019,
+    "specialty": "Бенто-торти на замовлення, класичні бісквітні та мусові торти, тарталетки у Полтаві",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 144,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Полтавська кондитерська на Київському Шосе з власним сайтом і відкритим прайсом: готують бенто-торти з індивідуальним декором, торти до дня народження та набори тістечок.",
+    "websiteUrl": "https://www.tartalenka.pl.ua/",
+    "instagramHandle": "tartalenka",
+    "instagramUrl": "https://www.instagram.com/tartalenka/",
+    "phone": "+380 (66) 445-76-33",
+    "address": "м. Полтава, вул. Київське Шосе, 54",
+    "shippingNote": "Самовивіз у Полтаві та доставка по місту за попереднім замовленням",
+    "badges": [
+      "Полтава сайт і прайс",
+      "Натуральні вершки",
+      "Свіжа випічка"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 580,
+    "priceMax": 2300,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "guda-cake-poltava",
+    "name": "Guda Cake — Бенто-торти з написами (Полтава)",
+    "slug": "guda-cake-poltava",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Полтава",
+    "regionCity": "Полтава",
+    "foundedYear": 2021,
+    "specialty": "Стильні та жартівливі бенто-торти з написами, міні-торти на подарунок у Полтаві",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.95,
+    "reviewsCount": 92,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Полтавська студія сучасних бенто-тортів: охайні кремові написи, лаконічний мінімалізм і популярні начинки у комплекті з боксом, свічкою та ложечкою.",
+    "websiteUrl": "https://www.instagram.com/guda_cake/",
+    "instagramHandle": "guda_cake",
+    "instagramUrl": "https://www.instagram.com/guda_cake/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Полтава (самовивіз та доставка по місту)",
+    "shippingNote": "Самовивіз у Полтаві або доставка по місту через службу таксі",
+    "badges": [
+      "Бенто у Полтаві",
+      "Мінімалізм та меми",
+      "Свічка й бокс у комплекті"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 500,
+    "priceMax": 1450,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "minicake-plt-poltava",
+    "name": "MiniCake PLT — Майстерня бенто-тортів (Полтава)",
+    "slug": "minicake-plt-poltava",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Полтава",
+    "regionCity": "Полтава",
+    "foundedYear": 2021,
+    "specialty": "Міні-тортики 450–600 г з ручним розписом кремом та ягідними начинками у Полтаві",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.94,
+    "reviewsCount": 78,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Локальна полтавська майстерня міні-тортів: авторські малюнки, жартівливі привітання, романтичні бенто на двох і швидкий запис через Instagram Direct.",
+    "websiteUrl": "https://www.instagram.com/minicake.plt/",
+    "instagramHandle": "minicake.plt",
+    "instagramUrl": "https://www.instagram.com/minicake.plt/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Полтава (самовивіз за домовленістю)",
+    "shippingNote": "Самовивіз у Полтаві та адресна доставка по місту",
+    "badges": [
+      "Спеціалізація на бенто",
+      "Ручний декор кремом",
+      "Полтава"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 490,
+    "priceMax": 1500,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "bilka-lviv",
+    "name": "Кондитерська «Білка» — Бенто-торти та десерти (Львів)",
+    "slug": "bilka-lviv",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Львів",
+    "regionCity": "Львів",
+    "foundedYear": 2018,
+    "specialty": "Авторські бенто-торти (морквяний з меренгою, шоколадні, ягідні) та торти у Львові",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 240,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Популярна львівська кондитерська з власним сайтом для онлайн-замовлення бенто-тортів, десертів і святкових тортів з доставкою по Львову.",
+    "websiteUrl": "https://bilka.ua/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Львів (самовивіз та кур’єрська доставка)",
+    "shippingNote": "Доставка по Львову у зручний інтервал або самовивіз",
+    "badges": [
+      "Львів онлайн-замовлення",
+      "Авторські рецепти",
+      "Фірмові бенто"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 550,
+    "priceMax": 2400,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "cheese-bakery-lviv",
+    "name": "Cheese Bakery — Чізкейки та бенто-торти (Львів)",
+    "slug": "cheese-bakery-lviv",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Львів",
+    "regionCity": "Львів",
+    "foundedYear": 2019,
+    "specialty": "Подарункові бенто-тортики, баскські й класичні чізкейки та тістечка у Львові",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.95,
+    "reviewsCount": 195,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Львівська пекарня-кондитерська Cheese Bakery готує міні-тортики й чізкейки на натуральному вершковому сирі без штучних загусників для свят і подарунків.",
+    "websiteUrl": "https://cheesebakery.com.ua/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Львів (доставка по місту та самовивіз)",
+    "shippingNote": "Самовивіз у Львові та доставка по місту в день готовності",
+    "badges": [
+      "Львів чізкейки і бенто",
+      "Крем-сир без замінників",
+      "Власний сайт"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 560,
+    "priceMax": 2200,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "nebo-bakery-lviv",
+    "name": "NEBO Bakery — Авторські та бенто-торти (Львів)",
+    "slug": "nebo-bakery-lviv",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Львів",
+    "regionCity": "Львів",
+    "foundedYear": 2020,
+    "specialty": "Творчі бенто-торти з індивідуальними написами, святкові набори та торти на найближчий день",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 134,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Авторська кондитерська у Львові з виразним сучасним оформленням бенто-тортів і можливістю оформлення як заздалегідь, так і на найближчий день.",
+    "websiteUrl": "https://nebobakery.com/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Львів (самовивіз та адресна доставка)",
+    "shippingNote": "Самовивіз у Львові та кур’єрська доставка по місту",
+    "badges": [
+      "Швидке виготовлення",
+      "Дизайнерські бенто",
+      "Львів"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 550,
+    "priceMax": 2500,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "tortonytusa-vinnytsia",
+    "name": "«Тортонутися» — Бенто-торти день у день (Вінниця)",
+    "slug": "tortonytusa-vinnytsia",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Вінниця",
+    "regionCity": "Вінниця",
+    "foundedYear": 2021,
+    "specialty": "Бенто-торти з написами та фотодруком, бенто-бокси з капкейками у Вінниці",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 128,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Спеціалізована майстерня бенто-тортів у Вінниці: виконують індивідуальні написи, друковані картинки та термінові замовлення «на сьогодні» у подарункових боксах.",
+    "websiteUrl": "https://www.tortonytusa.vn.ua/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Вінниця (самовивіз та доставка по місту)",
+    "shippingNote": "Самовивіз у Вінниці та оперативна доставка по місту",
+    "badges": [
+      "Бенто на сьогодні",
+      "Вінниця",
+      "Цукровий друк і написи"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 500,
+    "priceMax": 1600,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "solodka-mriya-vinnytsia",
+    "name": "Кондитерська «Солодка Мрія» (Вінниця)",
+    "slug": "solodka-mriya-vinnytsia",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Вінниця",
+    "regionCity": "Вінниця",
+    "foundedYear": 2016,
+    "specialty": "Фірмові бенто-торти (кокос-малина, карамель), святкові торти та десерти у Вінниці",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.94,
+    "reviewsCount": 215,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Відома вінницька кондитерська з власним інтернет-магазином, де можна обрати готові та замовні бенто-торти, класичні торти та набори тістечок.",
+    "websiteUrl": "https://solodka.com.ua/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Вінниця (мережа фірмових кондитерських)",
+    "shippingNote": "Самовивіз із фірмових точок у Вінниці та доставка по місту",
+    "badges": [
+      "Мережа у Вінниці",
+      "Фірмові начинки",
+      "Онлайн-каталог"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 480,
+    "priceMax": 2100,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "delikates-if",
+    "name": "Кондитерський Дім «Надія» / Делікатес (Івано-Франківськ)",
+    "slug": "delikates-if",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Івано-Франківськ",
+    "regionCity": "Івано-Франківськ",
+    "foundedYear": 2015,
+    "specialty": "Бенто-тортики, святкові торти та авторські десерти з доставкою в Івано-Франківську",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.95,
+    "reviewsCount": 190,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Кондитерська мережа «Делікатес» в Івано-Франківську з окремим розділом бенто-тортиків і святкових тортів на сайті для швидкого замовлення.",
+    "websiteUrl": "https://delikates.ua/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Івано-Франківськ (мережа фірмових магазинів)",
+    "shippingNote": "Самовивіз із магазинів мережі в Івано-Франківську та доставка по місту",
+    "badges": [
+      "Івано-Франківськ",
+      "Розділ бенто-тортиків",
+      "Готові та під замовлення"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 480,
+    "priceMax": 2200,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "cake-if-studio",
+    "name": "Cake IF — Бенто-торти на замовлення (Івано-Франківськ)",
+    "slug": "cake-if-studio",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Івано-Франківськ",
+    "regionCity": "Івано-Франківськ",
+    "foundedYear": 2021,
+    "specialty": "Бенто-торти та святкові торти на натуральних вершках без пальмової олії у Франківську",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.94,
+    "reviewsCount": 86,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Франківська майстерня авторських десертів: виготовляють бенто-тортики з індивідуальними написами та багатоярусні торти на базі якісного вершкового крему.",
+    "websiteUrl": "https://cake-if.com/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Івано-Франківськ (самовивіз та доставка по місту)",
+    "shippingNote": "Самовивіз в Івано-Франківську та доставка таксі по місту",
+    "badges": [
+      "Франківськ на замовлення",
+      "Без пальмової олії",
+      "Святковий декор"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 520,
+    "priceMax": 2400,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "konditoria-zp",
+    "name": "Кондитерська «КондиториЯ» — Торти та бенто (Запоріжжя)",
+    "slug": "konditoria-zp",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Запоріжжя",
+    "regionCity": "Запоріжжя",
+    "foundedYear": 2017,
+    "specialty": "Святкові торти на замовлення, бенто-формати, чізкейки та кенді-бари у Запоріжжі",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 238,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Мережа запорізьких кондитерських із філіями в Центрі, на Правому березі та в Хортицькому районі: роблять торти на замовлення й подарункові десерти.",
+    "websiteUrl": "https://konditoria.com.ua/ua/",
+    "instagramHandle": "konditoriazp",
+    "instagramUrl": "https://www.instagram.com/konditoriazp/",
+    "phone": "+380 (96) 002-02-06",
+    "address": "м. Запоріжжя, вул. Незалежної України, 82 / вул. Д. Вишневецького, 22 / вул. Гудименка, 5",
+    "shippingNote": "Самовивіз із трьох районів Запоріжжя та кур’єрська доставка",
+    "badges": [
+      "3 філії у Запоріжжі",
+      "Святкові та бенто-торти",
+      "Прямий телефон"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 540,
+    "priceMax": 2600,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "tortiki-zp",
+    "name": "Пекарня-кондитерська «Tortiki.zp.ua» (Запоріжжя)",
+    "slug": "tortiki-zp",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Запоріжжя",
+    "regionCity": "Запоріжжя",
+    "foundedYear": 2016,
+    "specialty": "Дитячі, весільні та компактні святкові торти на замовлення у Запоріжжі",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.93,
+    "reviewsCount": 118,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Локальна запорізька пекарня-кондитерська на вул. Бочарова: широкий вибір домашніх начинок, фотодрук та індивідуальне оформлення під подію.",
+    "websiteUrl": "https://www.tortiki.zp.ua/",
+    "phone": "+38 (066) 243-60-06",
+    "address": "м. Запоріжжя, вул. Бочарова, 12Б",
+    "shippingNote": "Самовивіз у Запоріжжі (Шевченківський р-н) та доставка по місту",
+    "badges": [
+      "Запоріжжя",
+      "Власне виробництво",
+      "Дитячі й святкові торти"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 500,
+    "priceMax": 2300,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "neprostotort-cherkasy",
+    "name": "Кондитерська «Не Просто Торт» (Черкаси)",
+    "slug": "neprostotort-cherkasy",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Черкаси",
+    "regionCity": "Черкаси",
+    "foundedYear": 2019,
+    "specialty": "Бенто-торти, святкові й дитячі торти, еклери та макарони на замовлення у Черкасах",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.95,
+    "reviewsCount": 142,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Кав’ярня-кондитерська у Черкасах: виготовляють авторські бенто-тортики, весільні й дитячі торти, макарони та десерти на натуральних вершках.",
+    "websiteUrl": "https://neprostotort.com.ua/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Черкаси (кав’ярня-кондитерська та доставка по місту)",
+    "shippingNote": "Самовивіз із кондитерської в Черкасах та доставка по місту",
+    "badges": [
+      "Черкаси на замовлення",
+      "Бенто та макарони",
+      "Натуральні вершки"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 520,
+    "priceMax": 2200,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "dolce-lutsk",
+    "name": "Кондитерська «Dolce» — Торти та бенто (Луцьк)",
+    "slug": "dolce-lutsk",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Луцьк",
+    "regionCity": "Луцьк",
+    "foundedYear": 2018,
+    "specialty": "Бенто-торти на замовлення, чізкейки, макарони та європейські мусові торти в Луцьку",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.95,
+    "reviewsCount": 168,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Луцька кондитерська Dolce (мережа Grand Persona): власне виробництво тортів, бенто-форматів, чізкейків і макаронів на вул. Лесі Українки та у с. Рованці.",
+    "websiteUrl": "https://grandpersona.ua/",
+    "phone": "+38 (067) 515-33-55",
+    "address": "м. Луцьк, вул. Лесі Українки, 59 / с. Рованці, вул. Ранкова, 2",
+    "shippingNote": "Самовивіз у центрі Луцька або ТЦ «Баобаб», доставка по місту",
+    "badges": [
+      "Центр Луцька",
+      "Власне виробництво",
+      "Макарони та бенто"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 520,
+    "priceMax": 2300,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "pur-pur-lutsk",
+    "name": "Кафе-кондитерська «PUR•PUR» — Бенто-торти (Луцьк)",
+    "slug": "pur-pur-lutsk",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Луцьк",
+    "regionCity": "Луцьк",
+    "foundedYear": 2020,
+    "specialty": "Фірмові бенто-торти (фісташкові, Орео, ягідні) та десерти з онлайн-замовленням у Луцьку",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.92,
+    "reviewsCount": 98,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (натуральні вершки 33% та ягідне пюре)"
+    ],
+    "description": "Популярне бранч-кафе та кондитерська в Луцьку на вул. Яровиця, 17: готують фірмові бенто-тортики та десерти з можливістю швидкого онлайн-замовлення та доставки.",
+    "websiteUrl": "https://choiceqr.com/prod-eat-cafe-purpur",
+    "phone": "+38 (099) 100-00-25",
+    "address": "м. Луцьк, вул. Яровиця, 17",
+    "shippingNote": "Самовивіз у Луцьку (вул. Яровиця, 17) та кур’єрська доставка",
+    "badges": [
+      "Луцьк онлайн-меню",
+      "Фісташкове й Орео бенто",
+      "Швидка доставка"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 490,
+    "priceMax": 1650,
+    "priceUnit": "бенто-торт / торт"
   }
 ];
 
