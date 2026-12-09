@@ -10,6 +10,16 @@ export interface BreadcrumbTrailItem {
   hrefRu?: string;
 }
 
+export interface MakerRuTranslation {
+  name?: string;
+  city?: string;
+  specialty?: string;
+  description?: string;
+  address?: string;
+  shippingNote?: string;
+  priceUnit?: string;
+}
+
 export interface CatalogMaker {
   id: string;
   name: string;
@@ -32,6 +42,11 @@ export interface CatalogMaker {
   priceMin?: number;
   priceMax?: number;
   priceUnit?: string;
+  ru?: MakerRuTranslation;
+  hasNovaPoshta?: boolean;
+  isSameDay?: boolean;
+  isSugarFree?: boolean;
+  isUnder1000?: boolean;
 }
 
 export interface CatalogCityCount {
@@ -373,5 +388,40 @@ export function localizeText(text: string, lang: Lang): string {
     .replace(/Полтави/g, 'Полтавы')
     .replace(/Полтаві/g, 'Полтаве')
     .replace(/Рівне(?![а-яіїєґ])/g, 'Ровно')
-    .replace(/Чернівці(?![а-яіїєґ])/g, 'Черновцы');
+    .replace(/Рівненська/g, 'Ровенская')
+    .replace(/Чернівці(?![а-яіїєґ])/g, 'Черновцы')
+    .replace(/Чернівецька/g, 'Черновицкая')
+    .replace(/Миколаїв(?![а-яіїєґ])/g, 'Николаев')
+    .replace(/Миколаївська/g, 'Николаевская')
+    .replace(/Хмельницький/g, 'Хмельницкий')
+    .replace(/Хмельницька/g, 'Хмельницкая')
+    .replace(/Запоріжжя/g, 'Запорожье')
+    .replace(/Івано-Франківськ/g, 'Ивано-Франковск')
+    .replace(/Кропивницький/g, 'Кропивницкий')
+    .replace(/Тернопіль/g, 'Тернополь')
+    .replace(/Кременчук/g, 'Кременчуг')
+    .replace(/Ніжин/g, 'Нежин')
+    .replace(/Обухів/g, 'Обухов')
+    .replace(/Закарпатська/g, 'Закарпатская')
+    .replace(/Дніпропетровська/g, 'Днепропетровская')
+    .replace(/Чернігівська/g, 'Черниговская')
+    .replace(/Сумська/g, 'Сумская')
+    .replace(/Волинь/g, 'Волынь')
+    .replace(/Зміїнець/g, 'Змеинец')
+    .replace(/Вся Україна/g, 'Вся Украина')
+    .replace(/Україна(?![а-яіїєґ])/g, 'Украина')
+    .replace(/України(?![а-яіїєґ])/g, 'Украины')
+    .replace(/Україні(?![а-яіїєґ])/g, 'Украине');
+}
+
+export function getLocalizedMakerField(
+  maker: Pick<CatalogMaker, 'name' | 'city' | 'specialty' | 'description' | 'address' | 'shippingNote' | 'priceUnit' | 'ru'>,
+  field: keyof MakerRuTranslation,
+  lang: Lang
+): string {
+  const ukValue = maker[field] || '';
+  if (lang === 'uk') return ukValue;
+  const ruOverride = maker.ru?.[field];
+  if (ruOverride) return ruOverride;
+  return localizeText(ukValue, 'ru');
 }

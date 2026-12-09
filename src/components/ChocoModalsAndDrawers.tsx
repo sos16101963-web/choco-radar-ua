@@ -32,6 +32,7 @@ import {
   CatalogMaker,
   CatalogSummary,
   cleanDisplayName,
+  getLocalizedMakerField,
   getMakerCategoryUrl,
   Lang,
   localizeText,
@@ -686,10 +687,10 @@ export default function ChocoModalsAndDrawers({
                                   onClick={() => setIsSommelierDrawerOpen(false)}
                                   className="font-bold text-xs truncate block hover:text-[#b06a1e]"
                                 >
-                                  #{idx + 1} {localizeText(m.name, lang)}
+                                  #{idx + 1} {getLocalizedMakerField(m, 'name', lang)}
                                 </Link>
                                 <div className="text-[11px] opacity-75 truncate">
-                                  {localizeText(m.city, lang)} • ★ {m.rating}
+                                  {getLocalizedMakerField(m, 'city', lang)} • ★ {m.rating}
                                 </div>
                               </div>
                               <a
@@ -769,10 +770,10 @@ export default function ChocoModalsAndDrawers({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="font-serif text-xl font-bold">
-                  {localizeText(activeMakerModal.name, lang)}
+                  {getLocalizedMakerField(activeMakerModal, 'name', lang)}
                 </h2>
                 <p className="text-xs text-[#4a382e]">
-                  {localizeText(activeMakerModal.city, lang)} • ★ {activeMakerModal.rating}
+                  {getLocalizedMakerField(activeMakerModal, 'city', lang)} • ★ {activeMakerModal.rating}
                 </p>
               </div>
               <button
@@ -797,7 +798,7 @@ export default function ChocoModalsAndDrawers({
               </div>
             )}
             <p className="text-xs sm:text-sm leading-relaxed">
-              {localizeText(activeMakerModal.description, lang)}
+              {getLocalizedMakerField(activeMakerModal, 'description', lang)}
             </p>
             <div className="bg-[#f1e6da] rounded-2xl p-3.5 text-xs space-y-1">
               <div>
@@ -806,7 +807,7 @@ export default function ChocoModalsAndDrawers({
               {activeMakerModal.address && (
                 <div>
                   <strong>{lang === 'uk' ? 'Адреса:' : 'Адрес:'}</strong>{' '}
-                  {localizeText(activeMakerModal.address, lang)}
+                  {getLocalizedMakerField(activeMakerModal, 'address', lang)}
                 </div>
               )}
             </div>
@@ -1778,7 +1779,7 @@ export default function ChocoModalsAndDrawers({
                                       onClick={() => setIsFavoritesDrawerOpen(false)}
                                       className="font-serif font-bold text-sm leading-snug hover:text-[#b06a1e] hover:underline"
                                     >
-                                      {cleanDisplayName(localizeText(maker.name, lang))}
+                                      {cleanDisplayName(getLocalizedMakerField(maker, 'name', lang))}
                                     </Link>
                                     <button
                                       type="button"
@@ -1792,12 +1793,16 @@ export default function ChocoModalsAndDrawers({
                                   <div className="flex items-center gap-2 text-[11px] font-bold">
                                     <span className="inline-flex items-center gap-1 opacity-80">
                                       <MapPin className="w-3 h-3 text-[#b06a1e]" />
-                                      {localizeText(maker.city, lang)}
+                                      {getLocalizedMakerField(maker, 'city', lang)}
                                     </span>
                                     <span className="text-[#b06a1e]">★ {maker.rating}</span>
                                   </div>
                                   <p className="text-[11px] opacity-80 line-clamp-2">
-                                    {localizeText(maker.specialty || maker.description, lang)}
+                                    {getLocalizedMakerField(
+                                      maker,
+                                      maker.specialty ? 'specialty' : 'description',
+                                      lang
+                                    )}
                                   </p>
                                 </div>
                               </div>
@@ -1877,7 +1882,7 @@ export default function ChocoModalsAndDrawers({
                                         onClick={() => setIsFavoritesDrawerOpen(false)}
                                         className="font-serif font-bold text-xs hover:text-[#b06a1e] hover:underline block"
                                       >
-                                        {cleanDisplayName(localizeText(maker.name, lang))}
+                                        {cleanDisplayName(getLocalizedMakerField(maker, 'name', lang))}
                                       </Link>
                                     </th>
                                   ))}
@@ -1890,7 +1895,7 @@ export default function ChocoModalsAndDrawers({
                                   </td>
                                   {compareSlice.map((m) => (
                                     <td key={m.id} className="py-2.5 px-2.5 font-medium">
-                                      {localizeText(m.city, lang)}
+                                      {getLocalizedMakerField(m, 'city', lang)}
                                     </td>
                                   ))}
                                 </tr>
@@ -1910,7 +1915,7 @@ export default function ChocoModalsAndDrawers({
                                   </td>
                                   {compareSlice.map((m) => (
                                     <td key={m.id} className="py-2.5 px-2.5 leading-snug opacity-90">
-                                      {localizeText(m.specialty, lang)}
+                                      {getLocalizedMakerField(m, 'specialty', lang)}
                                     </td>
                                   ))}
                                 </tr>
@@ -1920,7 +1925,7 @@ export default function ChocoModalsAndDrawers({
                                   </td>
                                   {compareSlice.map((m) => (
                                     <td key={m.id} className="py-2.5 px-2.5 leading-snug opacity-85">
-                                      {localizeText(m.shippingNote, lang)}
+                                      {getLocalizedMakerField(m, 'shippingNote', lang)}
                                     </td>
                                   ))}
                                 </tr>

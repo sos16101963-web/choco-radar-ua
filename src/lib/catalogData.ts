@@ -1,4 +1,5 @@
-import { CraftMaker, MAKERS } from '@/data/chocolateData';
+import { CraftMaker, MAKERS, PRODUCTS } from '@/data/chocolateData';
+import { MAKERS_RU } from '@/data/makersRu';
 import type { MacroSectionId } from '@/data/sectionVariants';
 import type { CatalogCityCount, CatalogMaker, CatalogSummary } from './homePreviewData';
 
@@ -37,7 +38,63 @@ function isCityMatch(m: CraftMaker, cityId: string): boolean {
   return c.includes(needle) || r.includes(needle);
 }
 
+const productPricesByMaker = new Map<string, { min: number; max: number }>();
+for (const p of PRODUCTS) {
+  if (typeof p.priceUah !== 'number' || p.priceUah <= 0) continue;
+  const existing = productPricesByMaker.get(p.makerId);
+  if (!existing) {
+    productPricesByMaker.set(p.makerId, { min: p.priceUah, max: p.priceUah });
+  } else {
+    if (p.priceUah < existing.min) existing.min = p.priceUah;
+    if (p.priceUah > existing.max) existing.max = p.priceUah;
+  }
+}
+
 export function toCatalogMaker(m: CraftMaker): CatalogMaker {
+  const productPrice = productPricesByMaker.get(m.id);
+  const effectivePriceMin =
+    typeof m.priceMin === 'number' ? m.priceMin : productPrice?.min;
+  const effectivePriceMax =
+    typeof m.priceMax === 'number'
+      ? m.priceMax
+      : productPrice && productPrice.max > (effectivePriceMin ?? 0)
+      ? productPrice.max
+      : undefined;
+
+  const textBlob = [
+    m.name,
+    m.specialty,
+    m.description,
+    m.shippingNote,
+    m.address,
+    ...(m.badges || []),
+    ...(m.cacaoOrigin || []),
+  ]
+    .join(' ')
+    .toLowerCase();
+
+  const hasNovaPoshta =
+    /нов(ою|а)\s*пошт|\bнп\b|по\s+всій\s+україні|по\s+україні|відправка\s+по\s+україні|доставка\s+по\s+україні/i.test(
+      textBlob
+    );
+  const isSameDay =
+    /день\s+у\s+день|на\s+сьогодні|термінов|сьогодні|у\s+наявності|в\s+наявності|експрес|за\s+1\s+день|24\s*год|фірмов\w*\s+магазин|бутік|кав['’]ярн|точк[аи]\s+видачі|точками\s+видачі|шоурум/i.test(
+      textBlob
+    );
+  const isSugarFree =
+    m.segment === 'healthy-vegan' ||
+    m.categories.includes('bez-tsukru-ta-vegan') ||
+    /без\s+цукру|зниженим\s+вмістом\s+цукру|пониженим\s+вмістом\s+цукру|веган|vegan|sugar[- ]?free|стеві|еритрит|кероб|\braw\b|діабет/i.test(
+      textBlob
+    );
+  const isUnder1000 =
+    typeof effectivePriceMin === 'number'
+      ? effectivePriceMin <= 1000
+      : m.segment !== 'custom-cakes-pastry' ||
+        /бенто|макарон|тістечк|капкейк|трайфл|еклер|чізкейк|тарт|моті|зефір|цукерк|плитк/i.test(
+          textBlob
+        );
+
   return {
     id: m.id,
     name: m.name,
@@ -57,9 +114,14 @@ export function toCatalogMaker(m: CraftMaker): CatalogMaker {
     address: m.address,
     shippingNote: m.shippingNote,
     ...(m.imageUrl ? { imageUrl: m.imageUrl } : {}),
-    ...(typeof m.priceMin === 'number' ? { priceMin: m.priceMin } : {}),
-    ...(typeof m.priceMax === 'number' ? { priceMax: m.priceMax } : {}),
+    ...(typeof effectivePriceMin === 'number' ? { priceMin: effectivePriceMin } : {}),
+    ...(typeof effectivePriceMax === 'number' ? { priceMax: effectivePriceMax } : {}),
     ...(m.priceUnit ? { priceUnit: m.priceUnit } : {}),
+    ...(MAKERS_RU[m.id] ? { ru: MAKERS_RU[m.id] } : {}),
+    hasNovaPoshta,
+    isSameDay,
+    isSugarFree,
+    isUnder1000,
   };
 }
 

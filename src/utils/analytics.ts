@@ -127,6 +127,50 @@ export function trackLeadSubmit(
   }
 }
 
+export function trackQuickFilterClick(
+  filterKey: string,
+  enabled: boolean,
+  extra?: { section?: string; city?: string }
+) {
+  if (typeof window === 'undefined') return;
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'quick_filter_click', {
+        filter_key: filterKey,
+        filter_enabled: enabled,
+        section: extra?.section || 'all',
+        city: extra?.city || 'all',
+        page_path: window.location.pathname,
+        transport_type: 'beacon',
+      });
+    }
+  } catch {
+    // Non-blocking
+  }
+}
+
+export function trackMakerClaimClick(
+  makerId: string,
+  channel: 'form' | 'email' | 'telegram',
+  extra?: { city?: string; category?: string }
+) {
+  if (typeof window === 'undefined') return;
+  try {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'maker_claim_click', {
+        maker_id: makerId,
+        channel,
+        city: extra?.city || 'unknown',
+        category: extra?.category || 'all',
+        page_path: window.location.pathname,
+        transport_type: 'beacon',
+      });
+    }
+  } catch {
+    // Non-blocking
+  }
+}
+
 // Pure 100% genuine stats: starts strictly at 0 and increments ONLY when a real user performs an action
 export function getMakerStats(makerId: string): MakerStats {
   const events = getStoredClicks().filter((e) => e.makerId === makerId);

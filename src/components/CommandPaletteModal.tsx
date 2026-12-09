@@ -14,6 +14,7 @@ import {
   X,
 } from 'lucide-react';
 import { MAKERS } from '@/data/chocolateData';
+import { MAKERS_RU } from '@/data/makersRu';
 import { ALL_SECTION_VARIANTS } from '@/data/sectionVariants';
 import { BLOG_ARTICLES, CITY_SEO_HUBS } from '@/data/blogData';
 import { cleanDisplayName, Lang, localizeText } from '@/lib/homePreviewData';
@@ -127,12 +128,17 @@ export default function CommandPaletteModal({
       });
 
     const makers: SearchHit[] = MAKERS.filter((m) => {
+      const ru = MAKERS_RU[m.id];
       return (
         m.name.toLowerCase().includes(q) ||
         m.city.toLowerCase().includes(q) ||
         m.regionCity.toLowerCase().includes(q) ||
         m.specialty.toLowerCase().includes(q) ||
-        m.description.toLowerCase().includes(q)
+        m.description.toLowerCase().includes(q) ||
+        (ru?.name && ru.name.toLowerCase().includes(q)) ||
+        (ru?.city && ru.city.toLowerCase().includes(q)) ||
+        (ru?.specialty && ru.specialty.toLowerCase().includes(q)) ||
+        (ru?.description && ru.description.toLowerCase().includes(q))
       );
     })
       .sort((a, b) => {
@@ -141,21 +147,27 @@ export default function CommandPaletteModal({
         return b.rating - a.rating;
       })
       .slice(0, 8)
-      .map((m) => ({
-        key: `maker-${m.id}`,
-        group: 'makers' as const,
-        title: cleanDisplayName(localizeText(m.name, lang)),
-        subtitle: `${localizeText(m.city, lang)} • ${localizeText(m.specialty, lang)}`,
-        badge: `★ ${m.rating}`,
-        href: `/maysternya/${m.slug}`,
-        makerEntry: {
-          id: m.id,
-          slug: m.slug,
-          name: m.name,
-          city: m.city,
-          imageUrl: m.imageUrl,
-        },
-      }));
+      .map((m) => {
+        const ru = MAKERS_RU[m.id];
+        const dispName = lang === 'ru' && ru?.name ? ru.name : localizeText(m.name, lang);
+        const dispCity = lang === 'ru' && ru?.city ? ru.city : localizeText(m.city, lang);
+        const dispSpec = lang === 'ru' && ru?.specialty ? ru.specialty : localizeText(m.specialty, lang);
+        return {
+          key: `maker-${m.id}`,
+          group: 'makers' as const,
+          title: cleanDisplayName(dispName),
+          subtitle: `${dispCity} • ${dispSpec}`,
+          badge: `★ ${m.rating}`,
+          href: `/maysternya/${m.slug}`,
+          makerEntry: {
+            id: m.id,
+            slug: m.slug,
+            name: m.name,
+            city: m.city,
+            imageUrl: m.imageUrl,
+          },
+        };
+      });
 
     const cities: SearchHit[] = CITY_SEO_HUBS.filter((c) => {
       return (

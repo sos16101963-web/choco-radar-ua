@@ -46,7 +46,7 @@ import {
   Clock,
   SlidersHorizontal,
 } from 'lucide-react';
-import { trackMakerClick, appendUtm } from '@/utils/analytics';
+import { trackMakerClick, trackQuickFilterClick, appendUtm } from '@/utils/analytics';
 import { extractPhoneDigits, hasRuRoute, HOME_FAQ, SITE_URL } from '@/lib/siteConfig';
 import {
   BLOG_PREVIEW_CARDS,
@@ -55,6 +55,7 @@ import {
   CatalogSummary,
   CITY_HUB_LINKS,
   cleanDisplayName,
+  getLocalizedMakerField,
   getMakerCategoryUrl,
   Lang,
   localizeText,
@@ -350,6 +351,7 @@ export default function ChocoRadarApp({
   }, [initialVariantId]);
 
   // Filters
+  type QuickFilterKey = 'sameDay' | 'novaPoshta' | 'under1000' | 'sugarFree';
   const [selectedCategory, setSelectedCategory] = useState<CategorySlug>(
     initialCategory !== 'all'
       ? initialCategory
@@ -361,8 +363,22 @@ export default function ChocoRadarApp({
   );
   const [selectedCity, setSelectedCity] = useState<string>(initialCity);
   const [searchQuery, setSearchQuery] = useState('');
+  const [activeQuickFilters, setActiveQuickFilters] = useState<QuickFilterKey[]>([]);
   const [showAllMakers, setShowAllMakers] = useState<boolean>(false);
   const [showMobileFilters, setShowMobileFilters] = useState<boolean>(!seoOverride);
+
+  useEffect(() => {
+    setActiveQuickFilters([]);
+  }, [activeSection]);
+
+  const toggleQuickFilter = (key: QuickFilterKey) => {
+    setActiveQuickFilters((prev) => {
+      const exists = prev.includes(key);
+      const next = exists ? prev.filter((item) => item !== key) : [...prev, key];
+      trackQuickFilterClick(key, !exists, { section: activeSection, city: selectedCity });
+      return next;
+    });
+  };
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -695,8 +711,8 @@ export default function ChocoRadarApp({
 
   const handleShareMaker = async (maker: CatalogMaker) => {
     const res = await shareOrCopy({
-      title: cleanDisplayName(localizeText(maker.name, lang)),
-      text: localizeText(maker.specialty, lang),
+      title: cleanDisplayName(getLocalizedMakerField(maker, 'name', lang)),
+      text: getLocalizedMakerField(maker, 'specialty', lang),
       url: `${SITE_URL}/maysternya/${maker.slug}`,
     });
     if (res === 'shared') {
@@ -727,10 +743,9 @@ export default function ChocoRadarApp({
     );
   };
 
-  // Filtered & Ranked Makers for the active variant (Top 3 Main Producers first!)
-  const filteredMakers = useMemo(() => {
+  // Base Filtered Makers (category + city + search + favorites) before Quick Buyer Filters
+  const baseFilteredMakers = useMemo(() => {
     const targetCategory = activeVariant.categorySlug;
-    const preferredIds = activeVariant.preferredMakerIds || [];
 
     return initialMakers.filter((m) => {
       if (onlyFavorites && !favoriteMakerIds.includes(m.id)) return false;
@@ -747,12 +762,42 @@ export default function ChocoRadarApp({
           m.city.toLowerCase().includes(q) ||
           m.specialty.toLowerCase().includes(q) ||
           m.description.toLowerCase().includes(q) ||
+          (m.ru?.name && m.ru.name.toLowerCase().includes(q)) ||
+          (m.ru?.city && m.ru.city.toLowerCase().includes(q)) ||
+          (m.ru?.specialty && m.ru.specialty.toLowerCase().includes(q)) ||
+          (m.ru?.description && m.ru.description.toLowerCase().includes(q)) ||
           m.websiteUrl.toLowerCase().includes(q) ||
           (m.instagramHandle && m.instagramHandle.toLowerCase().includes(q));
         if (!match) return false;
       }
       return true;
-    }).sort((a, b) => {
+    });
+  }, [initialMakers, activeVariant, onlyFavorites, favoriteMakerIds, selectedCity, searchQuery]);
+
+  const quickFilterCounts = useMemo(
+    () => ({
+      sameDay: baseFilteredMakers.filter((m) => m.isSameDay).length,
+      novaPoshta: baseFilteredMakers.filter((m) => m.hasNovaPoshta).length,
+      under1000: baseFilteredMakers.filter((m) => m.isUnder1000).length,
+      sugarFree: baseFilteredMakers.filter((m) => m.isSugarFree).length,
+    }),
+    [baseFilteredMakers]
+  );
+
+  // Filtered & Ranked Makers for the active variant (Top 3 Main Producers first!)
+  const filteredMakers = useMemo(() => {
+    const targetCategory = activeVariant.categorySlug;
+    const preferredIds = activeVariant.preferredMakerIds || [];
+
+    return baseFilteredMakers
+      .filter((m) => {
+        if (activeQuickFilters.includes('sameDay') && !m.isSameDay) return false;
+        if (activeQuickFilters.includes('novaPoshta') && !m.hasNovaPoshta) return false;
+        if (activeQuickFilters.includes('under1000') && !m.isUnder1000) return false;
+        if (activeQuickFilters.includes('sugarFree') && !m.isSugarFree) return false;
+        return true;
+      })
+      .sort((a, b) => {
       // 0. When a specific city is selected, makers physically located in this city come FIRST!
       if (selectedCity !== 'all') {
         const aDirect = isDirectCityMatch(a, selectedCity);
@@ -786,14 +831,12 @@ export default function ChocoRadarApp({
       return b.rating - a.rating;
     });
   }, [
-    initialMakers,
+    baseFilteredMakers,
     activeVariant,
     activeSection,
     sortMode,
-    onlyFavorites,
-    favoriteMakerIds,
     selectedCity,
-    searchQuery,
+    activeQuickFilters,
   ]);
 
   // Top 3 Flagship Makers for Home Page preview (filters by searchQuery or city if selected)
@@ -1029,7 +1072,7 @@ export default function ChocoRadarApp({
                 }
                 className="hover:underline hover:text-[#b06a1e] transition"
               >
-                {cleanDisplayName(localizeText(maker.name, lang))}
+                {cleanDisplayName(getLocalizedMakerField(maker, 'name', lang))}
               </Link>
             </h3>
             <p
@@ -1038,7 +1081,7 @@ export default function ChocoRadarApp({
               }`}
             >
               <MapPin className="w-3.5 h-3.5 text-[#b06a1e] shrink-0" />
-              <span>{localizeText(maker.city, lang)}</span>
+              <span>{getLocalizedMakerField(maker, 'city', lang)}</span>
             </p>
           </div>
 
@@ -1047,7 +1090,7 @@ export default function ChocoRadarApp({
               isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'
             }`}
           >
-            {localizeText(maker.description || maker.specialty, lang)}
+            {getLocalizedMakerField(maker, maker.description ? 'description' : 'specialty', lang)}
           </p>
 
           {/* Price & Phone Contact Row */}
@@ -1076,7 +1119,7 @@ export default function ChocoRadarApp({
                   : lang === 'uk'
                   ? `від ${maker.priceMin} грн`
                   : `от ${maker.priceMin} грн`}
-                {maker.priceUnit ? ` • ${localizeText(maker.priceUnit, lang)}` : ''}
+                {maker.priceUnit ? ` • ${getLocalizedMakerField(maker, 'priceUnit', lang)}` : ''}
               </span>
             )}
           </div>
@@ -1087,7 +1130,7 @@ export default function ChocoRadarApp({
                 isDark ? 'border-white/10 text-[#eee7dd]' : 'border-[#e1d5c8] text-[#302016]'
               }`}
             >
-              <p className="leading-relaxed">{localizeText(maker.description, lang)}</p>
+              <p className="leading-relaxed">{getLocalizedMakerField(maker, 'description', lang)}</p>
               <div
                 className={`rounded-xl p-3 space-y-1.5 ${
                   isDark ? 'bg-[#1a120e]' : 'bg-[#f1e6da]/70'
@@ -1140,12 +1183,12 @@ export default function ChocoRadarApp({
                 {maker.address && (
                   <div>
                     <strong>{lang === 'uk' ? 'Адреса:' : 'Адрес:'}</strong>{' '}
-                    {localizeText(maker.address, lang)}
+                    {getLocalizedMakerField(maker, 'address', lang)}
                   </div>
                 )}
                 <div>
                   <strong>{lang === 'uk' ? 'Доставка:' : 'Доставка:'}</strong>{' '}
-                  {localizeText(maker.shippingNote, lang)}
+                  {getLocalizedMakerField(maker, 'shippingNote', lang)}
                 </div>
               </div>
 
@@ -1626,7 +1669,7 @@ export default function ChocoRadarApp({
                   <Search className="w-3.5 h-3.5" />
                   <span>
                     {selectedCity !== 'all' && !popularCities.slice(0, 6).some((c) => c.id === selectedCity)
-                      ? selectedCity
+                      ? localizeText(selectedCity, lang)
                       : formatCitiesButtonText(popularCities.filter((c) => c.id !== 'all').length, lang)}
                   </span>
                 </button>
@@ -2523,7 +2566,7 @@ export default function ChocoRadarApp({
                   <Search className="w-3.5 h-3.5" />
                   <span>
                     {selectedCity !== 'all' && !popularCities.slice(0, 6).some((c) => c.id === selectedCity)
-                      ? selectedCity
+                      ? localizeText(selectedCity, lang)
                       : formatCitiesButtonText(popularCities.filter((c) => c.id !== 'all').length, lang)}
                   </span>
                 </button>
@@ -2614,6 +2657,77 @@ export default function ChocoRadarApp({
                   </button>
                 </div>
               </div>
+
+              {/* Quick Buyer Filters */}
+              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#e1d5c8]/40 dark:border-white/10">
+                <span className="text-[11px] font-bold text-[#7a6858] dark:text-[#d4c9be] mr-1 shrink-0">
+                  {lang === 'uk' ? 'Швидкий вибір:' : 'Быстрый выбор:'}
+                </span>
+                {(
+                  [
+                    {
+                      key: 'sameDay' as const,
+                      uk: '⚡ Терміново / в наявності',
+                      ru: '⚡ Срочно / в наличии',
+                      count: quickFilterCounts.sameDay,
+                    },
+                    {
+                      key: 'novaPoshta' as const,
+                      uk: '📦 Нова Пошта',
+                      ru: '📦 Новая Почта',
+                      count: quickFilterCounts.novaPoshta,
+                    },
+                    {
+                      key: 'under1000' as const,
+                      uk: '💰 До 1000 грн',
+                      ru: '💰 До 1000 грн',
+                      count: quickFilterCounts.under1000,
+                    },
+                    {
+                      key: 'sugarFree' as const,
+                      uk: '🌿 Без цукру / ПП',
+                      ru: '🌿 Без сахара / ПП',
+                      count: quickFilterCounts.sugarFree,
+                    },
+                  ] as const
+                ).map((qf) => {
+                  const isActive = activeQuickFilters.includes(qf.key);
+                  const isDisabled = qf.count === 0 && !isActive;
+                  return (
+                    <button
+                      key={qf.key}
+                      type="button"
+                      disabled={isDisabled}
+                      onClick={() => toggleQuickFilter(qf.key)}
+                      aria-pressed={isActive}
+                      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold border transition ${
+                        isActive
+                          ? 'bg-[#462b1f] border-[#462b1f] text-white shadow-xs dark:bg-[#e39851] dark:border-[#e39851] dark:text-[#1a110b]'
+                          : isDisabled
+                          ? 'opacity-45 cursor-not-allowed bg-transparent border-[#d4c3b3]/60 text-[#7a6858] dark:border-white/10 dark:text-[#9c8b7b]'
+                          : isDark
+                          ? 'bg-[#2a1d17] border-white/15 text-[#eee7dd] hover:border-[#e39851]'
+                          : 'bg-white border-[#d4c3b3] text-[#462b1f] hover:border-[#b06a1e]'
+                      }`}
+                    >
+                      <span>{lang === 'uk' ? qf.uk : qf.ru}</span>
+                      <span className={`text-[10px] ${isActive ? 'opacity-85' : 'opacity-65'}`}>
+                        ({qf.count})
+                      </span>
+                    </button>
+                  );
+                })}
+                {activeQuickFilters.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setActiveQuickFilters([])}
+                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-[#b06a1e] hover:bg-[#b06a1e]/10 transition"
+                  >
+                    <X className="w-3 h-3" />
+                    <span>{lang === 'uk' ? 'Скинути' : 'Сбросить'}</span>
+                  </button>
+                )}
+              </div>
               </div>
             </div>
 
@@ -2658,7 +2772,11 @@ export default function ChocoRadarApp({
                   }`}
                 >
                   <p className="text-base font-bold">
-                    {onlyFavorites
+                    {activeQuickFilters.length > 0
+                      ? lang === 'uk'
+                        ? 'За обраними швидкими фільтрами майстерень не знайдено'
+                        : 'По выбранным быстрым фильтрам мастерских не найдено'
+                      : onlyFavorites
                       ? lang === 'uk'
                         ? 'У вибраному ще немає майстерень цієї рубрики'
                         : 'В избранном еще нет мастерских этой рубрики'
@@ -2676,6 +2794,7 @@ export default function ChocoRadarApp({
                       setSelectedCity('all');
                       setSearchQuery('');
                       setOnlyFavorites(false);
+                      setActiveQuickFilters([]);
                     }}
                     className="rounded-full bg-[#462b1f] hover:bg-[#b06a1e] px-5 py-2.5 text-xs font-bold text-white transition"
                   >
@@ -2804,7 +2923,7 @@ export default function ChocoRadarApp({
                                           rel="noopener noreferrer"
                                           className="font-bold text-sm sm:text-base leading-snug hover:underline hover:text-[#b06a1e] transition truncate"
                                         >
-                                          {cleanDisplayName(localizeText(maker.name, lang))}
+                                          {cleanDisplayName(getLocalizedMakerField(maker, 'name', lang))}
                                         </a>
                                         <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold px-2 py-0.5">
                                           <CheckCircle2 className="w-3 h-3" />
@@ -2818,11 +2937,15 @@ export default function ChocoRadarApp({
                                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-[#4a382e] dark:text-[#d4c9be]">
                                         <span className="flex items-center gap-1 shrink-0 font-medium">
                                           <MapPin className="w-3 h-3 text-[#b06a1e]" />
-                                          <span>{localizeText(maker.city, lang)}</span>
+                                          <span>{getLocalizedMakerField(maker, 'city', lang)}</span>
                                         </span>
                                         <span className="hidden sm:inline opacity-40">•</span>
                                         <span className="line-clamp-1 text-xs">
-                                          {localizeText(maker.specialty || maker.description, lang)}
+                                          {getLocalizedMakerField(
+                                            maker,
+                                            maker.specialty ? 'specialty' : 'description',
+                                            lang
+                                          )}
                                         </span>
                                       </div>
                                     </div>

@@ -19,6 +19,7 @@ import { SITE_EMAIL, SITE_NAME, SITE_URL, extractPhoneDigits, toAbsoluteUrl } fr
 import { generateMakerProfileSchema } from '@/utils/seoSchema';
 import OptimizedImage from '@/components/OptimizedImage';
 import MakerProfileActions from '@/components/MakerProfileActions';
+import MakerProfileOwnerBanner from '@/components/MakerProfileOwnerBanner';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import BackToTopButton from '@/components/BackToTopButton';
 
@@ -311,6 +312,15 @@ export default async function MakerProfilePage({ params }: MakerPageProps) {
                 imageUrl={maker.imageUrl}
                 profileUrl={profileUrl}
               />
+
+              <div className="pt-1">
+                <a
+                  href="#owner-update"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#8c4f12] hover:text-[#b06a1e] hover:underline transition"
+                >
+                  <span>Ви власник цієї майстерні? Оновити ціни / фото →</span>
+                </a>
+              </div>
             </div>
           </div>
         </section>
@@ -496,16 +506,18 @@ export default async function MakerProfilePage({ params }: MakerPageProps) {
           </div>
         </section>
 
-        {/* Legal Public Source Disclaimer */}
-        <section className="rounded-2xl border border-[#e1d5c8] bg-[#f1e6da]/60 p-5 text-xs leading-relaxed text-[#5a4638] flex items-start gap-3">
-          <ShieldCheck className="w-5 h-5 text-emerald-700 shrink-0 mt-0.5" />
-          <p>
-            Інформація взята з відкритих публічних джерел для ознайомлення споживачів. Якщо ви є власником майстерні та бажаєте оновити дані або видалити профіль — зв&apos;яжіться з нами:{' '}
-            <a href={`mailto:${SITE_EMAIL}`} className="font-bold underline hover:text-[#b06a1e]">
-              {SITE_EMAIL}
-            </a>
-          </p>
-        </section>
+        {/* Owner Self-Claim / Update CTA & Legal Public Source Note */}
+        <MakerProfileOwnerBanner
+          makerId={maker.id}
+          makerSlug={maker.slug}
+          makerName={maker.name}
+          city={maker.city}
+          segment={maker.segment}
+          mainCategory={maker.mainCategory}
+          websiteUrl={maker.websiteUrl}
+          instagramUrl={maker.instagramUrl}
+          profileUrl={profileUrl}
+        />
       </main>
 
       <BackToTopButton lang="uk" />

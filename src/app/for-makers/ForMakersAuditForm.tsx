@@ -1,20 +1,48 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { SITE_EMAIL } from '@/lib/siteConfig';
 import { trackLeadSubmit } from '@/utils/analytics';
 
+function mapSegmentToCategoryOption(segment: string): string {
+  if (segment === 'custom-cakes-pastry') return '🎂 Авторські торти та десерти';
+  if (segment === 'craft-zefir-pastila') return '🌸 Зефірні букети та пастила';
+  if (segment === 'flowers-berries-nuts') return '🌹 Шоколадні квіти та подарунки';
+  return '🍫 Крафтовий шоколад та цукерки';
+}
+
 export default function ForMakersAuditForm() {
   const [submitted, setSubmitted] = useState(false);
+  const [isUpdateMode, setIsUpdateMode] = useState(false);
+  const [makerSlug, setMakerSlug] = useState('');
   const [brandName, setBrandName] = useState('');
   const [city, setCity] = useState('');
   const [category, setCategory] = useState('🍫 Крафтовий шоколад та цукерки');
   const [link, setLink] = useState('');
   const [contact, setContact] = useState('');
+  const [updateNotes, setUpdateNotes] = useState('');
   const [hp, setHp] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('mode') === 'update') {
+      setIsUpdateMode(true);
+    }
+    const qMaker = params.get('maker');
+    const qName = params.get('name');
+    const qCity = params.get('city');
+    const qSegment = params.get('segment');
+    const qLink = params.get('link');
+    if (qMaker) setMakerSlug(qMaker);
+    if (qName) setBrandName(qName);
+    if (qCity) setCity(qCity);
+    if (qSegment) setCategory(mapSegmentToCategoryOption(qSegment));
+    if (qLink) setLink(qLink);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,9 +60,10 @@ export default function ForMakersAuditForm() {
           city,
           category,
           link,
+          ...(isUpdateMode || updateNotes.trim() ? { description: updateNotes.trim() } : {}),
           contact,
           lang: 'uk',
-          sourcePage: '/for-makers',
+          sourcePage: makerSlug ? `/maysternya/${makerSlug}` : '/for-makers',
           hp,
         }),
       });
@@ -56,10 +85,16 @@ export default function ForMakersAuditForm() {
     return (
       <div className="rounded-2xl bg-emerald-50 border border-emerald-300 p-6 text-center text-emerald-900">
         <div className="text-3xl mb-2">🎉</div>
-        <h4 className="font-bold text-base mb-1">Дякуємо! Заявку на аудит прийнято</h4>
+        <h4 className="font-bold text-base mb-1">
+          {isUpdateMode ? 'Дякуємо! Запит на оновлення прийнято' : 'Дякуємо! Заявку на аудит прийнято'}
+        </h4>
         <p className="text-xs text-emerald-700">
-          Ми перевіримо профіль <strong>{brandName || 'вашої майстерні'}</strong> на відповідність вимогам
-          перевіреного складу та зв’яжемося за контактом <strong>{contact}</strong> протягом робочого дня.
+          {isUpdateMode
+            ? `Ми оновимо ціни, фото та дані для профілю `
+            : `Ми перевіримо профіль `}
+          <strong>{brandName || 'вашої майстерні'}</strong>
+          {isUpdateMode ? ` та зв’яжемося за контактом ` : ` на відповідність вимогам перевіреного складу та зв’яжемося за контактом `}
+          <strong>{contact}</strong> протягом робочого дня.
         </p>
       </div>
     );
@@ -67,6 +102,11 @@ export default function ForMakersAuditForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3.5 text-xs sm:text-sm">
+      {isUpdateMode && (
+        <div className="rounded-2xl border border-[#e39851]/50 bg-[#fff8ef] px-4 py-3 text-xs text-[#8c4f12] font-bold">
+          ✏️ Оновлення профілю майстерні{brandName ? ` «${brandName}»` : ''}
+        </div>
+      )}
       <input
         type="text"
         name="website"
@@ -151,6 +191,21 @@ export default function ForMakersAuditForm() {
         />
       </div>
 
+      {isUpdateMode && (
+        <div>
+          <label className="block text-[11px] font-bold text-[#4a382e] mb-1">
+            Що саме потрібно оновити? (ціни від–до грн, нові фото, телефон/Instagram, умови доставки)
+          </label>
+          <textarea
+            rows={3}
+            value={updateNotes}
+            onChange={(e) => setUpdateNotes(e.target.value)}
+            placeholder="Наприклад: оновіть ціну на букети 650–2400 грн, додайте актуальний Instagram або нові фото..."
+            className="w-full bg-[#fbf6ee] border border-[#d4c3b3] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#b06a1e] resize-y"
+          />
+        </div>
+      )}
+
       {error && (
         <div
           role="alert"
@@ -171,7 +226,11 @@ export default function ForMakersAuditForm() {
         disabled={loading}
         className="w-full bg-gradient-to-r from-[#b06a1e] to-[#8c4f12] text-white font-extrabold py-3.5 rounded-full shadow-md hover:brightness-110 transition text-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
       >
-        {loading ? 'Відправляємо заявку...' : '🚀 Відправити заявку на безкоштовний аудит'}
+        {loading
+          ? 'Відправляємо заявку...'
+          : isUpdateMode
+          ? '✏️ Надіслати оновлення профілю'
+          : '🚀 Відправити заявку на безкоштовний аудит'}
       </button>
 
       <p className="text-[11px] text-center text-[#7a6858]">
