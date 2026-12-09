@@ -15,7 +15,7 @@ import {
 import { CATEGORIES, MAKERS, PRODUCTS, getPricePer100g } from '@/data/chocolateData';
 import { CITY_SEO_HUBS } from '@/data/blogData';
 import { DISCOVERED_CATEGORY_URLS } from '@/data/categoryLinks';
-import { SITE_EMAIL, SITE_NAME, SITE_URL, toAbsoluteUrl } from '@/lib/siteConfig';
+import { SITE_EMAIL, SITE_NAME, SITE_URL, extractPhoneDigits, toAbsoluteUrl } from '@/lib/siteConfig';
 import { generateMakerProfileSchema } from '@/utils/seoSchema';
 import OptimizedImage from '@/components/OptimizedImage';
 import MakerProfileActions from '@/components/MakerProfileActions';
@@ -37,8 +37,14 @@ export async function generateMetadata({ params }: MakerPageProps): Promise<Meta
   const maker = MAKERS.find((m) => m.slug === slug);
   if (!maker) return {};
 
-  const title = `${maker.name} (${maker.city}) — відгуки, контакти, каталог`;
-  const description = `${maker.specialty}. Місто: ${maker.city}. ★ ${maker.rating} (${maker.reviewsCount} відгуків). Прямий сайт, Viber та Telegram без комісій на CrafoHab.`;
+  const hasCityInName = maker.name.toLowerCase().includes((maker.city || '').toLowerCase());
+  const citySuffix = hasCityInName || !maker.city ? '' : ` (${maker.city})`;
+  const title = `${maker.name}${citySuffix} — відгуки, контакти, каталог`;
+  const phoneDigits = extractPhoneDigits(maker.phone);
+  const contactChannelsText = phoneDigits
+    ? 'Прямий сайт, Viber та Telegram без комісій на CrafoHab.'
+    : 'Прямий сайт та Instagram без комісій на CrafoHab.';
+  const description = `${maker.specialty}. Місто: ${maker.city}. ★ ${maker.rating} (${maker.reviewsCount} відгуків). ${contactChannelsText}`;
   const url = `${SITE_URL}/maysternya/${maker.slug}`;
 
   return {
@@ -89,10 +95,13 @@ export default async function MakerProfilePage({ params }: MakerPageProps) {
       ? maker.cacaoOrigin.join(', ')
       : 'натуральні крафтові інгредієнти без замінників';
 
+  const phoneDigits = extractPhoneDigits(maker.phone);
   const makerFaq: { q: string; a: string }[] = [
     {
       q: `Як замовити продукцію майстерні «${maker.name}»?`,
-      a: `Оформити замовлення можна напряму без комісії платформи: через офіційний сайт майстерні, у Viber чи Telegram${maker.phone && !maker.phone.startsWith('Замовлення') ? ` або за телефоном ${maker.phone}` : ''}. Умови доставки: ${maker.shippingNote}.`,
+      a: phoneDigits
+        ? `Оформити замовлення можна напряму без комісії платформи: через офіційний сайт майстерні, у Viber чи Telegram або за телефоном ${maker.phone.split(',')[0].trim()}. Умови доставки: ${maker.shippingNote}.`
+        : `Оформити замовлення можна напряму без комісії платформи через офіційний сайт або Instagram-сторінку майстерні. Умови доставки: ${maker.shippingNote}.`,
     },
     {
       q: `Що виготовляє «${maker.name}» та з яких інгредієнтів?`,
@@ -134,7 +143,7 @@ export default async function MakerProfilePage({ params }: MakerPageProps) {
     .slice(0, 4);
 
   return (
-    <div className="min-h-screen bg-[#fbf6ee] text-[#302016]">
+    <div className="min-h-screen bg-[#fbf6ee] text-[#302016] overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -230,6 +239,14 @@ export default async function MakerProfilePage({ params }: MakerPageProps) {
                     <Calendar className="w-3.5 h-3.5 text-[#b06a1e]" />
                     <span>З {maker.foundedYear} року</span>
                   </span>
+                  {maker.priceMin && (
+                    <span className="inline-flex items-center rounded-full bg-[#e39851]/20 border border-[#e39851]/40 px-3 py-1 text-[#8c4f12]">
+                      {maker.priceMax && maker.priceMax > maker.priceMin
+                        ? `${maker.priceMin}–${maker.priceMax} грн`
+                        : `від ${maker.priceMin} грн`}
+                      {maker.priceUnit ? ` • ${maker.priceUnit}` : ''}
+                    </span>
+                  )}
                 </div>
 
                 <h1 className="font-serif text-2xl sm:text-4xl font-bold leading-tight">

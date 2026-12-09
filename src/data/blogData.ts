@@ -886,7 +886,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     publishedAt: '2026-11-30',
     authorUk: 'Редакція CrafoHab',
     authorRu: 'Редакция CrafoHab',
-    heroImage: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=80',
+    heroImage: '/images/catalog/zefir-bouquet-peonies.jpg',
     seoKeywords: [
       'зефірний букет купити ціна',
       'скільки зберігається зефірний букет',

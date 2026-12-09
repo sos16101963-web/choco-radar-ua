@@ -345,7 +345,7 @@ export const MAKERS: CraftMaker[] = [
       "Ручна робота",
       "Натуральний склад"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-bouquet-peonies.jpg"
   },
   {
     "id": "chebakery-kharkiv",
@@ -502,7 +502,7 @@ export const MAKERS: CraftMaker[] = [
     ],
     "instagramUrl": "https://www.instagram.com/charivnyi_zefir",
     "instagramHandle": "@charivnyi_zefir",
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-bouquet-tulips.jpg"
   },
   {
     "id": "bakerstreet-kyiv",
@@ -663,7 +663,7 @@ export const MAKERS: CraftMaker[] = [
       "Плитка шоколаду • Батончик",
       "Без цукру"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/8d99bc0547b9.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "meetty",
@@ -813,7 +813,7 @@ export const MAKERS: CraftMaker[] = [
       "Натуральна пастила",
       "Для дітей та веганів"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-bouquet-roses.jpg"
   },
   {
     "id": "ginger-pastila-lviv",
@@ -851,7 +851,7 @@ export const MAKERS: CraftMaker[] = [
       "Підходить дітям",
       "Львівський крафт"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-box-berries.jpg"
   },
   {
     "id": "manzhosova-patisserie",
@@ -888,7 +888,7 @@ export const MAKERS: CraftMaker[] = [
       "весільні торти",
       "корпоративні замовлення"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/bento-cake-minimal.jpg"
   },
   {
     "id": "vatsak",
@@ -999,7 +999,7 @@ export const MAKERS: CraftMaker[] = [
       "фруктовий зефір",
       "класична технологія"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-bouquet-peonies.jpg"
   },
   {
     "id": "myzo",
@@ -1036,7 +1036,7 @@ export const MAKERS: CraftMaker[] = [
       "На вівсяному молоці",
       "Плитка шоколаду • Батончик"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/d1091410c08e.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "wander",
@@ -1112,7 +1112,7 @@ export const MAKERS: CraftMaker[] = [
       "До вина й сиру",
       "Авторський крафт"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1575372587186-50020fa3a815?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "shoco-lviv",
@@ -1227,7 +1227,7 @@ export const MAKERS: CraftMaker[] = [
       "Для дітей",
       "Львівський крафт"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/41b6e3095bc6.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "healthy-choice",
@@ -1266,7 +1266,7 @@ export const MAKERS: CraftMaker[] = [
       "Какао Criollo",
       "Кокосовий цукор"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1ff763f593b2.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=80"
   },
   {
     "id": "chocobox-kyiv",
@@ -1416,7 +1416,7 @@ export const MAKERS: CraftMaker[] = [
       "Пташине молоко",
       "Доставка по Україні"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-bouquet-tulips.jpg"
   },
   {
     "id": "artzefir-ua",
@@ -1450,7 +1450,7 @@ export const MAKERS: CraftMaker[] = [
       "Ручна робота",
       "Натуральне пюре"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-bouquet-roses.jpg"
   },
   {
     "id": "tortiya-kharkiv",
@@ -1710,7 +1710,7 @@ export const MAKERS: CraftMaker[] = [
       "З 2016 року",
       "Авторські смаки"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1575372587186-50020fa3a815?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/crafo-collage.webp"
   },
   {
     "id": "una-luna",
@@ -2000,7 +2000,7 @@ export const MAKERS: CraftMaker[] = [
       "Термінові замовлення",
       "Шоколадний декор"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/bento-cake-berries.jpg"
   },
   {
     "id": "sweets-kharkiv",
@@ -2119,7 +2119,7 @@ export const MAKERS: CraftMaker[] = [
       "З шафраном та тахіні",
       "Плитка шоколаду • Батончик"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/f2d09fb58802.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "choconel-lutsk",
@@ -2191,7 +2191,7 @@ export const MAKERS: CraftMaker[] = [
       "Подарункові набори",
       "Ручна робота"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/b9f707e9c518.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "fruitlife",
@@ -2339,7 +2339,7 @@ export const MAKERS: CraftMaker[] = [
       "Конструктор плиток",
       "Учасник Всі.Свої"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/1f1d8f30e86c.png"
+    "imageUrl": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "afrodiziak",
@@ -2377,7 +2377,7 @@ export const MAKERS: CraftMaker[] = [
       "Натуральні спеції",
       "Ручна робота"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/6c93b7831bee.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "chocolady",
@@ -2415,7 +2415,7 @@ export const MAKERS: CraftMaker[] = [
       "Подарункові бокси",
       "Доставка по Україні"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1575372587186-50020fa3a815?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=80"
   },
   {
     "id": "asal-ukraine",
@@ -2482,7 +2482,7 @@ export const MAKERS: CraftMaker[] = [
       "Подарункові набори",
       "Ручна робота"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/87ba3c95fee4.jpg"
+    "imageUrl": "/images/crafo-collage.webp"
   },
   {
     "id": "cacao-chocolates",
@@ -2709,7 +2709,7 @@ export const MAKERS: CraftMaker[] = [
       "макаруни",
       "арт-дизайн"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/162e98273516.jpeg"
+    "imageUrl": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "sweet-chef",
@@ -2781,7 +2781,7 @@ export const MAKERS: CraftMaker[] = [
       "складні торти",
       "Хмельницький"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/71b3ebd84c6e.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "cacaogold",
@@ -2816,7 +2816,7 @@ export const MAKERS: CraftMaker[] = [
       "какао з Африки",
       "натуральний склад"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/0af2f0bd04e7.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "choco-confetto",
@@ -2853,7 +2853,7 @@ export const MAKERS: CraftMaker[] = [
       "бельгійський шоколад",
       "натуральні солодощі"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ad811ba53108.png"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "choco-hit-khm",
@@ -2892,7 +2892,7 @@ export const MAKERS: CraftMaker[] = [
       "бельгійський",
       "без цукру"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ad811ba53108.png"
+    "imageUrl": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "choco-milars-kharkiv",
@@ -2903,7 +2903,7 @@ export const MAKERS: CraftMaker[] = [
     "city": "Харків, Харківська область",
     "regionCity": "Харків",
     "foundedYear": 2020,
-    "specialty": "Італійська шоколадна глазур, фігурки, торти, Харків",
+    "specialty": "Італійський шоколад, шоколадні фігурки, торти, Харків",
     "categories": [
       "korpusni-ta-rozmalovani-tsukerky",
       "avtorski-torty-ta-deserty",
@@ -2915,25 +2915,25 @@ export const MAKERS: CraftMaker[] = [
     "rating": 4.92,
     "reviewsCount": 95,
     "cacaoOrigin": [
-      "італійська шоколадна глазур",
+      "італійський шоколад",
       "фігурки",
       "торти",
       "Харків"
     ],
-    "description": "Світ насолоди від Наталі — торти, квіти, фігурки з італійської шоколадної глазурі. Харків, відправка Новою Поштою. Авторський декор та скульптури з шоколаду.",
+    "description": "Світ насолоди від Наталі — авторські торти, шоколадні квіти та фігурки з італійського шоколаду в Харкові, відправка Новою Поштою по Україні.",
     "websiteUrl": "https://www.instagram.com/choco_milars",
-    "instagramHandle": "@choco_milars",
+    "instagramHandle": "choco_milars",
     "instagramUrl": "https://www.instagram.com/choco_milars",
     "phone": "+380 99 194 8262",
     "address": "м. Харків, Харківська область",
     "shippingNote": "Доставка по місту та Новою Поштою по Україні",
     "badges": [
-      "італійська шоколадна глазур",
+      "італійський шоколад",
       "фігурки",
       "торти",
       "Харків"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/5b241c2d4077.png"
+    "imageUrl": "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "chocolado-rivne",
@@ -2972,7 +2972,7 @@ export const MAKERS: CraftMaker[] = [
       "Рівне",
       "доставка НП"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/05d8c9db8dee.jpeg"
+    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=80"
   },
   {
     "id": "desserty-mo-khm",
@@ -3009,7 +3009,7 @@ export const MAKERS: CraftMaker[] = [
       "десерти",
       "Хмельницький"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/59e738102588.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "fino-chocolate-bar",
@@ -3048,7 +3048,7 @@ export const MAKERS: CraftMaker[] = [
       "власне виробництво",
       "Львів"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/013ac826c6c9.jpeg"
+    "imageUrl": "/images/crafo-collage.webp"
   },
   {
     "id": "grand-konditer-cherkasy",
@@ -3087,7 +3087,7 @@ export const MAKERS: CraftMaker[] = [
       "трайфли",
       "співпраця з кав'ярнями"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/e84d1feaad76.png"
+    "imageUrl": "/images/catalog/bento-cake-minimal.jpg"
   },
   {
     "id": "irina-solodkamriya-khm",
@@ -3124,7 +3124,7 @@ export const MAKERS: CraftMaker[] = [
       "солодощі",
       "Хмельницький"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-box-berries.jpg"
   },
   {
     "id": "its-craft",
@@ -3162,7 +3162,7 @@ export const MAKERS: CraftMaker[] = [
       "кураторські добірки",
       "подарунки"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/a6740517a0d7.webp"
+    "imageUrl": "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "kombinat-bakery",
@@ -3199,7 +3199,7 @@ export const MAKERS: CraftMaker[] = [
       "святкові замовлення",
       "корпоративні торти"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/ed942b0e49bd.jpg"
+    "imageUrl": "/images/catalog/bento-cake-berries.jpg"
   },
   {
     "id": "le-zefir-cherkasy",
@@ -3236,7 +3236,7 @@ export const MAKERS: CraftMaker[] = [
       "букети",
       "Черкаси"
     ],
-    "imageUrl": "https://z-cdn.chatglm.cn/image-search-mcp/images-ppt/dfd9ed74502d.jpg"
+    "imageUrl": "/images/catalog/zefir-bouquet-peonies.jpg"
   },
   {
     "id": "marshmallow-com-ua",
@@ -3427,7 +3427,7 @@ export const MAKERS: CraftMaker[] = [
       "корпоративні замовлення",
       "Львів"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1575372587186-50020fa3a815?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "np-kharkiv",
@@ -3575,7 +3575,7 @@ export const MAKERS: CraftMaker[] = [
       "зефірна флористика",
       "Черкаси"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-bouquet-tulips.jpg"
   },
   {
     "id": "sweetmarket-cherkasy",
@@ -3651,7 +3651,7 @@ export const MAKERS: CraftMaker[] = [
       "солодкі букети",
       "Хмельницький"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-bouquet-roses.jpg"
   },
   {
     "id": "zefiriya-bouquet-sumy",
@@ -3690,7 +3690,7 @@ export const MAKERS: CraftMaker[] = [
       "відправка НП",
       "Суми"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-box-berries.jpg"
   },
   {
     "id": "zefirka-gift-cherkasy",
@@ -3729,7 +3729,7 @@ export const MAKERS: CraftMaker[] = [
       "Черкаси",
       "5 років досвіду"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-bouquet-peonies.jpg"
   },
   {
     "id": "ineo-chocolate",
@@ -3807,7 +3807,7 @@ export const MAKERS: CraftMaker[] = [
       "майстер-класи",
       "Черкаси"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-bouquet-tulips.jpg"
   },
   {
     "id": "dimanikiforenko-dnipro",
@@ -3847,7 +3847,7 @@ export const MAKERS: CraftMaker[] = [
       "на замовлення",
       "Дніпро"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "dobroizh-sumy",
@@ -4079,7 +4079,7 @@ export const MAKERS: CraftMaker[] = [
       "гарячий шоколад",
       "майстер-класи"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1575372587186-50020fa3a815?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "natasha-shtofa-odesa",
@@ -4118,7 +4118,7 @@ export const MAKERS: CraftMaker[] = [
       "авторський дизайн",
       "Одесa"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "alexandrova-odesa",
@@ -4302,7 +4302,7 @@ export const MAKERS: CraftMaker[] = [
       "100% натуральні ягоди",
       "Авторський дизайн"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-bouquet-roses.jpg"
   },
   {
     "id": "lms-chernivtsi",
@@ -4520,7 +4520,7 @@ export const MAKERS: CraftMaker[] = [
       "Зефірні букети",
       "Без цукру та глютену"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-box-berries.jpg"
   },
   {
     "id": "tera-pastry-ternopil",
@@ -4628,7 +4628,7 @@ export const MAKERS: CraftMaker[] = [
       "100% натурально",
       "Ручна робота"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "/images/catalog/zefir-bouquet-peonies.jpg"
   },
   {
     "id": "befleur-kharkiv",
@@ -4663,7 +4663,7 @@ export const MAKERS: CraftMaker[] = [
       "Натуральний агар-агар",
       "Капелюшні коробки"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-tulips.jpg",
     "priceMin": 550,
     "priceMax": 2400,
     "priceUnit": "букет"
@@ -4701,7 +4701,7 @@ export const MAKERS: CraftMaker[] = [
       "Знижений вміст цукру",
       "Швидке замовлення"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-roses.jpg",
     "priceMin": 500,
     "priceMax": 2200,
     "priceUnit": "букет"
@@ -4739,7 +4739,7 @@ export const MAKERS: CraftMaker[] = [
       "Свіже ягідне пюре",
       "Ручна відсадка"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-box-berries.jpg",
     "priceMin": 480,
     "priceMax": 1950,
     "priceUnit": "букет"
@@ -4777,7 +4777,7 @@ export const MAKERS: CraftMaker[] = [
       "Ніжна текстура",
       "Подарункова слюда"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-peonies.jpg",
     "priceMin": 500,
     "priceMax": 2100,
     "priceUnit": "букет"
@@ -4816,7 +4816,7 @@ export const MAKERS: CraftMaker[] = [
       "Харків на замовлення",
       "Ягідні начинки"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-tulips.jpg",
     "priceMin": 520,
     "priceMax": 2300,
     "priceUnit": "букет"
@@ -4852,7 +4852,7 @@ export const MAKERS: CraftMaker[] = [
       "Свіжа випічка та зефір",
       "Подарункові коробки"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-roses.jpg",
     "priceMin": 460,
     "priceMax": 1850,
     "priceUnit": "букет"
@@ -4888,7 +4888,7 @@ export const MAKERS: CraftMaker[] = [
       "Каталог із цінами",
       "Ягідне пюре"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-box-berries.jpg",
     "priceMin": 550,
     "priceMax": 2500,
     "priceUnit": "букет"
@@ -4927,7 +4927,7 @@ export const MAKERS: CraftMaker[] = [
       "Свіжі партії щодня",
       "Власний сайт"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-peonies.jpg",
     "priceMin": 500,
     "priceMax": 2300,
     "priceUnit": "букет"
@@ -4963,7 +4963,7 @@ export const MAKERS: CraftMaker[] = [
       "Самовивіз у центрі",
       "Корпоративні тиражі"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-tulips.jpg",
     "priceMin": 580,
     "priceMax": 2800,
     "priceUnit": "букет"
@@ -5001,7 +5001,7 @@ export const MAKERS: CraftMaker[] = [
       "Півонії та троянди",
       "Без зайвого цукру"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-roses.jpg",
     "priceMin": 520,
     "priceMax": 2200,
     "priceUnit": "букет"
@@ -5039,7 +5039,7 @@ export const MAKERS: CraftMaker[] = [
       "Агар-агар",
       "Святкові композиції"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-box-berries.jpg",
     "priceMin": 500,
     "priceMax": 2100,
     "priceUnit": "букет"
@@ -5077,7 +5077,7 @@ export const MAKERS: CraftMaker[] = [
       "Пастельні палітри",
       "Подарункові бокси"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-peonies.jpg",
     "priceMin": 480,
     "priceMax": 1900,
     "priceUnit": "букет"
@@ -5115,7 +5115,7 @@ export const MAKERS: CraftMaker[] = [
       "Великі кошики",
       "Свіжа відсадка"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-tulips.jpg",
     "priceMin": 500,
     "priceMax": 2400,
     "priceUnit": "букет"
@@ -5153,7 +5153,7 @@ export const MAKERS: CraftMaker[] = [
       "Капелюшні коробки",
       "Без замінників"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-roses.jpg",
     "priceMin": 480,
     "priceMax": 2000,
     "priceUnit": "букет"
@@ -5191,7 +5191,7 @@ export const MAKERS: CraftMaker[] = [
       "Помірна солодкість",
       "Подарункова слюда"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-box-berries.jpg",
     "priceMin": 450,
     "priceMax": 1950,
     "priceUnit": "букет"
@@ -5229,7 +5229,7 @@ export const MAKERS: CraftMaker[] = [
       "Натуральне пюре",
       "Святкові коробки"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-peonies.jpg",
     "priceMin": 470,
     "priceMax": 1900,
     "priceUnit": "букет"
@@ -5267,7 +5267,7 @@ export const MAKERS: CraftMaker[] = [
       "Натуральний склад",
       "Весняні та святкові бокси"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-tulips.jpg",
     "priceMin": 500,
     "priceMax": 2150,
     "priceUnit": "букет"
@@ -5305,7 +5305,7 @@ export const MAKERS: CraftMaker[] = [
       "Індивідуальна палітра",
       "Свіжа відсадка"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-roses.jpg",
     "priceMin": 480,
     "priceMax": 1900,
     "priceUnit": "букет"
@@ -5343,7 +5343,7 @@ export const MAKERS: CraftMaker[] = [
       "Власний сайт-каталог",
       "Свіжий зефір на агарі"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-box-berries.jpg",
     "priceMin": 500,
     "priceMax": 2300,
     "priceUnit": "букет"
@@ -5381,7 +5381,7 @@ export const MAKERS: CraftMaker[] = [
       "Знижений цукор",
       "Подарункові коробки"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-peonies.jpg",
     "priceMin": 470,
     "priceMax": 1950,
     "priceUnit": "букет"
@@ -5419,7 +5419,7 @@ export const MAKERS: CraftMaker[] = [
       "Натуральний агар",
       "Без консервантів"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-tulips.jpg",
     "priceMin": 450,
     "priceMax": 1800,
     "priceUnit": "букет"
@@ -5456,7 +5456,7 @@ export const MAKERS: CraftMaker[] = [
       "Зефірні букети і торти",
       "Власний сайт"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1527515862127-a4fc05baf7a5?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/zefir-bouquet-roses.jpg",
     "priceMin": 650,
     "priceMax": 2700,
     "priceUnit": "букет"
@@ -5571,7 +5571,7 @@ export const MAKERS: CraftMaker[] = [
       "Вибір начинок онлайн",
       "Натуральний крем-чіз"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85",
     "priceMin": 550,
     "priceMax": 1900,
     "priceUnit": "бенто-торт / торт"
@@ -5725,7 +5725,7 @@ export const MAKERS: CraftMaker[] = [
       "Мінімалізм та меми",
       "Свічка й бокс у комплекті"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/bento-cake-minimal.jpg",
     "priceMin": 500,
     "priceMax": 1450,
     "priceUnit": "бенто-торт / торт"
@@ -5875,7 +5875,7 @@ export const MAKERS: CraftMaker[] = [
       "Дизайнерські бенто",
       "Львів"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "/images/catalog/bento-cake-berries.jpg",
     "priceMin": 550,
     "priceMax": 2500,
     "priceUnit": "бенто-торт / торт"
@@ -6023,7 +6023,7 @@ export const MAKERS: CraftMaker[] = [
       "Без пальмової олії",
       "Святковий декор"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=1000&q=85",
     "priceMin": 520,
     "priceMax": 2400,
     "priceUnit": "бенто-торт / торт"
@@ -6173,7 +6173,7 @@ export const MAKERS: CraftMaker[] = [
       "Власне виробництво",
       "Макарони та бенто"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85",
+    "imageUrl": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=85",
     "priceMin": 520,
     "priceMax": 2300,
     "priceUnit": "бенто-торт / торт"

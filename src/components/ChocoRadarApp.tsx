@@ -1050,7 +1050,7 @@ export default function ChocoRadarApp({
             {localizeText(maker.description || maker.specialty, lang)}
           </p>
 
-          {/* Phone & Contact Row */}
+          {/* Price & Phone Contact Row */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs font-bold">
             {maker.phone && !maker.phone.startsWith('Замовлення') ? (
               <a
@@ -1068,6 +1068,16 @@ export default function ChocoRadarApp({
                 <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                 <span>{lang === 'uk' ? 'Доставка по Україні' : 'Доставка по Украине'}</span>
               </div>
+            )}
+            {maker.priceMin && (
+              <span className="inline-flex items-center rounded-full bg-[#e39851]/15 border border-[#e39851]/35 px-2.5 py-0.5 text-[11px] font-extrabold text-[#8c4f12] dark:text-[#f0a556] shrink-0">
+                {maker.priceMax && maker.priceMax > maker.priceMin
+                  ? `${maker.priceMin}–${maker.priceMax} грн`
+                  : lang === 'uk'
+                  ? `від ${maker.priceMin} грн`
+                  : `от ${maker.priceMin} грн`}
+                {maker.priceUnit ? ` • ${localizeText(maker.priceUnit, lang)}` : ''}
+              </span>
             )}
           </div>
 
@@ -1162,22 +1172,12 @@ export default function ChocoRadarApp({
                   <span>{lang === 'uk' ? 'Статистика майстерні' : 'Статистика мастерской'}</span>
                 </button>
               </div>
-
-              {/* Legal source note inside info */}
-              <div className={`pt-2 border-t text-[10px] leading-relaxed italic ${isDark ? 'border-white/10 text-[#a89b8f]' : 'border-[#e1d5c8] text-[#7a6858]'}`}>
-                {lang === 'uk'
-                  ? "Інформація взята з відкритих публічних джерел для ознайомлення споживачів. Якщо ви є власником майстерні та бажаєте оновити дані або видалити профіль — зв'яжіться з нами: "
-                  : "Информация взята из открытых публичных источников для ознакомления потребителей. Если вы являетесь владельцем мастерской и желаете обновить данные или удалить профиль — свяжитесь с нами: "}
-                <a href="mailto:crafohab@ukr.net" className="underline font-bold hover:text-[#b06a1e]">
-                  crafohab@ukr.net
-                </a>
-              </div>
             </div>
           )}
 
           {/* Direct Action Buttons: Primary Site/Catalog */}
-          <div className="mt-auto flex flex-col gap-2 pt-2">
-            <div className="flex items-center gap-2">
+          <div className="mt-auto flex flex-col gap-2 pt-2 min-w-0">
+            <div className="flex items-center gap-2 min-w-0">
               <a
                 href={appendUtm(directDestinationUrl, maker.id)}
                 onClick={() => {
@@ -1186,7 +1186,7 @@ export default function ChocoRadarApp({
                 }}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex-1 inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs sm:text-sm font-extrabold transition ${
+                className={`flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs sm:text-sm font-extrabold transition ${
                   isLeader
                     ? 'btn-amber-2027 font-black'
                     : 'btn-primary-2027'
@@ -1195,10 +1195,6 @@ export default function ChocoRadarApp({
                 <span className="truncate">
                   {cleanDomain.includes('instagram.com')
                     ? 'Instagram'
-                    : categoryDirectUrl
-                    ? lang === 'uk'
-                      ? `Перейти: ${activeVariantShortName}`
-                      : `Перейти: ${activeVariantShortName}`
                     : lang === 'uk'
                     ? 'Перейти у каталог'
                     : 'Перейти в каталог'}
@@ -1219,7 +1215,15 @@ export default function ChocoRadarApp({
                     : 'border-[#d4c3b3] text-[#462b1f] hover:bg-[#f1e6da]'
                 }`}
               >
-                <span>{isExpanded ? (lang === 'uk' ? 'Згорнути' : 'Свернуть') : 'Інфо'}</span>
+                <span>
+                  {isExpanded
+                    ? lang === 'uk'
+                      ? 'Згорнути'
+                      : 'Свернуть'
+                    : lang === 'uk'
+                    ? 'Інфо'
+                    : 'Инфо'}
+                </span>
                 {isExpanded ? (
                   <ChevronUp className="w-3.5 h-3.5" />
                 ) : (
@@ -1287,7 +1291,7 @@ export default function ChocoRadarApp({
 
   return (
     <div
-      className={`min-h-screen flex flex-col pb-20 sm:pb-0 transition-colors duration-300 craft-grain-overlay ${
+      className={`min-h-screen flex flex-col pb-20 sm:pb-0 transition-colors duration-300 craft-grain-overlay overflow-x-clip ${
         isDark ? 'bg-crafo-aura-dark text-[#eee7dd]' : 'bg-crafo-aura-light text-[#302016]'
       }`}
     >
@@ -1297,7 +1301,7 @@ export default function ChocoRadarApp({
           isDark ? 'border-white/10 bg-[#170f0b]/90' : 'border-[#e1d5c8]/80 bg-[#faf5ee]/90 shadow-xs'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-2 sm:gap-3 px-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
           <Link
             href={getLocalizedHref('/')}
             onClick={() => setActiveSection('home')}
@@ -1309,7 +1313,7 @@ export default function ChocoRadarApp({
             <span className="flex flex-col items-start leading-tight">
               <span className="font-serif text-base sm:text-lg font-bold tracking-tight inline-flex items-baseline gap-1.5 whitespace-nowrap">
                 <span>Crafo<span className="text-[#b06a1e]">Hab</span></span>
-                <span className="text-[11px] sm:text-xs font-semibold text-[#b06a1e]">
+                <span className="hidden sm:inline text-[11px] sm:text-xs font-semibold text-[#b06a1e]">
                   {lang === 'uk' ? 'в Україні' : 'в Украине'}
                 </span>
               </span>
@@ -1324,24 +1328,11 @@ export default function ChocoRadarApp({
           </Link>
 
           {/* Desktop Section Links */}
-          <nav className="ml-3 hidden lg:flex items-center gap-1.5">
-            <Link
-              href={getLocalizedHref('/')}
-              onClick={() => setActiveSection('home')}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
-                activeSection === 'home'
-                  ? 'btn-pill-active'
-                  : isDark
-                  ? 'dark-btn-glass-pill'
-                  : 'btn-glass-pill'
-              }`}
-            >
-              🏠 {lang === 'uk' ? 'Головна' : 'Главная'}
-            </Link>
+          <nav className="ml-2 hidden lg:flex items-center gap-1.5 shrink-0">
             <Link
               href={getSectionHref('chocolate')}
               onClick={() => handleSelectSection('chocolate')}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`rounded-full px-3 py-1.5 text-xs font-bold transition whitespace-nowrap shrink-0 ${
                 activeSection === 'chocolate'
                   ? 'btn-pill-active'
                   : isDark
@@ -1349,12 +1340,12 @@ export default function ChocoRadarApp({
                   : 'btn-glass-pill'
               }`}
             >
-              🍫 {lang === 'uk' ? 'Шоколад і цукерки' : 'Шоколад и конфеты'}
+              🍫 {lang === 'uk' ? 'Шоколад' : 'Шоколад'}
             </Link>
             <Link
               href={getSectionHref('cakes')}
               onClick={() => handleSelectSection('cakes')}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`rounded-full px-3 py-1.5 text-xs font-bold transition whitespace-nowrap shrink-0 ${
                 activeSection === 'cakes'
                   ? 'bg-gradient-to-b from-[#a33857] to-[#79243c] text-white shadow-md'
                   : isDark
@@ -1362,12 +1353,12 @@ export default function ChocoRadarApp({
                   : 'btn-glass-pill hover:text-[#8e2f4a]'
               }`}
             >
-              🎂 {lang === 'uk' ? 'Торти і десерти' : 'Торты и десерты'}
+              🎂 {lang === 'uk' ? 'Торти' : 'Торты'}
             </Link>
             <Link
               href={getSectionHref('zefir')}
               onClick={() => handleSelectSection('zefir')}
-              className={`rounded-full px-3.5 py-1.5 text-xs font-bold transition ${
+              className={`rounded-full px-3 py-1.5 text-xs font-bold transition whitespace-nowrap shrink-0 ${
                 activeSection === 'zefir'
                   ? 'btn-amber-2027'
                   : isDark
@@ -1375,51 +1366,46 @@ export default function ChocoRadarApp({
                   : 'btn-glass-pill hover:text-[#b06a1e]'
               }`}
             >
-              🌸 {lang === 'uk' ? 'Крафтовий зефір' : 'Крафтовый зефир'}
+              🌸 {lang === 'uk' ? 'Зефір' : 'Зефир'}
             </Link>
             <Link
               href="/for-makers"
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition flex items-center gap-1 border ${
+              className={`rounded-full px-3 py-1.5 text-xs font-bold transition flex items-center gap-1 border whitespace-nowrap shrink-0 ${
                 isDark
                   ? 'border-amber-500/40 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 shadow-xs'
                   : 'border-amber-600/30 bg-amber-50/90 text-amber-900 hover:bg-amber-100 shadow-xs'
               }`}
             >
               <span>✨</span>
-              <span>{lang === 'uk' ? 'Виробникам' : 'Производителям'}</span>
+              <span>{lang === 'uk' ? 'Виробникам' : 'Мастерам'}</span>
             </Link>
           </nav>
 
-          {/* Right Header Triggers: Search, Favorites, Assortment Drawer, Sommelier Drawer, Lang Switcher */}
-          <div className="ml-auto flex items-center gap-1.5 sm:gap-2">
-            {/* Button: Command Palette Instant Search */}
+          {/* Right Header Triggers */}
+          <div className="ml-auto flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label={lang === 'uk' ? 'Пошук по каталогу (Ctrl+K)' : 'Поиск по каталогу (Ctrl+K)'}
               title={lang === 'uk' ? 'Пошук по каталогу (Ctrl+K)' : 'Поиск по каталогу (Ctrl+K)'}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-extrabold transition ${
+              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-xs font-extrabold transition shrink-0 ${
                 isDark
                   ? 'dark-btn-glass-pill hover:bg-[#462b1f]'
                   : 'btn-glass-pill hover:bg-[#f1e6da]'
               }`}
             >
               <Search className="w-3.5 h-3.5 text-[#b06a1e]" />
-              <span className="hidden xl:inline">
+              <span className="hidden xl:inline whitespace-nowrap">
                 {lang === 'uk' ? 'Пошук' : 'Поиск'}
               </span>
-              <kbd className="hidden 2xl:inline-flex items-center rounded border border-[#b06a1e]/30 px-1.5 py-0.5 text-[10px] font-bold opacity-75">
-                Ctrl K
-              </kbd>
             </button>
 
-            {/* Button: Saved Favorites & Comparison Drawer */}
             <button
               type="button"
               onClick={() => setIsFavoritesDrawerOpen(true)}
               aria-label={lang === 'uk' ? 'Обрані майстерні та порівняння' : 'Избранные мастерские и сравнение'}
               title={lang === 'uk' ? 'Обрані майстерні та порівняння' : 'Избранные мастерские и сравнение'}
-              className={`relative inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-extrabold transition ${
+              className={`relative inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-extrabold transition shrink-0 ${
                 isDark
                   ? 'dark-btn-glass-pill hover:bg-[#462b1f]'
                   : 'btn-glass-pill hover:bg-[#f1e6da]'
@@ -1437,55 +1423,34 @@ export default function ChocoRadarApp({
               )}
             </button>
 
-            {/* Button: Methodology & Trust */}
-            <button
-              onClick={() => setIsMethodologyModalOpen(true)}
-              aria-label={lang === 'uk' ? 'Стандарти перевірки майстерень' : 'Стандарты проверки мастерских'}
-              className={`hidden xl:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold transition ${
-                isDark
-                  ? 'dark-btn-glass-pill hover:bg-[#462b1f]'
-                  : 'btn-glass-pill hover:bg-[#f1e6da]'
-              }`}
-              title={lang === 'uk' ? 'Стандарти перевірки майстерень' : 'Стандарты проверки мастерских'}
-            >
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-              <span>{lang === 'uk' ? 'Як відбираємо' : 'Как отбираем'}</span>
-            </button>
-
-            {/* Button 1: Open Right Assortment Drawer */}
             <button
               onClick={() => {
                 if (activeSection !== 'home') setDrawerSectionTab(activeSection);
                 setIsAssortmentDrawerOpen(true);
               }}
               aria-label={lang === 'uk' ? 'Відкрити асортимент продукції' : 'Открыть ассортимент продукции'}
-              className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
+              className={`hidden md:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-extrabold transition whitespace-nowrap shrink-0 ${
                 isDark
                   ? 'dark-btn-glass-pill text-[#f0a556]'
                   : 'btn-glass-pill text-[#462b1f]'
               }`}
             >
               <LayoutList className="w-3.5 h-3.5 text-[#b06a1e]" />
-              <span className="hidden sm:inline">
-                {lang === 'uk' ? 'Асортимент' : 'Ассортимент'}
-              </span>
+              <span>{lang === 'uk' ? 'Асортимент' : 'Ассортимент'}</span>
             </button>
 
-            {/* Button 2: Open Right Sommelier Drawer */}
             <button
               onClick={() => setIsSommelierDrawerOpen(true)}
               aria-label={lang === 'uk' ? 'Підбір подарунка сомельє' : 'Подбор подарка сомелье'}
-              className="inline-flex items-center gap-1.5 rounded-full btn-amber-2027 px-3.5 py-1.5 text-xs font-extrabold"
+              className="hidden md:inline-flex items-center gap-1.5 rounded-full btn-amber-2027 px-3 py-1.5 text-xs font-extrabold whitespace-nowrap shrink-0"
             >
               <Wand2 className="w-3.5 h-3.5" />
-              <span className="hidden sm:inline">
-                {lang === 'uk' ? 'Сомельє' : 'Сомелье'}
-              </span>
+              <span>{lang === 'uk' ? 'Сомельє' : 'Сомелье'}</span>
             </button>
 
             {/* Language Switcher Pill (УКР | РУС) */}
             <div
-              className={`inline-flex items-center rounded-full p-0.5 border text-[11px] font-extrabold ${
+              className={`inline-flex items-center rounded-full p-0.5 border text-[11px] font-extrabold shrink-0 ${
                 isDark ? 'bg-[#362820] border-white/20' : 'bg-[#f1e6da] border-[#d4c3b3]'
               }`}
             >
@@ -1520,7 +1485,7 @@ export default function ChocoRadarApp({
                   ? (lang === 'uk' ? 'Увімкнути світлу тему' : 'Включить светлую тему')
                   : (lang === 'uk' ? 'Увімкнути темну тему' : 'Включить темную тему')
               }
-              className={`w-8 h-8 rounded-full flex items-center justify-center border transition ${
+              className={`w-8 h-8 rounded-full flex items-center justify-center border transition shrink-0 ${
                 isDark
                   ? 'border-white/20 bg-[#362820] text-[#f0a556]'
                   : 'border-[#e1d5c8] bg-[#f1e6da] text-[#462b1f]'
@@ -1605,8 +1570,8 @@ export default function ChocoRadarApp({
                   <LayoutList className="w-4 h-4 text-[#b06a1e]" />
                   <span>
                     {lang === 'uk'
-                      ? '📋 Весь асортимент продукції'
-                      : '📋 Весь ассортимент продукции'}
+                      ? 'Весь асортимент продукції'
+                      : 'Весь ассортимент продукции'}
                   </span>
                 </button>
 
@@ -1617,8 +1582,8 @@ export default function ChocoRadarApp({
                   <Wand2 className="w-4 h-4" />
                   <span>
                     {lang === 'uk'
-                      ? '🪄 Підібрати з Сомельє'
-                      : '🪄 Подобрать с Сомелье'}
+                      ? 'Підібрати з Сомельє'
+                      : 'Подобрать с Сомелье'}
                   </span>
                 </button>
               </div>
@@ -1877,7 +1842,7 @@ export default function ChocoRadarApp({
               >
                 <div className="relative h-64 sm:h-72 overflow-hidden bg-[#7a4a2b]">
                   <OptimizedImage
-                    src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=600&q=75"
+                    src="/images/catalog/zefir-bouquet-peonies.jpg"
                     alt={lang === 'uk' ? 'Крафтовий зефір та букети' : 'Крафтовый зефир и букеты'}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -2241,8 +2206,8 @@ export default function ChocoRadarApp({
                     <LayoutList className="w-4 h-4 text-[#b06a1e]" />
                     <span>
                       {lang === 'uk'
-                        ? '📋 Асортимент продукції'
-                        : '📋 Ассортимент продукции'}
+                        ? 'Асортимент продукції'
+                        : 'Ассортимент продукции'}
                     </span>
                   </button>
 
@@ -2253,8 +2218,8 @@ export default function ChocoRadarApp({
                     <Wand2 className="w-4 h-4" />
                     <span>
                       {lang === 'uk'
-                        ? '🪄 Підбір з Сомельє'
-                        : '🪄 Подбор с Сомелье'}
+                        ? 'Підбір з Сомельє'
+                        : 'Подбор с Сомелье'}
                     </span>
                   </button>
                 </div>
@@ -2673,9 +2638,13 @@ export default function ChocoRadarApp({
                     {selectedCity !== 'all' ? ` (${localizeText(selectedCity, lang)})` : ''}
                   </h2>
                   <p className="text-xs sm:text-sm opacity-80 mt-1">
-                    {lang === 'uk'
-                      ? 'ТОП-3 рекомендовані виробники обраного продукту. Нижче представлені всі інші перевірені майстерні списком.'
-                      : 'ТОП-3 рекомендованных производителя выбранного продукта. Ниже представлены все остальные проверенные мастерские списком.'}
+                    {filteredMakers.length > 3
+                      ? lang === 'uk'
+                        ? 'ТОП-3 рекомендовані виробники обраного продукту. Нижче представлені всі інші перевірені майстерні списком.'
+                        : 'ТОП-3 рекомендованных производителя выбранного продукта. Ниже представлены все остальные проверенные мастерские списком.'
+                      : lang === 'uk'
+                      ? 'Перевірені виробники обраного продукту в цьому місті з прямими контактами без комісії.'
+                      : 'Проверенные производители выбранного продукта в этом городе с прямыми контактами без комиссии.'}
                   </p>
                 </div>
               </div>
@@ -3269,7 +3238,7 @@ export default function ChocoRadarApp({
         <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium">
           <div>
             <strong className={isDark ? 'text-white' : 'text-[#302016]'}>
-              CrafoHab Україна (crafohab.com.ua)
+              {lang === 'uk' ? 'CrafoHab Україна' : 'CrafoHab Украина'} (crafohab.com.ua)
             </strong>{' '}
             —{' '}
             {lang === 'uk'

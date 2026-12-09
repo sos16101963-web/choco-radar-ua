@@ -224,7 +224,8 @@ export function buildGeoSectionPageData(
     template.categorySlug,
     city.regionFilterId,
     template.priceFallbackMin,
-    template.priceFallbackMax
+    template.priceFallbackMax,
+    true
   );
   const pageUrl = `${homePrefix}/misto/${city.slug}/${template.variantSlug}`;
 

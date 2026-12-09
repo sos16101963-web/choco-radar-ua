@@ -9,6 +9,25 @@
 
 ## Changelog
 
+## 2026-12-09 — Package 1+2+3 UX/UI, Media, Price & Localization Overhaul
+- **What changed:**
+  - `public/images/catalog/`: Added 6 bespoke photorealistic editorial bakery photos (`zefir-bouquet-peonies.jpg`, `zefir-bouquet-tulips.jpg`, `zefir-bouquet-roses.jpg`, `zefir-box-berries.jpg`, `bento-cake-minimal.jpg`, `bento-cake-berries.jpg`).
+  - `src/data/chocolateData.ts`, `src/data/sectionVariants.ts`, `src/data/blogData.ts`: Replaced all 74 broken/off-subject image URLs (21 `z-cdn.chatglm.cn` ORB-blocked URLs, 10 404 Unsplash URLs, and 43 crepes/breakfast/wrong-category photos) with verified working chocolate, bento cake, and bespoke zefir bouquet photos; cleaned `"італійська шоколадна глазур"` contradiction on `choco-milars-kharkiv`.
+  - `src/app/globals.css`, `src/components/ChocoRadarApp.tsx`, `src/components/MakerProfileActions.tsx`, `src/app/maysternya/[slug]/page.tsx`, `src/app/maysternya/page.tsx`:
+    - Added `overflow-x: clip` / `overflow-x-clip` to eliminate mobile `390px` horizontal overflow.
+    - Simplified sticky top header so desktop nav pills fit cleanly on one line and `УКР / РУС` language switcher + dark-mode toggle remain visible and clickable on `390px` mobile.
+    - Fixed long bento CTA button overflow (`flex-1 min-w-0` + concise `"Перейти у каталог / в каталог"`), removed duplicate hero emojis, removed legal scraping disclaimer from inside expanded maker cards, and fixed truncated phone display (`+38` → `+38 (066) 004-62-41`).
+  - `src/lib/homePreviewData.ts`, `src/lib/catalogData.ts`, `src/components/ChocoModalsAndDrawers.tsx`, `src/data/programmaticSeo.ts`, `src/lib/seoPageBuilder.ts`:
+    - Exposed `priceMin`/`priceMax`/`priceUnit` on `CatalogMaker` and rendered price badges on maker cards and `/maysternya/[slug]` profiles.
+    - Aligned Hero `statsBanner` price ranges with FAQ ranges (`preferVariantPrices = true` for `GEO_VARIANT_LANDINGS`).
+    - Upgraded `localizeText()` to fix surzhyk (`Харківськ*`, `Київськ*`, etc.), translated hardcoded `'Інфо'` and `'CrafoHab Україна'`, added `formatMakersPlural()` in City Selector modal (`1 мастерская / 2 мастерские / 5 мастерских`), and fixed subtitle when a city has `<= 3` makers.
+    - Fixed duplicate city suffix `(Харків) (Харків)` in `/maysternya/[slug]` `<title>` and prevented false Viber/Telegram FAQ copy on phone-less maker profiles.
+  - `src/lib/siteConfig.ts`: Bumped `SITE_LAST_UPDATED` to `2026-12-09`.
+- **Verification:**
+  - `npm run build`: Exited `0`, 458 static pages generated cleanly.
+- **GitHub & Deploy:**
+  - Target branch: `main` (`https://www.crafohab.com.ua`).
+
 ## 2026-12-07 — Expand Bento-Cake & Pastry Studios Across All Cities (139 → 159) & Upgrade Bento CTR
 - **What changed:**
   - `src/data/chocolateData.ts`:

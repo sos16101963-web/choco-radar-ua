@@ -221,7 +221,7 @@ export const CAKE_VARIANTS: ProductVariantItem[] = [
     ingredientsRu: 'Нежный ванильный или шоколадный бисквит, крем-чиз на сливках, клубничная, вишневая или карамельно-арахисовая начинка.',
     shelfLifeUk: '48–72 години у холодильнику',
     shelfLifeRu: '48–72 часа в холодильнике',
-    imageUrl: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=85',
+    imageUrl: '/images/catalog/bento-cake-minimal.jpg',
     preferredMakerIds: ['tortonytusa-kharkiv', 'bakerstreet-kyiv', 'tortiya-kharkiv', 'chebakery-kharkiv', 'syndykat-smaku-kharkiv'],
     customDirectUrls: {
       'tortonytusa-kharkiv': 'https://tortonytusa.com.ua/',
@@ -249,7 +249,7 @@ export const CAKE_VARIANTS: ProductVariantItem[] = [
     ingredientsRu: 'Гипоаллергенные начинки, натуральные сливки, йогуртовые муссы, сезонные ягоды и фрукты без маргарина.',
     shelfLifeUk: '72 години у холодильнику',
     shelfLifeRu: '72 часа в холодильнике',
-    imageUrl: 'https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=1000&q=85',
+    imageUrl: '/images/catalog/bento-cake-berries.jpg',
     preferredMakerIds: ['bakerstreet-kyiv', 'tortiya-kharkiv', 'chebakery-kharkiv', 'mamulin-tortyk-kyiv'],
     customDirectUrls: {
       'bakerstreet-kyiv': 'https://bakerstreet.ua/catalog/dityachi-torti',
@@ -307,7 +307,7 @@ export const ZEFIR_VARIANTS: ProductVariantItem[] = [
     ingredientsRu: 'Пюре запеченных яблок и свежих ягод собственного производства, вытяжка из морских водорослей (агар-агар), пастеризованный белок.',
     shelfLifeUk: '7–14 днів у герметичному пакуванні',
     shelfLifeRu: '7–14 дней в герметичной упаковке',
-    imageUrl: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=1000&q=85',
+    imageUrl: '/images/catalog/zefir-bouquet-peonies.jpg',
     preferredMakerIds: ['piolli-zefir', 'charivnyi-zefir', 'artzefir-ua', 'zefiroly-dnipro'],
     customDirectUrls: {
       'piolli-zefir': 'https://piolli.com.ua/shop/cat/zefirni-buketi-ta-koshiki',
@@ -334,7 +334,7 @@ export const ZEFIR_VARIANTS: ProductVariantItem[] = [
     ingredientsRu: 'Натуральный ягодный зефир на агар-агаре + 100% бельгийский кувертюр Barry Callebaut.',
     shelfLifeUk: '14–21 день',
     shelfLifeRu: '14–21 день',
-    imageUrl: 'https://images.unsplash.com/photo-1558326567-98ae2405596b?auto=format&fit=crop&w=1000&q=85',
+    imageUrl: '/images/catalog/zefir-bouquet-tulips.jpg',
     preferredMakerIds: ['charivnyi-zefir', 'zefiroly-dnipro', 'glam-zefyr', 'marshmallow-com-ua'],
     customDirectUrls: {
       'charivnyi-zefir': 'https://www.charivnyi-zefir.com',
@@ -361,7 +361,7 @@ export const ZEFIR_VARIANTS: ProductVariantItem[] = [
     ingredientsRu: '100% натуральное фруктово-ягодное пюре, агар-агар, сниженное содержание сахара, без искусственных консервантов.',
     shelfLifeUk: '10–14 днів при кімнатній температурі',
     shelfLifeRu: '10–14 дней при комнатной температуре',
-    imageUrl: 'https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=1000&q=85',
+    imageUrl: '/images/catalog/zefir-box-berries.jpg',
     preferredMakerIds: ['charivnyi-zefir', 'zefiroly-dnipro', 'glam-zefyr', 'ginger-pastila-lviv'],
     customDirectUrls: {
       'charivnyi-zefir': 'https://www.charivnyi-zefir.com',

@@ -54,7 +54,9 @@ export default function MakerProfileActions({
   }, [makerId, makerSlug, makerName, city, imageUrl]);
 
   const phoneDigits = extractPhoneDigits(phone);
-  const displayPhone = phone ? phone.split('(')[0].trim() : '';
+  const displayPhone = phone
+    ? phone.split(',')[0].replace(/\s*\([^0-9)]*\)\s*/g, ' ').trim()
+    : '';
   const showInstagram = Boolean(instagramUrl && instagramUrl !== websiteUrl);
 
   const handleShare = async () => {
@@ -99,9 +101,9 @@ export default function MakerProfileActions({
           }
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#b06a1e] to-[#8c4f12] hover:brightness-110 text-white font-extrabold px-6 py-3 text-xs sm:text-sm shadow-md transition active:scale-[0.98]"
+          className="inline-flex max-w-full min-w-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#b06a1e] to-[#8c4f12] hover:brightness-110 text-white font-extrabold px-5 sm:px-6 py-3 text-xs sm:text-sm shadow-md transition active:scale-[0.98]"
         >
-          <span>Перейти на сайт виробника ({makerName.split('—')[0].trim()})</span>
+          <span className="truncate">Перейти на сайт виробника ({makerName.split('—')[0].trim()})</span>
           <ArrowUpRight className="w-4 h-4 shrink-0" />
         </a>
 

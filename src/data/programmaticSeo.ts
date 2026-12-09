@@ -286,7 +286,8 @@ export function computeLandingStats(
   categorySlug: Exclude<CategorySlug, 'all'>,
   regionFilterId?: string,
   fallbackMin = 150,
-  fallbackMax = 900
+  fallbackMax = 900,
+  preferVariantPrices = false
 ): LandingStatsResult {
   const categoryMakers = MAKERS.filter((m) => m.categories.includes(categorySlug));
   const needle = (regionFilterId || '').toLowerCase();
@@ -300,7 +301,9 @@ export function computeLandingStats(
     : categoryMakers;
 
   const matchingProducts = PRODUCTS.filter((p) => p.category === categorySlug);
-  const prices = matchingProducts.map((p) => p.priceUah).filter((v) => v > 0);
+  const prices = preferVariantPrices
+    ? []
+    : matchingProducts.map((p) => p.priceUah).filter((v) => v > 0);
 
   const minPriceUah = prices.length > 0 ? Math.min(...prices) : fallbackMin;
   const rawMax = prices.length > 0 ? Math.max(...prices) : fallbackMax;

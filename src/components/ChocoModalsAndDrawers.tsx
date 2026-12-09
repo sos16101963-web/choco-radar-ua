@@ -90,6 +90,21 @@ interface ChocoModalsAndDrawersProps {
   clearFavorites: () => void;
 }
 
+function formatMakersPlural(count: number, lang: Lang): string {
+  const mod10 = count % 10;
+  const mod100 = count % 100;
+  if (lang === 'uk') {
+    if (mod100 >= 11 && mod100 <= 19) return `${count} майстерень`;
+    if (mod10 === 1) return `${count} майстерня`;
+    if (mod10 >= 2 && mod10 <= 4) return `${count} майстерні`;
+    return `${count} майстерень`;
+  }
+  if (mod100 >= 11 && mod100 <= 19) return `${count} мастерских`;
+  if (mod10 === 1) return `${count} мастерская`;
+  if (mod10 >= 2 && mod10 <= 4) return `${count} мастерские`;
+  return `${count} мастерских`;
+}
+
 export default function ChocoModalsAndDrawers({
   lang,
   isDark,
@@ -1254,8 +1269,7 @@ export default function ChocoModalsAndDrawers({
               >
                 <span>🇺🇦 {lang === 'uk' ? 'Вся Україна (Всі міста)' : 'Вся Украина (Все города)'}</span>
                 <span className="opacity-70 text-xs">
-                  {activeRubricTotal ?? catalogSummary.totalMakersCount}{' '}
-                  {lang === 'uk' ? 'майстерень' : 'мастерских'}
+                  {formatMakersPlural(activeRubricTotal ?? catalogSummary.totalMakersCount, lang)}
                 </span>
               </button>
 
@@ -1298,7 +1312,7 @@ export default function ChocoModalsAndDrawers({
                     >
                       <span>📍 {lang === 'uk' ? city.uk : city.ru}</span>
                       <span className="opacity-70 text-xs">
-                        {city.displayCount} {lang === 'uk' ? 'майстерень' : 'мастерских'}
+                        {formatMakersPlural(city.displayCount, lang)}
                       </span>
                     </button>
                   );

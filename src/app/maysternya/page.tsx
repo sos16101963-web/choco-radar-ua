@@ -86,7 +86,7 @@ export default function MakersDirectoryPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#fbf6ee] text-[#302016]">
+    <div className="min-h-screen bg-[#fbf6ee] text-[#302016] overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsSchema) }}

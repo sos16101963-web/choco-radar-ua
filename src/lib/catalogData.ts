@@ -57,6 +57,9 @@ export function toCatalogMaker(m: CraftMaker): CatalogMaker {
     address: m.address,
     shippingNote: m.shippingNote,
     ...(m.imageUrl ? { imageUrl: m.imageUrl } : {}),
+    ...(typeof m.priceMin === 'number' ? { priceMin: m.priceMin } : {}),
+    ...(typeof m.priceMax === 'number' ? { priceMax: m.priceMax } : {}),
+    ...(m.priceUnit ? { priceUnit: m.priceUnit } : {}),
   };
 }
 
