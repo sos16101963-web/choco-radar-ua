@@ -11,9 +11,9 @@ export function getOptimizedImageUrl(
 ): string {
   if (!url) return '/images/crafo-collage.webp';
 
-  // 1. Local image paths
+  // 1. Local image paths (only legacy root hero/brand assets have .webp counterparts)
   if (url.startsWith('/images/')) {
-    if (url.endsWith('.jpg') || url.endsWith('.png')) {
+    if (/^\/images\/(crafo-|sisters-a)/.test(url) && (url.endsWith('.jpg') || url.endsWith('.png'))) {
       const base = url.substring(0, url.lastIndexOf('.'));
       return `${base}.webp`;
     }

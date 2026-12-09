@@ -624,7 +624,7 @@ export const MAKERS: CraftMaker[] = [
       "З 2016 року",
       "Плитка шоколаду • Батончик"
     ],
-    "imageUrl": "https://static.wixstatic.com/media/93c538_5923c9898ce74187900833e45b954574%7Emv2.jpg/v1/fit/w_600,h_400,al_c/93c538_5923c9898ce74187900833e45b954574%7Emv2.webp"
+    "imageUrl": "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "bogi-cacao",
@@ -923,7 +923,7 @@ export const MAKERS: CraftMaker[] = [
       "авторський дизайн",
       "сертифікована якість"
     ],
-    "imageUrl": "https://vatsak.com.ua/image/catalog/frame.jpg"
+    "imageUrl": "/images/catalog/bento-cake-minimal.jpg"
   },
   {
     "id": "stimul",
@@ -960,7 +960,7 @@ export const MAKERS: CraftMaker[] = [
       "грушевий зефір",
       "авторські смаки"
     ],
-    "imageUrl": "https://stimulsweet.com/wp-content/uploads/2019/03/AG3A8494o1-min.jpg"
+    "imageUrl": "/images/catalog/zefir-bouquet-peonies.jpg"
   },
   {
     "id": "solodenko",
@@ -1075,7 +1075,7 @@ export const MAKERS: CraftMaker[] = [
       "Дизайнерські цукерки",
       "Ручна робота"
     ],
-    "imageUrl": "https://wander.boutique/image/catalog/logo.webp"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "cheese-sweets",
@@ -1600,7 +1600,7 @@ export const MAKERS: CraftMaker[] = [
       "Солона карамель",
       "Бельгійський кувертюр"
     ],
-    "imageUrl": "https://spellchocolate.com/image/cache/catalog/logo702x364-144x144.png"
+    "imageUrl": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "laviva",
@@ -1747,7 +1747,7 @@ export const MAKERS: CraftMaker[] = [
       "Сухофрукти та трюфелі",
       "Власна фабрика"
     ],
-    "imageUrl": "https://gzpt.com.ua/content/images/2/1500x1500l90nn0/56398136928817.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "vilni",
@@ -2559,7 +2559,7 @@ export const MAKERS: CraftMaker[] = [
       "60+ видів цукерок",
       "Всеукраїнська мережа"
     ],
-    "imageUrl": "https://www.chocolate.lviv.ua/images/logo.png"
+    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=80"
   },
   {
     "id": "yaro-sunfill",
@@ -2670,7 +2670,7 @@ export const MAKERS: CraftMaker[] = [
       "Без пальмової олії",
       "Трюфелі та плитки"
     ],
-    "imageUrl": "https://static.wixstatic.com/media/93c538_5923c9898ce74187900833e45b954574%7Emv2.jpg/v1/fit/w_600,h_400,al_c/93c538_5923c9898ce74187900833e45b954574%7Emv2.webp",
+    "imageUrl": "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=1000&q=85",
     "instagramUrl": "https://www.instagram.com/stranger_craft_chocolate",
     "instagramHandle": "@stranger_craft_chocolate"
   },
@@ -2744,7 +2744,7 @@ export const MAKERS: CraftMaker[] = [
       "доставка по Києву",
       "святкові торти"
     ],
-    "imageUrl": "https://sweetchef.com.ua/image/catalog/icon.png"
+    "imageUrl": "/images/catalog/bento-cake-berries.jpg"
   },
   {
     "id": "bellissimo-khm",
@@ -3275,7 +3275,7 @@ export const MAKERS: CraftMaker[] = [
       "подарункові набори",
       "корпоративні замовлення"
     ],
-    "imageUrl": "https://marshmallow.com.ua/image/cache/catalog/marshmallow_logo_new-300x300.png"
+    "imageUrl": "/images/catalog/zefir-bouquet-tulips.jpg"
   },
   {
     "id": "millennium-chocolate",
@@ -3310,7 +3310,7 @@ export const MAKERS: CraftMaker[] = [
       "подарункові набори",
       "персональні набори"
     ],
-    "imageUrl": "http://millennium-chocolate.com/cdn/shop/files/Frame_92.png?v=1774393140"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "mon-cheri-vinnytsia",
@@ -3538,7 +3538,7 @@ export const MAKERS: CraftMaker[] = [
       "одиночне походження",
       "темний шоколад"
     ],
-    "imageUrl": "https://static.tildacdn.net/tild3465-3237-4065-b833-393432366562/999.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "sweet-compliment-cherkasy",
@@ -3766,7 +3766,7 @@ export const MAKERS: CraftMaker[] = [
       "фундук",
       "вишня"
     ],
-    "imageUrl": "https://ineo.ltd/content/images/34/1500x1500l80mc0/75726012849468.jpg"
+    "imageUrl": "https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "albinka-lysenko-cherkasy",

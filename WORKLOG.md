@@ -23,10 +23,14 @@
     - Upgraded `localizeText()` to fix surzhyk (`Харківськ*`, `Київськ*`, etc.), translated hardcoded `'Інфо'` and `'CrafoHab Україна'`, added `formatMakersPlural()` in City Selector modal (`1 мастерская / 2 мастерские / 5 мастерских`), and fixed subtitle when a city has `<= 3` makers.
     - Fixed duplicate city suffix `(Харків) (Харків)` in `/maysternya/[slug]` `<title>` and prevented false Viber/Telegram FAQ copy on phone-less maker profiles.
   - `src/lib/siteConfig.ts`: Bumped `SITE_LAST_UPDATED` to `2026-12-09`.
+  - Follow-up fixes (from live browser verification):
+    - `src/utils/imageOptimizer.ts`: Scoped `.jpg/.png -> .webp` rewrite strictly to legacy root images (`/^\/images\/(crafo-|sisters-a)/`) so `/images/catalog/*.jpg` loads with HTTP 200 instead of HTTP 400 (`INVALID_IMAGE_OPTIMIZE_REQUEST`).
+    - `src/data/chocolateData.ts`: Replaced the remaining 13 unreliable/mixed-content third-party image URLs (`stranger`, `vatsak`, `stimul`, `wander`, `spell`, `una-luna`, `lviv-workshop`, `craftchocolate-ua`, `sweet-chef`, `marshmallow-com-ua`, `millennium-chocolate`, `pure-taste`, `ineo-chocolate`) with verified local `/images/catalog/*.jpg` or HTTP-200 Unsplash URLs (100% of 159 makers now use reliable sources).
+    - `src/lib/homePreviewData.ts`: Upgraded `localizeText()` Russian adjective case rules (`-ька -> -ская`, `-ькі -> -ские`, `-ької/-ькій -> -ской`, `-ькому -> -ском`) and added exact Russian translations for flagship (`crafo-kharkiv`, `chebakery-kharkiv`, `piolli-zefir`) and Kharkiv zefir/bento cards (`befleur-kharkiv`, `lavrik-zefir-kharkiv`, `onelovezefir-kharkiv`, `tortonytusa-kharkiv`, etc.).
 - **Verification:**
   - `npm run build`: Exited `0`, 458 static pages generated cleanly.
 - **GitHub & Deploy:**
-  - Target branch: `main` (`https://www.crafohab.com.ua`).
+  - Target branch: `main` (`https://www.crafohab.com.ua`, commits `74db93f` + follow-up commit).
 
 ## 2026-12-07 — Expand Bento-Cake & Pastry Studios Across All Cities (139 → 159) & Upgrade Bento CTR
 - **What changed:**
