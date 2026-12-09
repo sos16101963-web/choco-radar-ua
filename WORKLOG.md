@@ -26,11 +26,12 @@
   - Follow-up fixes (from live browser verification):
     - `src/utils/imageOptimizer.ts`: Scoped `.jpg/.png -> .webp` rewrite strictly to legacy root images (`/^\/images\/(crafo-|sisters-a)/`) so `/images/catalog/*.jpg` loads with HTTP 200 instead of HTTP 400 (`INVALID_IMAGE_OPTIMIZE_REQUEST`).
     - `src/data/chocolateData.ts`: Replaced the remaining 13 unreliable/mixed-content third-party image URLs (`stranger`, `vatsak`, `stimul`, `wander`, `spell`, `una-luna`, `lviv-workshop`, `craftchocolate-ua`, `sweet-chef`, `marshmallow-com-ua`, `millennium-chocolate`, `pure-taste`, `ineo-chocolate`) with verified local `/images/catalog/*.jpg` or HTTP-200 Unsplash URLs (100% of 159 makers now use reliable sources).
-    - `src/lib/homePreviewData.ts`: Upgraded `localizeText()` Russian adjective case rules (`-ька -> -ская`, `-ькі -> -ские`, `-ької/-ькій -> -ской`, `-ькому -> -ском`) and added exact Russian translations for flagship (`crafo-kharkiv`, `chebakery-kharkiv`, `piolli-zefir`) and Kharkiv zefir/bento cards (`befleur-kharkiv`, `lavrik-zefir-kharkiv`, `onelovezefir-kharkiv`, `tortonytusa-kharkiv`, etc.).
+    - `src/lib/homePreviewData.ts`: Upgraded `localizeText()` Russian adjective case rules (`-ька -> -ская`, `-ькі -> -ские`, `-ької/-ькій -> -ской`, `-ькому -> -ском`) and added exact Russian translations for flagship (`crafo-kharkiv`, `chebakery-kharkiv`, `piolli-zefir`), Kharkiv zefir/bento cards (`befleur-kharkiv`, `lavrik-zefir-kharkiv`, `onelovezefir-kharkiv`, `tortonytusa-kharkiv`, `tortiya-kharkiv`, `the-zefiro-kharkiv`).
 - **Verification:**
   - `npm run build`: Exited `0`, 458 static pages generated cleanly.
+  - Live browser verification on `https://www.crafohab.com.ua`: `159/159` catalog images on `/maysternya` loaded with `0` HTTP errors and `0` broken image boxes, mobile `390px` layout had `0` horizontal overflow and visible `УКР/РУС` switcher, Kharkiv zefir/bento pages and `befleur-kharkiv` profile verified.
 - **GitHub & Deploy:**
-  - Target branch: `main` (`https://www.crafohab.com.ua`, commits `74db93f` + follow-up commit).
+  - Target branch: `main` (`https://www.crafohab.com.ua`, commits `74db93f`, `121a1b2`, and follow-up RU description sync).
 
 ## 2026-12-07 — Expand Bento-Cake & Pastry Studios Across All Cities (139 → 159) & Upgrade Bento CTR
 - **What changed:**
