@@ -424,7 +424,7 @@ export const MAKERS: CraftMaker[] = [
       "Горіхи та сухофрукти в шоколаді",
       "Плитка шоколаду • Батончик"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "ecojoy",
@@ -1266,7 +1266,7 @@ export const MAKERS: CraftMaker[] = [
       "Какао Criollo",
       "Кокосовий цукор"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=80"
   },
   {
     "id": "chocobox-kyiv",
@@ -1301,7 +1301,7 @@ export const MAKERS: CraftMaker[] = [
       "Бельгійський Callebaut",
       "Букети та бокси"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "maslotom",
@@ -1639,7 +1639,7 @@ export const MAKERS: CraftMaker[] = [
       "Серія з гречаним чаєм",
       "Власна мануфактура"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "nptruffles",
@@ -1896,7 +1896,7 @@ export const MAKERS: CraftMaker[] = [
       "Малина та полуниця в шоколаді",
       "Callebaut"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "golden-fruit-zakarpattia",
@@ -1966,7 +1966,7 @@ export const MAKERS: CraftMaker[] = [
       "Бельгійський Callebaut",
       "Подарункові бокси"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "syndykat-smaku-kharkiv",
@@ -2415,7 +2415,7 @@ export const MAKERS: CraftMaker[] = [
       "Подарункові бокси",
       "Доставка по Україні"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=80"
   },
   {
     "id": "asal-ukraine",
@@ -2559,7 +2559,7 @@ export const MAKERS: CraftMaker[] = [
       "60+ видів цукерок",
       "Всеукраїнська мережа"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=80"
   },
   {
     "id": "yaro-sunfill",
@@ -2633,7 +2633,7 @@ export const MAKERS: CraftMaker[] = [
       "Виробництво Дніпро",
       "Натуральні сухофрукти"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=85"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85"
   },
   {
     "id": "craftchocolate-ua",
@@ -2972,7 +2972,7 @@ export const MAKERS: CraftMaker[] = [
       "Рівне",
       "доставка НП"
     ],
-    "imageUrl": "https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=80"
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=80"
   },
   {
     "id": "desserty-mo-khm",
@@ -6252,7 +6252,7 @@ export const PRODUCTS: ChocolateProduct[] = [
     expertVerdict:
       'Авторська плитка crafo.com.ua зі 100% бельгійського шоколаду Callebaut із обсмаженим фундуком і сублімованими ягодами. Чесні 110 грн за 100 г.',
     bestFor: ['gift-her', 'gourmet-self', 'kids', 'corporate', 'gift-boss'],
-    imageUrl: 'https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80',
     offersCount: 5,
     productUrl: 'https://crafo.com.ua/podarunky/mystetstvo-u-ploti',
   },
@@ -6551,7 +6551,7 @@ export const PRODUCTS: ChocolateProduct[] = [
     expertVerdict:
       'Добре збалансоване поєднання ціни за 100 г серед подарункових плиток з начинкою.',
     bestFor: ['gift-her', 'corporate', 'gourmet-self', 'kids'],
-    imageUrl: 'https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=800&q=80',
+    imageUrl: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=80',
     offersCount: 6,
   },
   {

@@ -15,12 +15,13 @@
   - `src/lib/homePreviewData.ts`, `src/lib/catalogData.ts`: Added `MakerRuTranslation`, `getLocalizedMakerField()`, expanded `localizeText()` regional rules, resolved fallback `priceMin`/`priceMax` from `PRODUCTS`, and precomputed quick-filter flags (`isSameDay`, `hasNovaPoshta`, `isUnder1000`, `isSugarFree`).
   - `src/components/ChocoRadarApp.tsx`, `src/components/ChocoModalsAndDrawers.tsx`, `src/components/CommandPaletteModal.tsx`, `src/utils/analytics.ts`: Added 4 buyer quick-filter chips with live counts (`⚡ Терміново / Срочно`, `📦 Нова Пошта / Новая Почта`, `💰 До 1000 грн`, `🌿 Без цукру / Без сахара`) + GA4 `quick_filter_click`, wired `getLocalizedMakerField` across cards/modals/search, and enabled Russian search across `MAKERS_RU`.
   - `src/components/MakerProfileOwnerBanner.tsx`, `src/app/maysternya/[slug]/page.tsx`, `src/app/for-makers/ForMakersAuditForm.tsx`: Added owner self-claim / update banner (`Ви власник майстерні «...»?`) with CTA buttons (`form` + `mailto:` + `@crafohab_ua`) + GA4 `maker_claim_click` on all 159 maker profiles, and added `?mode=update` pre-fill support + update notes field in `ForMakersAuditForm` (keeping `/for-makers` static SSG and `/api/lead` untouched).
+  - Visual polish follow-up (`src/data/chocolateData.ts`, `src/data/blogData.ts`, `src/lib/homePreviewData.ts`, `src/components/ChocoRadarApp.tsx`): Replaced off-subject banana Unsplash photo (`photo-1587132137056-bfbf0166836e`) across 14 chocolate/blog entries with dark craft chocolate bar (`photo-1549007994-cb92caebd54b`), guarded collapsed card `tel:` links with `phoneNum` so non-numeric phone labels display `"Доставка по Украине"` cleanly, localized `Онлайн-замовлення`, and hid Step 1 `"Выбрано"` pill below `sm` to keep mobile spacing clean.
 - **Verification:**
   - `audit_ru.js`: 159/159 makers covered, `0` missing entries/fields, `0` Ukrainian `[іїєґ]` chars, `0` Ukrainian word leaks.
   - `npx.cmd tsc --noEmit`: Exited `0`.
   - `npm.cmd run build`: Exited `0`, 458 static pages generated (`/for-makers` static `○`).
 - **GitHub & Deploy:**
-  - Target branch: `main` (`https://www.crafohab.com.ua`).
+  - Target branch: `main` (`https://www.crafohab.com.ua`, commits `0b20bf8` + polish commit).
 
 ## 2026-12-09 — Package 1+2+3 UX/UI, Media, Price & Localization Overhaul
 - **What changed:**

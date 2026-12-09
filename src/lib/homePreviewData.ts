@@ -88,7 +88,7 @@ export const BLOG_PREVIEW_CARDS = [
     excerptRu:
       'На что смотреть в составе плитки, почему важно считать цену за 100 граммов и какие украинские мастерские делают шоколад с цельными орехами и ягодами без заменителей.',
     heroImage:
-      'https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=80',
   },
   {
     slug: 'dubaiskyi-shokolad-ta-korpusni-tsukerky-ukraina',
@@ -335,6 +335,8 @@ export function localizeText(text: string, lang: Lang): string {
     .replace(/Київське Шосе/g, 'Киевское Шоссе')
     .replace(/Київському Шосе/g, 'Киевском Шоссе')
     .replace(/на замовлення/g, 'на заказ')
+    .replace(/Онлайн-замовлення/g, 'Онлайн-заказ')
+    .replace(/підтримка в Telegram/g, 'поддержка в Telegram')
     .replace(/ручної роботи/g, 'ручной работы')
     .replace(/Плитки \+ Цукерки \+ Квіти/g, 'Плитки + Конфеты + Цветы')
     .replace(/Плитка шоколаду, батончик/g, 'Плитка шоколада, батончик')

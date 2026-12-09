@@ -324,7 +324,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
     publishedAt: '2026-10-24',
     authorUk: 'Редакція CrafoHab',
     authorRu: 'Редакция CrafoHab',
-    heroImage: 'https://images.unsplash.com/photo-1587132137056-bfbf0166836e?auto=format&fit=crop&w=1000&q=80',
+    heroImage: 'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=80',
     seoKeywords: [
       'крафтова плитка шоколаду купити',
       'шоколадний батончик ручної роботи',

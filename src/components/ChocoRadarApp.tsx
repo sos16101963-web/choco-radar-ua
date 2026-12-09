@@ -1095,7 +1095,7 @@ export default function ChocoRadarApp({
 
           {/* Price & Phone Contact Row */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs font-bold">
-            {maker.phone && !maker.phone.startsWith('Замовлення') ? (
+            {phoneNum ? (
               <a
                 href={`tel:${maker.phone.split(',')[0].replace(/[^\d+]/g, '')}`}
                 onClick={() => trackMakerClick(maker.id, 'phone', { category: effectiveCategory, city: maker.city })}
@@ -2444,7 +2444,7 @@ export default function ChocoRadarApp({
                         <span className="font-extrabold text-sm sm:text-base leading-tight">
                           {lang === 'uk' ? activeVariant.titleUk : activeVariant.titleRu}
                         </span>
-                        <span className="rounded-full bg-[#e39851] text-[#26140b] text-[10px] font-extrabold px-2 py-0.5 shrink-0">
+                        <span className="hidden sm:inline-flex rounded-full bg-[#e39851] text-[#26140b] text-[10px] font-extrabold px-2 py-0.5 shrink-0">
                           {lang === 'uk' ? 'Обрано' : 'Выбрано'}
                         </span>
                       </div>
