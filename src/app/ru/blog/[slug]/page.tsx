@@ -7,6 +7,7 @@ import { ArrowUpRight, Clock, Crown, Sparkles, Compass, BookOpen } from 'lucide-
 import OptimizedImage from '@/components/OptimizedImage';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ArticleUxBar, { ArticleShareButton } from '@/components/ArticleUxBar';
+import BentoWeightCalculator from '@/components/BentoWeightCalculator';
 import BackToTopButton from '@/components/BackToTopButton';
 import { buildHreflangAlternates, SITE_NAME, SITE_URL, toAbsoluteUrl } from '@/lib/siteConfig';
 import { generateBlogArticleSchema } from '@/utils/seoSchema';
@@ -191,6 +192,10 @@ export default async function RuBlogArticlePage({ params }: BlogArticlePageProps
             className="object-cover object-center"
           />
         </div>
+
+        {article.slug === 'bento-tort-na-zamovlennia-vaha-tsina-napys' && (
+          <BentoWeightCalculator lang="ru" />
+        )}
 
         {article.sections.length >= 2 && (
           <nav

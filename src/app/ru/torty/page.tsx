@@ -2,12 +2,12 @@ import React from 'react';
 import { Metadata } from 'next';
 import ChocoRadarApp from '@/components/ChocoRadarApp';
 import { getCatalogSummary, getMakersForSection } from '@/lib/catalogData';
+import { buildMacroSectionHubData } from '@/lib/seoPageBuilder';
 import { buildHreflangAlternates, SITE_NAME, SITE_URL } from '@/lib/siteConfig';
-import { generateBreadcrumbSchema } from '@/utils/seoSchema';
 
-const title = 'Авторские торты и десерты на заказ в Украине';
+const title = 'Авторские и бенто-торты на заказ в Украине — цены от 480 грн';
 const description =
-  'Праздничные и муссовые торты в шоколадном велюре, бенто-торты с надписью, детские торты и макароны. Проверенные кондитерские мастерские Украины.';
+  'Бенто-торты 450–600 г с вашей надписью день в день, праздничные муссовые и детские торты, макароны из натуральных сливок 33%. Проверенные кондитерские Украины без комиссии.';
 
 export const metadata: Metadata = {
   title,
@@ -27,17 +27,17 @@ export const metadata: Metadata = {
 };
 
 export default function RuTortyPage() {
-  const breadcrumbsSchema = generateBreadcrumbSchema([
-    { name: 'Крафтовые сладости Украины', url: `${SITE_URL}/ru` },
-    { name: 'Авторские торты на заказ', url: `${SITE_URL}/ru/torty` },
-  ]);
+  const { schemas, seoOverride } = buildMacroSectionHubData('cakes', 'ru');
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsSchema) }}
-      />
+      {schemas.map((schema, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       <ChocoRadarApp
         initialSection="cakes"
         initialCategory="avtorski-torty-ta-deserty"
@@ -45,18 +45,7 @@ export default function RuTortyPage() {
         initialLang="ru"
         initialMakers={getMakersForSection('cakes')}
         catalogSummary={getCatalogSummary()}
-        seoOverride={{
-          h1Uk: 'Авторські торти та десерти на замовлення в Україні',
-          h1Ru: 'Авторские торты и десерты на заказ в Украине',
-          leadUk:
-            'Святкові мусові та бісквітні торти, бенто-торти з вашим написом, дитячі десерти та макарони з натуральних вершків 33% та вершкового масла без рослинних замінників.',
-          leadRu:
-            'Праздничные муссовые и бисквитные торты, бенто-торты с вашей надписью, детские десерты и макароны из натуральных сливок 33% и сливочного масла без растительных заменителей.',
-          breadcrumbs: [
-            { labelUk: 'Крафтові солодощі України', labelRu: 'Крафтовые сладости Украины', hrefUk: '/', hrefRu: '/ru' },
-            { labelUk: 'Авторські торти на замовлення', labelRu: 'Авторские торты на заказ', hrefUk: '/torty', hrefRu: '/ru/torty' },
-          ],
-        }}
+        seoOverride={seoOverride}
       />
     </>
   );

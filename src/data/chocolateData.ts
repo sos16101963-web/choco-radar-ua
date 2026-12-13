@@ -4943,7 +4943,8 @@ export const MAKERS: CraftMaker[] = [
     "foundedYear": 2019,
     "specialty": "Подарункові зефірні букети, корпоративні компліменти та їстівна флористика у Львові",
     "categories": [
-      "kraftovyi-zefir-ta-bukety"
+      "kraftovyi-zefir-ta-bukety",
+      "avtorski-torty-ta-deserty"
     ],
     "mainCategory": "kraftovyi-zefir-ta-bukety",
     "isBeanToBar": false,
@@ -6213,6 +6214,198 @@ export const MAKERS: CraftMaker[] = [
     "imageUrl": "https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=1000&q=85",
     "priceMin": 490,
     "priceMax": 1650,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "doubledecker-dnipro",
+    "name": "DoubleDecker Cake & Coffee (Дніпро)",
+    "slug": "doubledecker-dnipro",
+    "segment": "chocolatier-bonbons",
+    "segmentTitle": "2. Шоколатьє, корпусні цукерки ручної роботи, трюфелі та авторський шоколад",
+    "city": "Дніпро",
+    "regionCity": "Дніпро",
+    "foundedYear": 2012,
+    "specialty": "Авторський дубайський шоколад із фісташковою пастою й катаїфі, фірмові торти та чізкейки у Дніпрі",
+    "categories": [
+      "plytky-shokoladu",
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "plytky-shokoladu",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.94,
+    "reviewsCount": 215,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Фісташкова паста й хрустке тісто катаїфі"
+    ],
+    "description": "Популярна дніпровська кондитерська на пр. Дмитра Яворницького, 46 (працює з 2012 року): готують авторський дубайський шоколад з фісташковою пастою і катаїфі, а також фірмові торти та чізкейки.",
+    "websiteUrl": "https://doubledecker.choiceqr.com/",
+    "instagramHandle": "doubledecker_cake_and_coffee",
+    "instagramUrl": "https://www.instagram.com/doubledecker_cake_and_coffee/",
+    "phone": "Замовлення через сайт та Instagram",
+    "address": "м. Дніпро, пр. Дмитра Яворницького, 46",
+    "shippingNote": "Самовивіз у центрі Дніпра (пр. Яворницького, 46) та швидка доставка по місту",
+    "badges": [
+      "Центр Дніпра",
+      "Дубайський шоколад",
+      "Працює з 2012 року"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 260,
+    "priceMax": 950,
+    "priceUnit": "плитка / торт"
+  },
+  {
+    "id": "berry-avenue-dnipro",
+    "name": "Berry Avenue — Дубайський шоколад і ягоди (Дніпро)",
+    "slug": "berry-avenue-dnipro",
+    "segment": "flowers-berries-nuts",
+    "segmentTitle": "4. Полуниця та малина в шоколаді, шоколадні квіти, ягоди та горіхи",
+    "city": "Дніпро",
+    "regionCity": "Дніпро",
+    "foundedYear": 2021,
+    "specialty": "Фірмові батончики дубайського шоколаду з катаїфі, свіжа полуниця в шоколаді та дубайські чізкейки",
+    "categories": [
+      "plytky-shokoladu",
+      "malyna-ta-polunytsia-v-shokoladi"
+    ],
+    "mainCategory": "plytky-shokoladu",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.92,
+    "reviewsCount": 142,
+    "cacaoOrigin": [
+      "Бельгійський кувертюр",
+      "Натуральна фісташкова паста та свіжа полуниця"
+    ],
+    "description": "Дніпровська десертна студія на вул. Андрія Фабра, 4: виготовляють фірмовий дубайський шоколад у батончиках із катаїфі, чізкейки у дубайському стилі та свіжу полуницю в шоколаді.",
+    "websiteUrl": "https://www.instagram.com/berry_avenue.dp/",
+    "instagramHandle": "berry_avenue.dp",
+    "instagramUrl": "https://www.instagram.com/berry_avenue.dp/",
+    "phone": "Замовлення через Instagram Direct",
+    "address": "м. Дніпро, вул. Андрія Фабра, 4",
+    "shippingNote": "Самовивіз у центрі Дніпра (вул. Фабра, 4) та кур’єрська доставка по місту",
+    "badges": [
+      "Дубайський шоколад Дніпро",
+      "Полуниця в шоколаді",
+      "Свіжі партії щодня"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 290,
+    "priceMax": 980,
+    "priceUnit": "батончик / набір"
+  },
+  {
+    "id": "chokodel-kyiv",
+    "name": "Chokodel — Бельгійський та дубайський шоколад (Київ)",
+    "slug": "chokodel-kyiv",
+    "segment": "chocolatier-bonbons",
+    "segmentTitle": "2. Шоколатьє, корпусні цукерки ручної роботи, трюфелі та авторський шоколад",
+    "city": "Київ",
+    "regionCity": "Київ",
+    "foundedYear": 2018,
+    "specialty": "Плитки дубайського шоколаду з фісташкою, корпусні цукерки, шоколадні фігурки та набори з бельгійського кувертюру",
+    "categories": [
+      "plytky-shokoladu",
+      "korpusni-ta-rozmalovani-tsukerky"
+    ],
+    "mainCategory": "plytky-shokoladu",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.93,
+    "reviewsCount": 164,
+    "cacaoOrigin": [
+      "Бельгія (натуральний кувертюр)",
+      "Фісташка, катаїфі та горіхове праліне"
+    ],
+    "description": "Київська онлайн-шоколатерія Chokodel: виготовляють плитки дубайського шоколаду, цукерки ручної роботи, фігурний шоколад і подарункові набори з натурального бельгійського шоколаду.",
+    "websiteUrl": "https://chokodel.com/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Київ (доставка та Нова Пошта по Україні)",
+    "shippingNote": "Доставка по Києву та щоденна відправка Новою Поштою по всій Україні",
+    "badges": [
+      "Київ",
+      "Дубайський шоколад",
+      "Нова Пошта по Україні"
+    ],
+    "imageUrl": "https://images.unsplash.com/photo-1548907040-4baa42d10919?auto=format&fit=crop&w=1000&q=85",
+    "priceMin": 240,
+    "priceMax": 1150,
+    "priceUnit": "плитка / набір"
+  },
+  {
+    "id": "orikhivska-lviv",
+    "name": "Sweet by Orikhivska — Авторські торти (Львів)",
+    "slug": "orikhivska-lviv",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Львів",
+    "regionCity": "Львів",
+    "foundedYear": 2019,
+    "specialty": "Авторські святкові та весільні торти на замовлення, бенто-торти, чізкейки й мусові десерти у Львові",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.96,
+    "reviewsCount": 134,
+    "cacaoOrigin": [
+      "Бельгія (Barry Callebaut)",
+      "Україна (фермерські вершки 33% та ягідне пюре)"
+    ],
+    "description": "Львівська авторська кондитерська Sweet by Orikhivska: виготовляють весільні, святкові та дитячі торти на замовлення, міні-торти, чізкейки та ексклюзивні мусові десерти.",
+    "websiteUrl": "https://orikhivska.com/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Львів (самовивіз та доставка по місту)",
+    "shippingNote": "Самовивіз у Львові та дбайлива доставка авто по районах міста",
+    "badges": [
+      "Львів торти на замовлення",
+      "Авторський дизайн",
+      "Натуральні вершки"
+    ],
+    "imageUrl": "/images/catalog/bento-cake-minimal.jpg",
+    "priceMin": 580,
+    "priceMax": 2600,
+    "priceUnit": "бенто-торт / торт"
+  },
+  {
+    "id": "solchik-cake-lviv",
+    "name": "Solchik.cake — Торти та десерти (Львів)",
+    "slug": "solchik-cake-lviv",
+    "segment": "custom-cakes-pastry",
+    "segmentTitle": "6. Авторські торти на замовлення, бенто-торти та десерти ручної роботи",
+    "city": "Львів",
+    "regionCity": "Львів",
+    "foundedYear": 2020,
+    "specialty": "Святкові та дитячі торти на замовлення, бенто-торти, чізкейки та макарони з індивідуальним дизайном у Львові",
+    "categories": [
+      "avtorski-torty-ta-deserty"
+    ],
+    "mainCategory": "avtorski-torty-ta-deserty",
+    "isBeanToBar": false,
+    "isVerified": true,
+    "rating": 4.94,
+    "reviewsCount": 112,
+    "cacaoOrigin": [
+      "Бельгійський шоколад",
+      "Вершковий сир та натуральні фруктові начинки"
+    ],
+    "description": "Домашня львівська кондитерська Solchik.cake: готують святкові та дитячі торти на замовлення, бенто-торти, чізкейки й макарони з індивідуальним декором під подію.",
+    "websiteUrl": "https://solchikcake.com/",
+    "phone": "Замовлення через сайт",
+    "address": "м. Львів (самовивіз та кур’єрська доставка)",
+    "shippingNote": "Самовивіз у Львові та адресна доставка по місту",
+    "badges": [
+      "Львів",
+      "Дитячі та святкові торти",
+      "Індивідуальний декор"
+    ],
+    "imageUrl": "/images/catalog/bento-cake-berries.jpg",
+    "priceMin": 550,
+    "priceMax": 2400,
     "priceUnit": "бенто-торт / торт"
   }
 ];

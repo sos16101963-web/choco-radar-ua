@@ -3,6 +3,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { Sparkles } from 'lucide-react';
 import { MAKERS } from '@/data/chocolateData';
+import { CITY_SEO_HUBS } from '@/data/blogData';
 import { SITE_EMAIL, SITE_NAME, SITE_URL } from '@/lib/siteConfig';
 import { generateBreadcrumbSchema } from '@/utils/seoSchema';
 import Breadcrumbs from '@/components/Breadcrumbs';
@@ -156,6 +157,43 @@ export default function MakersDirectoryPage() {
             Персональні профілі українських шоколатьє, кондитерських студій та майстерень зефірної флористики. Обирайте виробника за спеціалізацією та містом і переходьте на пряме замовлення без комісії.
           </p>
         </div>
+
+        {/* Section & City Hubs Internal Linking Bar */}
+        <section className="rounded-2xl border border-[#e1d5c8] bg-[#fefbf7] p-4 sm:p-5 space-y-3">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+            <span className="text-[#8c4f12] mr-1">Розділи:</span>
+            <Link
+              href="/shokolad"
+              className="rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-3.5 py-1.5 transition"
+            >
+              🍫 Крафтовий шоколад і цукерки
+            </Link>
+            <Link
+              href="/torty"
+              className="rounded-full bg-[#8e2f4a] hover:bg-[#b06a1e] text-white px-3.5 py-1.5 transition"
+            >
+              🎂 Авторські та бенто-торти
+            </Link>
+            <Link
+              href="/zefir"
+              className="rounded-full bg-[#b06a1e] hover:bg-[#462b1f] text-white px-3.5 py-1.5 transition"
+            >
+              🌸 Зефірні букети та пастила
+            </Link>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold">
+            <span className="text-[#7a6858] mr-1">Міста України:</span>
+            {CITY_SEO_HUBS.map((hub) => (
+              <Link
+                key={hub.slug}
+                href={`/misto/${hub.slug}`}
+                className="rounded-full border border-[#d4c3b3] bg-white hover:border-[#b06a1e] hover:text-[#b06a1e] px-2.5 py-1 text-[#462b1f] transition"
+              >
+                {hub.cityNameUk}
+              </Link>
+            ))}
+          </div>
+        </section>
 
         {/* Grouped Directory with Instant Client Search & Filter */}
         <MakersDirectoryFilter makers={DIRECTORY_MAKERS} segmentGroups={SEGMENT_GROUPS} />

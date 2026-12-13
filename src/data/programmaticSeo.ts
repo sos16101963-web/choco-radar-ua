@@ -1,4 +1,5 @@
 import { CategorySlug, CraftMaker, MAKERS, PRODUCTS } from './chocolateData';
+import { MAKERS_RU } from './makersRu';
 import type { MacroSectionId } from './sectionVariants';
 import type { SeoRelatedLinkGroup, SeoStatsBanner } from '@/lib/homePreviewData';
 
@@ -324,31 +325,88 @@ export function computeLandingStats(
   };
 }
 
+function getCleanLocalStudioName(name: string): string {
+  return name
+    .replace(/\s*\([^)]+\)\s*$/g, '')
+    .split(/\s+—\s+/)[0]
+    .replace(/^(Кондитерська|Майстерня|Студія|Мастерская|Кондитерская|Студия)\s+/i, '')
+    .replace(/[«»]/g, '')
+    .trim();
+}
+
 export const GEO_VARIANT_LANDINGS: GeoVariantLanding[] = PROGRAMMATIC_CITIES.flatMap((city) =>
   GEO_VARIANT_TEMPLATES.map((tpl) => {
     const isBento = tpl.variantSlug === 'bento-torty';
+    const isZefirBouquets = tpl.variantSlug === 'zefirni-bukety';
+    const isDubai = tpl.variantSlug === 'dubaiskyi-shokolad';
+
+    const needle = city.regionFilterId.toLowerCase();
+    const matchedLocal = MAKERS.filter(
+      (m) =>
+        m.categories.includes(tpl.categorySlug) &&
+        ((m.city || '').toLowerCase().includes(needle) ||
+          (m.regionCity || '').toLowerCase().includes(needle))
+    ).sort((a, b) => {
+      if (isDubai) {
+        const aDub = /дубайськ|катаїфі|фісташк/i.test(`${a.name} ${a.specialty} ${a.description}`) ? 1 : 0;
+        const bDub = /дубайськ|катаїфі|фісташк/i.test(`${b.name} ${b.specialty} ${b.description}`) ? 1 : 0;
+        if (aDub !== bDub) return bDub - aDub;
+      }
+      if (a.id === 'crafo-kharkiv') return -1;
+      if (b.id === 'crafo-kharkiv') return 1;
+      return b.rating - a.rating;
+    });
+
+    const topLocalSlice = matchedLocal.slice(0, 3);
+    const localNamesUk = topLocalSlice.map((m) => getCleanLocalStudioName(m.name)).filter(Boolean);
+    const localNamesRu = topLocalSlice
+      .map((m) => getCleanLocalStudioName(MAKERS_RU[m.id]?.name || m.name))
+      .filter(Boolean);
+
+    const localMentionUk =
+      localNamesUk.length > 0 ? ` (${localNamesUk.join(', ')})` : '';
+    const localMentionRu =
+      localNamesRu.length > 0 ? ` (${localNamesRu.join(', ')})` : '';
+
     const titleUk = isBento
       ? `Бенто-торти ${city.inUk} (450–600 г) — від ${tpl.priceFallbackMin} грн, напис день у день`
+      : isZefirBouquets
+      ? `Зефірні букети ${city.inUk} — від ${tpl.priceFallbackMin} грн, фото та прямі контакти`
+      : isDubai
+      ? `Дубайський шоколад ${city.inUk} (фісташка + катаїфі) — від ${tpl.priceFallbackMin} грн`
       : `${tpl.labelUk} ${city.inUk} — від ${tpl.priceFallbackMin} грн, прямі контакти`;
     const titleRu = isBento
       ? `Бенто-торты ${city.inRu} (450–600 г) — от ${tpl.priceFallbackMin} грн, надпись день в день`
+      : isZefirBouquets
+      ? `Зефирные букеты ${city.inRu} — от ${tpl.priceFallbackMin} грн, фото и прямые контакты`
+      : isDubai
+      ? `Дубайский шоколад ${city.inRu} (фисташка + катаифи) — от ${tpl.priceFallbackMin} грн`
       : `${tpl.labelRu} ${city.inRu} — от ${tpl.priceFallbackMin} грн, прямые контакты`;
 
     const h1Uk = `${tpl.labelUk} ${city.inUk}`;
     const h1Ru = `${tpl.labelRu} ${city.inRu}`;
 
     const metaDescUk = isBento
-      ? `Замовити бенто-торт ${city.inUk} з вашим написом чи малюнком (450–600 г, ${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн). Перевірені кондитери міста, фото робіт, сайти та Instagram напряму без комісії.`
-      : `${tpl.labelUk} ${city.inUk}: перевірені майстерні, чесне порівняння цін (орієнтовно ${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн), склад і прямий зв’язок у Telegram або Viber без комісії.`;
+      ? `Замовити бенто-торт ${city.inUk}${localMentionUk} з вашим написом (450–600 г, ${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн). Фото робіт, термінові замовлення, сайти та Instagram без комісії.`
+      : `${tpl.labelUk} ${city.inUk}${localMentionUk}: чесне порівняння цін (${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн), натуральний склад і прямий зв’язок у Telegram або Viber без комісії.`;
     const metaDescRu = isBento
-      ? `Заказать бенто-торт ${city.inRu} с вашей надписью или рисунком (450–600 г, ${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн). Проверенные кондитеры города, фото работ, сайты и Instagram напрямую без комиссии.`
-      : `${tpl.labelRu} ${city.inRu}: проверенные мастерские, честное сравнение цен (ориентировочно ${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн), состав и прямая связь в Telegram или Viber без комиссии.`;
+      ? `Заказать бенто-торт ${city.inRu}${localMentionRu} с вашей надписью (450–600 г, ${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн). Фото работ, срочные заказы, сайты и Instagram без комиссии.`
+      : `${tpl.labelRu} ${city.inRu}${localMentionRu}: честное сравнение цен (${tpl.priceFallbackMin}–${tpl.priceFallbackMax} грн), натуральный состав и прямая связь в Telegram или Viber без комиссии.`;
 
-    const leadUk = `Добірка перевірених виробників із замовленням ${city.inUk}: ${tpl.shelfOrLeadUk}. Прямі телефони, Instagram та сайти майстерень без націнок посередників.`;
-    const leadRu = `Подборка проверенных производителей с заказом ${city.inRu}: ${tpl.shelfOrLeadRu}. Прямые телефоны, Instagram и сайты мастерских без наценок посредников.`;
+    const leadUk = `Добірка перевірених виробників із замовленням ${city.inUk}${localMentionUk}: ${tpl.shelfOrLeadUk}. Прямі телефони, Instagram та сайти майстерень без націнок посередників.`;
+    const leadRu = `Подборка проверенных производителей с заказом ${city.inRu}${localMentionRu}: ${tpl.shelfOrLeadRu}. Прямые телефоны, Instagram и сайты мастерских без наценок посредников.`;
 
-    const articleUk = `Щоб замовити ${tpl.shortUk.toLowerCase()} ${city.inUk} без ризику натрапити на дешеву глазур або рослинний крем, перевіряйте основу рецептури: у крафтових виробах із цього розділу використовують ${tpl.ingredientsUk}. Логістика: ${city.deliveryNoteUk}. Якщо вам потрібна індивідуальна дата або персональний напис, скористайтеся кнопкою «Індивідуальне замовлення» — заявка одразу потрапляє вільним майстрам без комісії платформи.`;
-    const articleRu = `Чтобы заказать ${tpl.shortRu.toLowerCase()} ${city.inRu} без риска получить дешевую глазурь или растительный крем, проверяйте основу рецептуры: в крафтовых изделиях этого раздела используют ${tpl.ingredientsRu}. Логистика: ${city.deliveryNoteRu}. Если нужна точная дата или индивидуальная надпись, воспользуйтесь кнопкой «Индивидуальный заказ» — заявка сразу приходит свободным мастерам без комиссии платформы.`;
+    const localSentenceUk =
+      localNamesUk.length > 0
+        ? ` У місті ${city.nameUk} у каталозі представлено ${matchedLocal.length} перевірених локальних студій, зокрема ${localNamesUk.join(', ')}.`
+        : '';
+    const localSentenceRu =
+      localNamesRu.length > 0
+        ? ` В городе ${city.nameRu} в каталоге представлено ${matchedLocal.length} проверенных локальных студий, среди которых ${localNamesRu.join(', ')}.`
+        : '';
+
+    const articleUk = `Щоб замовити ${tpl.shortUk.toLowerCase()} ${city.inUk} без ризику натрапити на дешеву глазур або рослинний крем, перевіряйте основу рецептури: у крафтових виробах із цього розділу використовують ${tpl.ingredientsUk}.${localSentenceUk} Логістика: ${city.deliveryNoteUk}. Якщо вам потрібна індивідуальна дата або персональний напис, скористайтеся кнопкою «Індивідуальне замовлення» — заявка одразу потрапляє вільним майстрам без комісії платформи.`;
+    const articleRu = `Чтобы заказать ${tpl.shortRu.toLowerCase()} ${city.inRu} без риска получить дешевую глазурь или растительный крем, проверяйте основу рецептуры: в крафтовых изделиях этого раздела используют ${tpl.ingredientsRu}.${localSentenceRu} Логистика: ${city.deliveryNoteRu}. Если нужна точная дата или индивидуальная надпись, воспользуйтесь кнопкой «Индивидуальный заказ» — заявка сразу приходит свободным мастерам без комиссии платформы.`;
 
     const faqUk = [
       {
@@ -362,6 +420,13 @@ export const GEO_VARIANT_LANDINGS: GeoVariantLanding[] = PROGRAMMATIC_CITIES.fla
       {
         q: `За скільки днів краще оформлювати замовлення?`,
         a: `Характеристики розділу: ${tpl.shelfOrLeadUk}. У передсвяткові дні радимо бронювати дату за 3–5 діб через Viber, Telegram або форму запиту в каталозі.`,
+      },
+      {
+        q: `Які перевірені майстерні роблять ${tpl.shortUk.toLowerCase()} ${city.inUk}?`,
+        a:
+          localNamesUk.length > 0
+            ? `Серед перевірених майстерень ${city.genitiveUk} у цій категорії — ${localNamesUk.join(', ')} (усього ${matchedLocal.length} локальних профілів), а також виробники з доставкою Новою Поштою по Україні. Усі прямі сайти, Instagram і телефони відкриті без комісії.`
+            : `У категорії зібрані перевірені українські майстерні з доставкою ${city.inUk} Новою Поштою за 1–2 дні в захисному або термопакуванні. Усі контакти відкриті без посередників.`,
       },
     ];
 
@@ -377,6 +442,13 @@ export const GEO_VARIANT_LANDINGS: GeoVariantLanding[] = PROGRAMMATIC_CITIES.fla
       {
         q: `За сколько дней лучше бронировать заказ?`,
         a: `Условия раздела: ${tpl.shelfOrLeadRu}. Перед праздниками лучше оформить заявку за 3–5 дней через Viber, Telegram или форму запроса в каталоге.`,
+      },
+      {
+        q: `Какие проверенные мастерские делают ${tpl.shortRu.toLowerCase()} ${city.inRu}?`,
+        a:
+          localNamesRu.length > 0
+            ? `В каталоге для города ${city.nameRu} доступны локальные студии ${localNamesRu.join(', ')} (всего ${matchedLocal.length} местных мастерских), а также производители с доставкой Новой Почтой по Украине. Прямые сайты, Instagram и телефоны открыты с 0% комиссии.`
+            : `В разделе собраны проверенные украинские мастерские с доставкой ${city.inRu} Новой Почтой за 1–2 дня в термоупаковке. Все прямые контакты открыты без наценок.`,
       },
     ];
 

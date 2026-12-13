@@ -2,12 +2,12 @@ import React from 'react';
 import { Metadata } from 'next';
 import ChocoRadarApp from '@/components/ChocoRadarApp';
 import { getCatalogSummary, getMakersForSection } from '@/lib/catalogData';
+import { buildMacroSectionHubData } from '@/lib/seoPageBuilder';
 import { buildHreflangAlternates, SITE_NAME, SITE_URL } from '@/lib/siteConfig';
-import { generateBreadcrumbSchema } from '@/utils/seoSchema';
 
-const title = 'Шоколад та цукерки ручної роботи України';
+const title = 'Шоколад та цукерки ручної роботи купити в Україні — ціни від 150 грн';
 const description =
-  'Крафтові плитки шоколаду, батончики, корпусні цукерки ручної роботи, шоколадні квіти і букети, малина в шоколаді. Основні виробники та повний каталог майстерень України.';
+  'Крафтові плитки bean-to-bar, дубайський шоколад із катаїфі, корпусні цукерки, сирні трюфелі, шоколадні квіти та набори без цукру. Перевірені майстерні України з прямими контактами без комісії.';
 
 export const metadata: Metadata = {
   title,
@@ -27,35 +27,24 @@ export const metadata: Metadata = {
 };
 
 export default function ShokoladPage() {
-  const breadcrumbsSchema = generateBreadcrumbSchema([
-    { name: 'Крафтові солодощі України', url: SITE_URL },
-    { name: 'Крафтовий шоколад та цукерки', url: `${SITE_URL}/shokolad` },
-  ]);
+  const { schemas, seoOverride } = buildMacroSectionHubData('chocolate', 'uk');
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbsSchema) }}
-      />
+      {schemas.map((schema, idx) => (
+        <script
+          key={idx}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+        />
+      ))}
       <ChocoRadarApp
         initialSection="chocolate"
         initialCategory="plytky-shokoladu"
         initialVariantId="choco-bars"
         initialMakers={getMakersForSection('chocolate')}
         catalogSummary={getCatalogSummary()}
-        seoOverride={{
-          h1Uk: 'Крафтовий шоколад, плитки та цукерки ручної роботи в Україні',
-          h1Ru: 'Крафтовый шоколад, плитки и конфеты ручной работы в Украине',
-          leadUk:
-            'Обирайте потрібний формат — від плиток bean-to-bar і корпусних цукерок до шоколадних квітів та виробів без цукру — з чесним порівнянням вартості за 100 г і прямим замовленням.',
-          leadRu:
-            'Выбирайте нужный формат — от плиток bean-to-bar и корпусных конфет до шоколадных цветов и изделий без сахара — с честным сравнением стоимости за 100 г и прямым заказом.',
-          breadcrumbs: [
-            { labelUk: 'Крафтові солодощі України', labelRu: 'Крафтовые сладости Украины', hrefUk: '/', hrefRu: '/ru' },
-            { labelUk: 'Крафтовий шоколад та цукерки', labelRu: 'Крафтовый шоколад и конфеты', hrefUk: '/shokolad', hrefRu: '/ru/shokolad' },
-          ],
-        }}
+        seoOverride={seoOverride}
       />
     </>
   );

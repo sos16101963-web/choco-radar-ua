@@ -7,6 +7,7 @@ import { ArrowUpRight, Clock, Crown, Sparkles, Compass, BookOpen } from 'lucide-
 import OptimizedImage from '@/components/OptimizedImage';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ArticleUxBar, { ArticleShareButton } from '@/components/ArticleUxBar';
+import BentoWeightCalculator from '@/components/BentoWeightCalculator';
 import BackToTopButton from '@/components/BackToTopButton';
 import { buildHreflangAlternates, SITE_NAME, SITE_URL, toAbsoluteUrl } from '@/lib/siteConfig';
 import { generateBlogArticleSchema } from '@/utils/seoSchema';
@@ -84,18 +85,29 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Sticky Header */}
+        {/* Sticky Header */}
       <header className="sticky top-0 z-40 border-b border-[#e1d5c8] bg-[#fbf6ee]/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6">
+        <div className="mx-auto flex h-16 max-w-5xl items-center justify-between px-4 sm:px-6 gap-3">
           <Link href="/blog" className="text-xs sm:text-sm font-bold text-[#b06a1e] hover:underline">
             ← Усі статті Блогу CrafoHab
           </Link>
-          <Link
-            href="/"
-            className="rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-4 py-2 text-xs font-bold transition"
-          >
-            До каталогу майстрів
-          </Link>
+          <div className="flex items-center gap-2">
+            <div className="inline-flex items-center rounded-full p-0.5 border border-[#d4c3b3] bg-[#f1e6da] text-[11px] font-extrabold">
+              <span className="rounded-full px-2.5 py-1 bg-[#462b1f] text-[#faf4eb]">УКР</span>
+              <Link
+                href={`/ru/blog/${article.slug}`}
+                className="rounded-full px-2.5 py-1 text-[#4a382e] hover:text-[#1a100c] transition"
+              >
+                РУС
+              </Link>
+            </div>
+            <Link
+              href="/"
+              className="rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-4 py-2 text-xs font-bold transition"
+            >
+              До каталогу майстрів
+            </Link>
+          </div>
         </div>
       </header>
 
@@ -150,6 +162,10 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             className="object-cover object-center"
           />
         </div>
+
+        {article.slug === 'bento-tort-na-zamovlennia-vaha-tsina-napys' && (
+          <BentoWeightCalculator lang="uk" />
+        )}
 
         {article.sections.length >= 2 && (
           <nav
