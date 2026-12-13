@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Sparkles } from 'lucide-react';
 import { MAKERS } from '@/data/chocolateData';
 import { CITY_SEO_HUBS } from '@/data/blogData';
-import { SITE_EMAIL, SITE_NAME, SITE_URL } from '@/lib/siteConfig';
+import { buildHreflangAlternates, SITE_EMAIL, SITE_NAME, SITE_URL } from '@/lib/siteConfig';
 import { generateBreadcrumbSchema } from '@/utils/seoSchema';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import MakersDirectoryFilter, {
@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   description: pageDescription,
   alternates: {
     canonical: pageUrl,
+    languages: buildHreflangAlternates('/maysternya'),
   },
   openGraph: {
     title: `${pageTitle} | ${SITE_NAME}`,
@@ -127,12 +128,23 @@ export default function MakersDirectoryPage() {
             </Link>
           </nav>
 
-          <Link
-            href="/"
-            className="rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-4 py-2 text-xs font-bold transition shrink-0"
-          >
-            ← На головну
-          </Link>
+          <div className="flex items-center gap-2 shrink-0">
+            <div className="inline-flex items-center rounded-full p-0.5 border border-[#d4c3b3] bg-[#f1e6da] text-[11px] font-extrabold">
+              <span className="rounded-full px-2 py-1 bg-[#462b1f] text-[#faf4eb]">УКР</span>
+              <Link
+                href="/ru/maysternya"
+                className="rounded-full px-2 py-1 text-[#4a382e] hover:text-[#1a100c] transition"
+              >
+                РУС
+              </Link>
+            </div>
+            <Link
+              href="/"
+              className="rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-4 py-2 text-xs font-bold transition shrink-0"
+            >
+              ← На головну
+            </Link>
+          </div>
         </div>
       </header>
 

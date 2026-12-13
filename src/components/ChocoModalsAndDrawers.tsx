@@ -683,7 +683,7 @@ export default function ChocoModalsAndDrawers({
                               )}
                               <div className="min-w-0 flex-1">
                                 <Link
-                                  href={`/maysternya/${m.slug}`}
+                                  href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${m.slug}`}
                                   onClick={() => setIsSommelierDrawerOpen(false)}
                                   className="font-bold text-xs truncate block hover:text-[#b06a1e]"
                                 >
@@ -852,7 +852,7 @@ export default function ChocoModalsAndDrawers({
 
             <div>
               <Link
-                href={`/maysternya/${activeMakerModal.slug}`}
+                href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${activeMakerModal.slug}`}
                 onClick={() => setActiveMakerModal(null)}
                 className="inline-flex items-center gap-1 text-xs font-bold text-[#b06a1e] hover:underline"
               >
@@ -1775,7 +1775,7 @@ export default function ChocoModalsAndDrawers({
                                 <div className="min-w-0 flex-1 space-y-0.5">
                                   <div className="flex items-start justify-between gap-2">
                                     <Link
-                                      href={`/maysternya/${maker.slug}`}
+                                      href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${maker.slug}`}
                                       onClick={() => setIsFavoritesDrawerOpen(false)}
                                       className="font-serif font-bold text-sm leading-snug hover:text-[#b06a1e] hover:underline"
                                     >
@@ -1878,7 +1878,7 @@ export default function ChocoModalsAndDrawers({
                                   {compareSlice.map((maker) => (
                                     <th key={maker.id} className="py-2 px-2.5 align-top min-w-[140px]">
                                       <Link
-                                        href={`/maysternya/${maker.slug}`}
+                                        href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${maker.slug}`}
                                         onClick={() => setIsFavoritesDrawerOpen(false)}
                                         className="font-serif font-bold text-xs hover:text-[#b06a1e] hover:underline block"
                                       >

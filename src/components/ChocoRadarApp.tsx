@@ -713,7 +713,7 @@ export default function ChocoRadarApp({
     const res = await shareOrCopy({
       title: cleanDisplayName(getLocalizedMakerField(maker, 'name', lang)),
       text: getLocalizedMakerField(maker, 'specialty', lang),
-      url: `${SITE_URL}/maysternya/${maker.slug}`,
+      url: `${SITE_URL}${lang === 'ru' ? '/ru' : ''}/maysternya/${maker.slug}`,
     });
     if (res === 'shared') {
       showToast(lang === 'uk' ? 'Посиланням поділилися ✓' : 'Поделились ссылкой ✓');
@@ -1058,7 +1058,7 @@ export default function ChocoRadarApp({
           <div>
             <h3 className="font-serif text-base sm:text-lg font-bold leading-snug">
               <Link
-                href={`/maysternya/${maker.slug}`}
+                href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${maker.slug}`}
                 onClick={() =>
                   setRecentMakers(
                     recordRecentMaker({
@@ -1195,7 +1195,7 @@ export default function ChocoRadarApp({
               {/* Secret discreet button for maker's analytics access + profile link */}
               <div className="pt-1 flex items-center justify-between gap-2 flex-wrap">
                 <Link
-                  href={`/maysternya/${maker.slug}`}
+                  href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${maker.slug}`}
                   className="text-[11px] font-bold text-[#b06a1e] hover:underline inline-flex items-center gap-1"
                 >
                   <span>{lang === 'uk' ? 'Повний профіль майстерні →' : 'Полный профиль мастерской →'}</span>
@@ -2099,7 +2099,7 @@ export default function ChocoRadarApp({
                 {recentMakers.map((item) => (
                   <Link
                     key={item.id}
-                    href={`/maysternya/${item.slug}`}
+                    href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${item.slug}`}
                     className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition ${
                       isDark
                         ? 'bg-[#2e1e16] border-white/15 text-[#eee7dd] hover:border-[#e39851]'

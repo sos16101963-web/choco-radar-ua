@@ -9,6 +9,20 @@
 
 ## Changelog
 
+## 2026-12-14 — Sprint 2: Bilingual Maker Profiles (/ru/maysternya), Enriched 15 City Combos & Sitemap Hreflang
+- **What changed:**
+  - `src/lib/siteConfig.ts`: Added `'/maysternya'` to `RU_SUPPORTED_PREFIXES` and bumped `SITE_LAST_UPDATED` to `2026-12-14`.
+  - `src/utils/seoSchema.ts`, `src/components/MakerProfileActions.tsx`, `src/components/MakerProfileOwnerBanner.tsx`: Localized `generateMakerProfileSchema` (`uk`/`ru`, localized URL/breadcrumbs/entity metadata) and added `lang` prop across profile actions and owner self-claim banner.
+  - `src/components/MakerProfileView.tsx`, `src/app/maysternya/[slug]/page.tsx`, `src/app/ru/maysternya/[slug]/page.tsx`: Built shared bilingual profile component (`buildMakerProfileMetadata` + `MakerProfileView`) launching 164 pure Russian maker profiles with `УКР | РУС` switcher, `hreflang`, high-CTR `<title>` (*«цены, отзывы, контакты и аналоги»*), and *"Сравнение цен и 4 альтернативы"* with per-card prices.
+  - `src/components/MakersDirectoryFilter.tsx`, `src/app/maysternya/page.tsx`, `src/app/ru/maysternya/page.tsx`: Launched Russian 164-maker directory `/ru/maysternya`, localized city chips/sorting/labels, added `УКР | РУС` switcher and `hreflang`, and wired `/ru/maysternya/` internal links across `ChocoRadarApp.tsx`, `ChocoModalsAndDrawers.tsx`, and `CommandPaletteModal.tsx`.
+  - `src/data/cityCategorySeo.ts`, `src/lib/seoPageBuilder.ts`: Rewrote all 5 `zefir` city combos to clearly target craft zefir/chocolate/pastila (eliminating cannibalization with `/misto/[city]/zefirni-bukety`), upgraded Lviv `torty` meta copy, and enriched all 15 `CITY_SECTION_COMBOS` in `buildGeoSectionPageData` with local studio names, `regionCity` matching, and 4 local FAQs synced to `FAQPage` JSON-LD.
+  - `src/app/sitemap.ts`: Made `/maysternya` and all 164 `/maysternya/[slug]` entries bilingual `uk/ru` pairs with `hreflang` alternates.
+- **Verification:**
+  - `npx.cmd tsc --noEmit`: Exited `0`.
+  - `npm.cmd run build`: Exited `0`, 628/628 static pages generated (`/for-makers` static `○`, `/api/lead` untouched).
+- **GitHub & Deploy:**
+  - Target branch: `main` (`https://www.crafohab.com.ua`).
+
 ## 2026-12-13 — Sprint 1 SEO & Conversion Overhaul (159 → 164 Makers)
 - **What changed:**
   - `src/data/chocolateData.ts`, `src/data/makersRuPart2.ts`: Added 5 verified local makers targeting GSC Page 2 / high-impression gaps (`doubledecker-dnipro`, `berry-avenue-dnipro`, `chokodel-kyiv` for Dubai chocolate in Dnipro/Kyiv; `orikhivska-lviv`, `solchik-cake-lviv` + added `avtorski-torty-ta-deserty` to `art-prezent-lviv` for custom cakes in Lviv). Updated `MAKERS_RU_PART_2` with clean Russian translations (0 Ukrainian chars).

@@ -22,6 +22,7 @@ interface MakerProfileActionsProps {
   phone?: string;
   imageUrl?: string;
   profileUrl: string;
+  lang?: 'uk' | 'ru';
 }
 
 export default function MakerProfileActions({
@@ -35,7 +36,9 @@ export default function MakerProfileActions({
   phone,
   imageUrl,
   profileUrl,
+  lang = 'uk',
 }: MakerProfileActionsProps) {
+  const isRu = lang === 'ru';
   const [shareState, setShareState] = useState<'idle' | 'shared' | 'copied'>('idle');
   const [phoneCopied, setPhoneCopied] = useState(false);
   const [isFav, setIsFav] = useState(false);
@@ -103,7 +106,9 @@ export default function MakerProfileActions({
           rel="noopener noreferrer"
           className="inline-flex max-w-full min-w-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#b06a1e] to-[#8c4f12] hover:brightness-110 text-white font-extrabold px-5 sm:px-6 py-3 text-xs sm:text-sm shadow-md transition active:scale-[0.98]"
         >
-          <span className="truncate">Перейти на сайт виробника ({makerName.split('—')[0].trim()})</span>
+          <span className="truncate">
+            {isRu ? 'Перейти на сайт производителя' : 'Перейти на сайт виробника'} ({makerName.split('—')[0].trim()})
+          </span>
           <ArrowUpRight className="w-4 h-4 shrink-0" />
         </a>
 
@@ -132,7 +137,7 @@ export default function MakerProfileActions({
           }`}
         >
           <Heart className={`w-3.5 h-3.5 ${isFav ? 'fill-white' : 'text-[#c75b7a]'}`} />
-          <span>{isFav ? 'В обраному' : 'В обране'}</span>
+          <span>{isFav ? (isRu ? 'В избранном' : 'В обраному') : (isRu ? 'В избранное' : 'В обране')}</span>
         </button>
 
         <button
@@ -144,13 +149,19 @@ export default function MakerProfileActions({
             <>
               <Check className="w-3.5 h-3.5 text-emerald-600" />
               <span>
-                {shareState === 'shared' ? 'Поділилися ✓' : 'Посилання скопійовано!'}
+                {shareState === 'shared'
+                  ? isRu
+                    ? 'Поделились ✓'
+                    : 'Поділилися ✓'
+                  : isRu
+                  ? 'Ссылка скопирована!'
+                  : 'Посилання скопійовано!'}
               </span>
             </>
           ) : (
             <>
               <Share2 className="w-3.5 h-3.5 text-[#b06a1e]" />
-              <span>Поділитися профілем</span>
+              <span>{isRu ? 'Поделиться профилем' : 'Поділитися профілем'}</span>
             </>
           )}
         </button>
@@ -177,12 +188,12 @@ export default function MakerProfileActions({
             {phoneCopied ? (
               <>
                 <Check className="w-3 h-3 text-emerald-600" />
-                <span>Скопійовано ✓</span>
+                <span>{isRu ? 'Скопировано ✓' : 'Скопійовано ✓'}</span>
               </>
             ) : (
               <>
                 <Copy className="w-3 h-3 text-[#b06a1e]" />
-                <span>Копіювати</span>
+                <span>{isRu ? 'Копировать' : 'Копіювати'}</span>
               </>
             )}
           </button>
@@ -191,7 +202,7 @@ export default function MakerProfileActions({
 
           <div className="flex items-center gap-2">
             <span className="text-[11px] font-medium text-[#6e5d50]">
-              Швидке замовлення:
+              {isRu ? 'Быстрый заказ:' : 'Швидке замовлення:'}
             </span>
             <a
               href={`viber://chat?number=%2B${phoneDigits}`}
@@ -199,7 +210,7 @@ export default function MakerProfileActions({
                 trackMakerClick(makerId, 'viber', { category: mainCategory, city })
               }
               className="inline-flex items-center justify-center rounded-full px-3 py-1 text-[11px] font-bold bg-[#7360f2]/15 text-[#5e35b1] hover:bg-[#7360f2] hover:text-white border border-[#7360f2]/30 transition"
-              title="Швидке замовлення у Viber"
+              title={isRu ? 'Быстрый заказ в Viber' : 'Швидке замовлення у Viber'}
             >
               Viber
             </a>
@@ -211,7 +222,7 @@ export default function MakerProfileActions({
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full px-3 py-1 text-[11px] font-bold bg-[#229ed9]/15 text-[#0088cc] hover:bg-[#229ed9] hover:text-white border border-[#229ed9]/30 transition"
-              title="Швидке замовлення у Telegram"
+              title={isRu ? 'Быстрый заказ в Telegram' : 'Швидке замовлення у Telegram'}
             >
               Telegram
             </a>

@@ -104,44 +104,75 @@ export function generateLocalBusinessSchema(maker: CraftMaker) {
 export function generateMakerProfileSchema(
   maker: CraftMaker,
   makerProducts: ChocolateProduct[],
-  cityHub?: { slug: string; cityNameUk: string },
-  faqList?: { q: string; a: string }[]
+  cityHub?: { slug: string; cityNameUk: string; cityNameRu?: string },
+  faqList?: { q: string; a: string }[],
+  lang: 'uk' | 'ru' = 'uk',
+  ruOverride?: { name?: string; description?: string; city?: string; address?: string }
 ) {
-  const profileUrl = `${SITE_URL}/maysternya/${maker.slug}`;
+  const isRu = lang === 'ru';
+  const prefix = isRu ? '/ru' : '';
+  const profileUrl = `${SITE_URL}${prefix}/maysternya/${maker.slug}`;
   const validPhone = getValidPhone(maker.phone);
   const sameAs = Array.from(
     new Set([maker.websiteUrl, maker.instagramUrl].filter((v): v is string => Boolean(v)))
   );
 
+  const dispName = isRu && ruOverride?.name ? ruOverride.name : maker.name;
+  const dispDesc = isRu && ruOverride?.description ? ruOverride.description : maker.description;
+  const dispCity = isRu && ruOverride?.city ? ruOverride.city : maker.city;
+  const dispAddr = isRu && ruOverride?.address ? ruOverride.address : maker.address;
+
   const sectionCrumb =
     maker.segment === 'custom-cakes-pastry'
-      ? { name: 'Авторські торти на замовлення', url: `${SITE_URL}/torty` }
+      ? {
+          name: isRu ? 'Авторские торты на заказ' : 'Авторські торти на замовлення',
+          url: `${SITE_URL}${prefix}/torty`,
+        }
       : maker.segment === 'craft-zefir-pastila'
-      ? { name: 'Крафтовий зефір та букети', url: `${SITE_URL}/zefir` }
-      : { name: 'Крафтовий шоколад та цукерки', url: `${SITE_URL}/shokolad` };
+      ? {
+          name: isRu ? 'Крафтовый зефир и букеты' : 'Крафтовий зефір та букети',
+          url: `${SITE_URL}${prefix}/zefir`,
+        }
+      : {
+          name: isRu ? 'Крафтовый шоколад и конфеты' : 'Крафтовий шоколад та цукерки',
+          url: `${SITE_URL}${prefix}/shokolad`,
+        };
 
   const breadcrumbTrail = [
-    { name: 'Крафтові солодощі України', item: SITE_URL },
-    { name: 'Каталог майстерень України', item: `${SITE_URL}/maysternya` },
+    {
+      name: isRu ? 'Крафтовые сладости Украины' : 'Крафтові солодощі України',
+      item: isRu ? `${SITE_URL}/ru` : SITE_URL,
+    },
+    {
+      name: isRu ? 'Каталог мастерских Украины' : 'Каталог майстерень України',
+      item: `${SITE_URL}${prefix}/maysternya`,
+    },
     { name: sectionCrumb.name, item: sectionCrumb.url },
-    ...(cityHub ? [{ name: cityHub.cityNameUk, item: `${SITE_URL}/misto/${cityHub.slug}` }] : []),
-    { name: maker.name, item: profileUrl },
+    ...(cityHub
+      ? [
+          {
+            name: isRu && cityHub.cityNameRu ? cityHub.cityNameRu : cityHub.cityNameUk,
+            item: `${SITE_URL}${prefix}/misto/${cityHub.slug}`,
+          },
+        ]
+      : []),
+    { name: dispName, item: profileUrl },
   ];
 
   const graph: Record<string, unknown>[] = [
     {
       '@type': maker.segment === 'custom-cakes-pastry' ? 'Bakery' : 'FoodEstablishment',
       '@id': `${profileUrl}#business`,
-      name: maker.name,
-      description: maker.description,
+      name: dispName,
+      description: dispDesc,
       image: [toAbsoluteUrl(maker.imageUrl)],
       url: profileUrl,
       sameAs,
       ...(validPhone ? { telephone: validPhone } : {}),
       address: {
         '@type': 'PostalAddress',
-        addressLocality: maker.city,
-        streetAddress: maker.address || maker.city,
+        addressLocality: dispCity,
+        streetAddress: dispAddr || dispCity,
         addressCountry: 'UA',
       },
       foundingDate: String(maker.foundedYear),
@@ -169,7 +200,7 @@ export function generateMakerProfileSchema(
   if (makerProducts.length > 0) {
     graph.push({
       '@type': 'ItemList',
-      name: `Асортимент майстерні ${maker.name}`,
+      name: isRu ? `Ассортимент мастерской ${dispName}` : `Асортимент майстерні ${dispName}`,
       numberOfItems: makerProducts.length,
       itemListElement: makerProducts.map((product, idx) => ({
         '@type': 'ListItem',
@@ -178,10 +209,12 @@ export function generateMakerProfileSchema(
           '@type': 'Product',
           name: product.title,
           image: toAbsoluteUrl(product.imageUrl),
-          description: `${product.expertVerdict} Підсолоджувач: ${product.sweetener}. Ціна за 100 г: ${getPricePer100g(product.priceUah, product.weightGrams)} грн.`,
+          description: isRu
+            ? `${product.expertVerdict} Подсластитель: ${product.sweetener}. Цена за 100 г: ${getPricePer100g(product.priceUah, product.weightGrams)} грн.`
+            : `${product.expertVerdict} Підсолоджувач: ${product.sweetener}. Ціна за 100 г: ${getPricePer100g(product.priceUah, product.weightGrams)} грн.`,
           brand: {
             '@type': 'Brand',
-            name: maker.name,
+            name: dispName,
           },
           offers: {
             '@type': 'AggregateOffer',

@@ -1,6 +1,7 @@
 import { Metadata } from 'next';
 import { CATEGORIES, CategorySlug, MAKERS } from '@/data/chocolateData';
 import { CITY_SECTION_COMBOS } from '@/data/cityCategorySeo';
+import { MAKERS_RU } from '@/data/makersRu';
 import {
   buildGeoRelatedLinks,
   computeLandingStats,
@@ -115,8 +116,11 @@ export function buildGeoSectionPageData(
   );
 
   if (combo) {
+    const cityNeedle = combo.cityNameUk.toLowerCase();
     const matchingMakers = MAKERS.filter((m) => {
-      const cityMatch = (m.city || '').toLowerCase().includes(combo.cityNameUk.toLowerCase());
+      const cityMatch =
+        (m.city || '').toLowerCase().includes(cityNeedle) ||
+        (m.regionCity || '').toLowerCase().includes(cityNeedle);
       const catMatch =
         combo.categorySlug === 'torty'
           ? m.categories.includes('avtorski-torty-ta-deserty')
@@ -127,6 +131,12 @@ export function buildGeoSectionPageData(
             m.segment === 'healthy-vegan' ||
             m.segment === 'flowers-berries-nuts';
       return cityMatch && catMatch;
+    }).sort((a, b) => {
+      if (combo.categorySlug === 'shokolad') {
+        if (a.id === 'crafo-kharkiv') return -1;
+        if (b.id === 'crafo-kharkiv') return 1;
+      }
+      return b.rating - a.rating;
     });
 
     const secMeta = getSectionMeta(combo.categorySlug);
@@ -134,6 +144,20 @@ export function buildGeoSectionPageData(
       secMeta.defaultCat as Exclude<CategorySlug, 'all'>,
       combo.cityNameUk
     );
+
+    const cleanNameForSnippet = (raw: string) =>
+      raw
+        .replace(/\s*\([^)]+\)\s*$/g, '')
+        .split(/\s+—\s+/)[0]
+        .replace(/^(Кондитерська|Майстерня|Студія|Мастерская|Кондитерская|Студия)\s+/i, '')
+        .replace(/[«»]/g, '')
+        .trim();
+
+    const topLocal = matchingMakers.slice(0, 4);
+    const localNamesUk = topLocal.map((m) => cleanNameForSnippet(m.name)).filter(Boolean);
+    const localNamesRu = topLocal
+      .map((m) => cleanNameForSnippet(MAKERS_RU[m.id]?.name || m.name))
+      .filter(Boolean);
 
     const sectionLeafUk =
       combo.categorySlug === 'torty'
@@ -149,16 +173,85 @@ export function buildGeoSectionPageData(
         ? `Крафтовый зефир ${combo.cityNameRu}`
         : `Крафтовый шоколад ${combo.cityNameRu}`;
 
+    const orderedTemplates =
+      combo.categorySlug === 'zefir'
+        ? [
+            ...GEO_VARIANT_TEMPLATES.filter((t) => t.variantSlug === 'zefirni-bukety'),
+            ...GEO_VARIANT_TEMPLATES.filter((t) => t.variantSlug !== 'zefirni-bukety'),
+          ]
+        : GEO_VARIANT_TEMPLATES;
+
     const cityVariantsLinks: SeoRelatedLinkGroup = {
       titleUk: `Вузькі категорії та подарунки у ${combo.cityNameUk}:`,
       titleRu: `Узкие категории и подарки (${combo.cityNameRu}):`,
-      items: GEO_VARIANT_TEMPLATES.map((tpl) => ({
+      items: orderedTemplates.map((tpl) => ({
         labelUk: `${tpl.shortUk} (${combo.cityNameUk})`,
         labelRu: `${tpl.shortRu} (${combo.cityNameRu})`,
         hrefUk: `/misto/${combo.citySlug}/${tpl.variantSlug}`,
         hrefRu: `/ru/misto/${combo.citySlug}/${tpl.variantSlug}`,
       })),
     };
+
+    const enrichedArticleUk =
+      localNamesUk.length > 0
+        ? `${combo.seoArticleUk} У каталозі для міста ${combo.cityNameUk} представлено ${matchingMakers.length} перевірених локальних майстерень, зокрема ${localNamesUk.join(', ')}. Усі контакти, Instagram і телефони відкриті напряму без комісії.`
+        : combo.seoArticleUk;
+
+    const enrichedArticleRu =
+      localNamesRu.length > 0
+        ? `${combo.seoArticleRu} В каталоге для города ${combo.cityNameRu} представлено ${matchingMakers.length} проверенных локальных мастерских, среди которых ${localNamesRu.join(', ')}. Все сайты, Instagram и телефоны открыты напрямую с 0% комиссии.`
+        : combo.seoArticleRu;
+
+    const categoryWordUk =
+      combo.categorySlug === 'torty'
+        ? 'авторські та бенто-торти'
+        : combo.categorySlug === 'zefir'
+        ? 'крафтовий зефір та пастилу'
+        : 'крафтовий шоколад і цукерки';
+    const categoryWordRu =
+      combo.categorySlug === 'torty'
+        ? 'авторские и бенто-торты'
+        : combo.categorySlug === 'zefir'
+        ? 'крафтовый зефир и пастилу'
+        : 'крафтовый шоколад и конфеты';
+
+    const dynamicFaqUk: { q: string; a: string }[] = [
+      ...combo.faqUk,
+      {
+        q: `Які перевірені майстерні роблять ${categoryWordUk} ${combo.cityNameInUk}?`,
+        a:
+          localNamesUk.length > 0
+            ? `У місті ${combo.cityNameUk} працюють перевірені студії ${localNamesUk.join(', ')} (усього ${matchingMakers.length} локальних профілів у цьому розділі), а також майстерні з доставкою Новою Поштою по Україні.`
+            : `У розділі зібрані перевірені українські виробники з доставкою ${combo.cityNameInUk} Новою Поштою за 1–2 дні.`,
+      },
+      {
+        q: `Які орієнтовні ціни ${combo.cityNameInUk} без націнок посередників?`,
+        a: `Напряму від виробників діапазон становить ${stats.minPriceUah}–${stats.maxPriceUah} грн залежно від ваги й оформлення. На CrafoHab діє 0% комісії — ви замовляєте за прайсом самої майстерні.`,
+      },
+      {
+        q: `Чи можна оформити доставку або термінове замовлення ${combo.cityNameInUk}?`,
+        a: `Так, більшість студій приймають замовлення за 1–3 дні, а в розділі діє швидкий фільтр «⚡ Терміново / в наявності» для замовлень на сьогодні та «📦 Нова Пошта» для відправок по Україні.`,
+      },
+    ];
+
+    const dynamicFaqRu: { q: string; a: string }[] = [
+      ...combo.faqRu,
+      {
+        q: `Какие проверенные мастерские делают ${categoryWordRu} ${combo.cityNameInRu}?`,
+        a:
+          localNamesRu.length > 0
+            ? `В городе ${combo.cityNameRu} представлены проверенные студии ${localNamesRu.join(', ')} (всего ${matchingMakers.length} локальных мастерских в этом разделе), а также производители с доставкой Новой Почтой по Украине.`
+            : `В разделе собраны проверенные украинские мастерские с доставкой ${combo.cityNameInRu} Новой Почтой за 1–2 дня.`,
+      },
+      {
+        q: `Какие ориентировочные цены ${combo.cityNameInRu} без наценок посредников?`,
+        a: `Напрямую от производителей стоимость составляет ${stats.minPriceUah}–${stats.maxPriceUah} грн в зависимости от веса и декора. На CrafoHab действует 0% комиссии — вы платите по прайсу мастерской.`,
+      },
+      {
+        q: `Можно ли оформить доставку или срочный заказ ${combo.cityNameInRu}?`,
+        a: `Да, большинство студий работают под заказ за 1–3 дня, а быстрый фильтр «⚡ Срочно / в наличии» помогает сразу найти мастеров с выдачей на сегодня.`,
+      },
+    ];
 
     const pageUrl = `${homePrefix}/misto/${combo.citySlug}/${combo.categorySlug}`;
     const schemas = [
@@ -168,7 +261,7 @@ export function buildGeoSectionPageData(
         matchingMakers.length > 0 ? matchingMakers : MAKERS.slice(0, 5),
         lang
       ),
-      generateFaqSchema(isRu ? combo.faqRu : combo.faqUk),
+      generateFaqSchema(isRu ? dynamicFaqRu : dynamicFaqUk),
       generateBreadcrumbSchema([
         { name: isRu ? 'Крафтовые сладости Украины' : 'Крафтові солодощі України', url: homePrefix },
         {
@@ -192,10 +285,10 @@ export function buildGeoSectionPageData(
         leadRu: combo.leadRu,
         articleTitleUk: combo.h1Uk,
         articleTitleRu: combo.h1Ru,
-        articleUk: combo.seoArticleUk,
-        articleRu: combo.seoArticleRu,
-        faqUk: combo.faqUk,
-        faqRu: combo.faqRu,
+        articleUk: enrichedArticleUk,
+        articleRu: enrichedArticleRu,
+        faqUk: dynamicFaqUk,
+        faqRu: dynamicFaqRu,
         statsBanner: formatSeoStatsBanner(stats, { uk: combo.cityNameUk, ru: combo.cityNameRu }),
         relatedLinks: [cityVariantsLinks],
         breadcrumbs: [

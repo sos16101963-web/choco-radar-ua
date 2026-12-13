@@ -61,6 +61,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...GIFT_OCCASION_LANDINGS.flatMap((gift) =>
       makeBilingualPair(`/podarunky/${gift.slug}`, 0.88)
     ),
+    ...makeBilingualPair('/maysternya', 0.92),
+    ...MAKERS.flatMap((maker) =>
+      makeBilingualPair(`/maysternya/${maker.slug}`, 0.82, stableDate, 'weekly')
+    ),
   ];
 
   const categoryUrls: MetadataRoute.Sitemap = [
@@ -78,20 +82,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  const makerDirectoryUrl: MetadataRoute.Sitemap[number] = {
-    url: `${SITE_URL}/maysternya`,
-    lastModified: stableDate,
-    changeFrequency: 'daily',
-    priority: 0.92,
-  };
-
-  const makerProfileUrls: MetadataRoute.Sitemap = MAKERS.map((maker) => ({
-    url: `${SITE_URL}/maysternya/${maker.slug}`,
-    lastModified: stableDate,
-    changeFrequency: 'weekly' as const,
-    priority: 0.82,
-  }));
-
   return [
     ...bilingualEntries,
     {
@@ -101,7 +91,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     ...categoryUrls,
-    makerDirectoryUrl,
-    ...makerProfileUrls,
   ];
 }

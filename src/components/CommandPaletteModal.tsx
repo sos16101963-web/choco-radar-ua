@@ -88,7 +88,7 @@ export default function CommandPaletteModal({
         group: 'recent',
         title: cleanDisplayName(localizeText(m.name, lang)),
         subtitle: localizeText(m.city, lang),
-        href: `/maysternya/${m.slug}`,
+        href: `${prefix}/maysternya/${m.slug}`,
         makerEntry: m,
       }));
       return {
@@ -158,7 +158,7 @@ export default function CommandPaletteModal({
           title: cleanDisplayName(dispName),
           subtitle: `${dispCity} • ${dispSpec}`,
           badge: `★ ${m.rating}`,
-          href: `/maysternya/${m.slug}`,
+          href: `${prefix}/maysternya/${m.slug}`,
           makerEntry: {
             id: m.id,
             slug: m.slug,
