@@ -17,11 +17,13 @@
   - `src/components/MakersDirectoryFilter.tsx`, `src/app/maysternya/page.tsx`, `src/app/ru/maysternya/page.tsx`: Launched Russian 164-maker directory `/ru/maysternya`, localized city chips/sorting/labels, added `УКР | РУС` switcher and `hreflang`, and wired `/ru/maysternya/` internal links across `ChocoRadarApp.tsx`, `ChocoModalsAndDrawers.tsx`, and `CommandPaletteModal.tsx`.
   - `src/data/cityCategorySeo.ts`, `src/lib/seoPageBuilder.ts`: Rewrote all 5 `zefir` city combos to clearly target craft zefir/chocolate/pastila (eliminating cannibalization with `/misto/[city]/zefirni-bukety`), upgraded Lviv `torty` meta copy, and enriched all 15 `CITY_SECTION_COMBOS` in `buildGeoSectionPageData` with local studio names, `regionCity` matching, and 4 local FAQs synced to `FAQPage` JSON-LD.
   - `src/app/sitemap.ts`: Made `/maysternya` and all 164 `/maysternya/[slug]` entries bilingual `uk/ru` pairs with `hreflang` alternates.
+  - `src/data/profileExtrasRu.ts`, `src/components/MakerProfileView.tsx`: Added complete 499-entry Russian translation map (`PROFILE_PHRASES_RU`) covering 100% of `cacaoOrigin[]`, `badges[]`, and `PRODUCTS` (`title`, `expertVerdict`, `sweetener`) strings and passed localized product fields into `generateMakerProfileSchema` so `/ru/maysternya/[slug]` and JSON-LD contain 0 Ukrainian character or lexical leaks.
 - **Verification:**
+  - `audit_profile_extras.js`: 164/164 makers and 21/21 products verified (499 dict entries, `0` missing keys, `0` `[іїєґІЇЄҐ]` chars, `0` lexical leaks).
   - `npx.cmd tsc --noEmit`: Exited `0`.
   - `npm.cmd run build`: Exited `0`, 628/628 static pages generated (`/for-makers` static `○`, `/api/lead` untouched).
 - **GitHub & Deploy:**
-  - Target branch: `main` (`https://www.crafohab.com.ua`).
+  - Target branch: `main` (`https://www.crafohab.com.ua`, commits `92e2e65` + follow-up RU dictionary polish).
 
 ## 2026-12-13 — Sprint 1 SEO & Conversion Overhaul (159 → 164 Makers)
 - **What changed:**

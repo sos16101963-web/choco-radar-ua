@@ -14,6 +14,7 @@ import { CATEGORIES, CraftMaker, MAKERS, PRODUCTS, getPricePer100g } from '@/dat
 import { CITY_SEO_HUBS } from '@/data/blogData';
 import { DISCOVERED_CATEGORY_URLS } from '@/data/categoryLinks';
 import { MAKERS_RU } from '@/data/makersRu';
+import { PROFILE_PHRASES_RU } from '@/data/profileExtrasRu';
 import { localizeText } from '@/lib/homePreviewData';
 import {
   buildHreflangAlternates,
@@ -79,6 +80,7 @@ function getMakerFieldRu(
 
 function localizeProfilePhrase(text: string, lang: 'uk' | 'ru'): string {
   if (lang === 'uk' || !text) return text;
+  if (PROFILE_PHRASES_RU[text]) return PROFILE_PHRASES_RU[text];
   return localizeText(text, 'ru')
     .replace(/Бельгія/g, 'Бельгия')
     .replace(/натуральні вершки/g, 'натуральные сливки')
@@ -274,7 +276,16 @@ export default function MakerProfileView({
         },
       ];
 
-  const jsonLd = generateMakerProfileSchema(maker, makerProducts, cityHub, makerFaq, lang, {
+  const localizedMakerProducts = isRu
+    ? makerProducts.map((product) => ({
+        ...product,
+        title: localizeProfilePhrase(product.title, lang),
+        expertVerdict: localizeProfilePhrase(product.expertVerdict, lang),
+        sweetener: localizeProfilePhrase(product.sweetener, lang) as typeof product.sweetener,
+      }))
+    : makerProducts;
+
+  const jsonLd = generateMakerProfileSchema(maker, localizedMakerProducts, cityHub, makerFaq, lang, {
     name: dispName,
     description: dispDesc,
     city: dispCity,
