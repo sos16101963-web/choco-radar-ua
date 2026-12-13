@@ -855,8 +855,6 @@ export function buildMacroSectionHubData(
         makersCount: sectionMakers.length,
         minPriceUah: metaBySection.minPriceUah,
         maxPriceUah: metaBySection.maxPriceUah,
-        cityLabelUk: 'Вся Україна',
-        cityLabelRu: 'Вся Украина',
       },
       articleTitleUk: metaBySection.articleTitleUk,
       articleTitleRu: metaBySection.articleTitleRu,

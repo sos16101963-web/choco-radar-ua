@@ -7,6 +7,7 @@ import { ArrowUpRight, Calculator, Sparkles } from 'lucide-react';
 interface BentoPreset {
   id: string;
   guestsLabel: string;
+  shortWeight: string;
   weightUk: string;
   weightRu: string;
   diameterUk: string;
@@ -22,6 +23,7 @@ const BENTO_PRESETS: BentoPreset[] = [
   {
     id: '1-2',
     guestsLabel: '1–2',
+    shortWeight: '400 г',
     weightUk: '400 г (0,4 кг)',
     weightRu: '400 г (0,4 кг)',
     diameterUk: '10 см',
@@ -35,6 +37,7 @@ const BENTO_PRESETS: BentoPreset[] = [
   {
     id: '2-3',
     guestsLabel: '2–3',
+    shortWeight: '500 г',
     weightUk: '500 г (0,5 кг)',
     weightRu: '500 г (0,5 кг)',
     diameterUk: '11 см',
@@ -48,6 +51,7 @@ const BENTO_PRESETS: BentoPreset[] = [
   {
     id: '3-4',
     guestsLabel: '3–4',
+    shortWeight: '600 г',
     weightUk: '600 г (0,6 кг)',
     weightRu: '600 г (0,6 кг)',
     diameterUk: '12 см',
@@ -61,6 +65,7 @@ const BENTO_PRESETS: BentoPreset[] = [
   {
     id: '5-8',
     guestsLabel: '5–8',
+    shortWeight: '1–1,2 кг',
     weightUk: '1 000–1 200 г (1–1,2 кг)',
     weightRu: '1 000–1 200 г (1–1,2 кг)',
     diameterUk: '14–16 см',
@@ -138,7 +143,7 @@ export default function BentoWeightCalculator({ lang }: { lang: 'uk' | 'ru' }) {
                   {preset.guestsLabel} {isRu ? 'чел.' : 'ос.'}
                 </div>
                 <div className={`text-[11px] font-semibold ${isActive ? 'text-[#f5c492]' : 'text-[#7a6858]'}`}>
-                  {isRu ? preset.weightRu.split(' ')[0] + ' г' : preset.weightUk.split(' ')[0] + ' г'}
+                  {preset.shortWeight}
                 </div>
               </button>
             );

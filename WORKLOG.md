@@ -16,12 +16,13 @@
   - `src/components/BentoWeightCalculator.tsx`, `src/app/blog/[slug]/page.tsx`, `src/app/ru/blog/[slug]/page.tsx`, `src/data/blogData.ts`, `src/lib/homePreviewData.ts`: Created interactive Bento Weight, Diameter & Price Calculator (`400–600 г`, `1–8` guests + comparison table + direct city CTAs) embedded on `bento-tort-na-zamovlennia-vaha-tsina-napys`, added `УКР | РУС` header toggle to UK blog post template, updated maker count labels (`159 → 164`), and rewrote high-impression blog titles/excerpts for higher CTR (`bento-tort-na-zamovlennia-vaha-tsina-napys`, `polunytsia-ta-malyna-v-shokoladi-yak-obraty`, `zefirnyi-buket-skilky-zberihaietsia-tsina-i-yak-obraty`).
   - `src/data/programmaticSeo.ts`: Enriched `GEO_VARIANT_LANDINGS` metadata, lead copy, editorial paragraphs, and a 4th city-specific FAQ with verified local studio names (`localNamesUk`/`localNamesRu`) and upgraded CTR titles for `zefirni-bukety` and `dubaiskyi-shokolad`.
   - `src/lib/siteConfig.ts`: Bumped `SITE_LAST_UPDATED` to `2026-12-13`.
+  - Follow-up UI copy polish (`src/components/BentoWeightCalculator.tsx`, `src/lib/seoPageBuilder.ts`): Added explicit `shortWeight: '1–1,2 кг'` so the 5–8 guest preset no longer renders `'1 г'`, and removed redundant `cityLabelUk/Ru` from nationwide macro hub `statsBanner` so it displays clean `"73 проверенных мастерских"` / `"58 перевірених майстерень"`.
 - **Verification:**
   - `dump_makers.js` + `audit_ru.js`: 164/164 makers covered, `0` missing IDs/fields, `0` Ukrainian `[іїєґ]` chars, `0` word leaks.
   - `npx.cmd tsc --noEmit`: Exited `0`.
   - `npm.cmd run build`: Exited `0`, 463 static pages generated cleanly (`/for-makers` static `○`, `/api/lead` untouched).
 - **GitHub & Deploy:**
-  - Target branch: `main` (`https://www.crafohab.com.ua`).
+  - Target branch: `main` (`https://www.crafohab.com.ua`, commits `357cb50` + follow-up polish).
 
 ## 2026-12-09 — Buyer Quick Filters, Full 159-Maker RU Localization & Owner Profile Update CTA
 - **What changed:**
