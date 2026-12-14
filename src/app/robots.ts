@@ -16,12 +16,12 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/partner/', '/*?q=', '/*?city='],
+        disallow: ['/api/', '/partner/', '/for-makers?*', '/*?q=', '/*?city='],
       },
       ...aiSearchBots.map((bot) => ({
         userAgent: bot,
         allow: '/',
-        disallow: ['/api/', '/partner/', '/*?q=', '/*?city='],
+        disallow: ['/api/', '/partner/', '/for-makers?*', '/*?q=', '/*?city='],
       })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

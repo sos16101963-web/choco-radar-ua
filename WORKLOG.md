@@ -9,6 +9,18 @@
 
 ## Changelog
 
+## 2026-12-15 — SEO Crawl Budget Fix: Block Parameterized /for-makers?* Duplicates
+- **What changed:**
+  - `src/app/robots.ts`: Added `'/for-makers?*'` to both `disallow` rule lists (`*` and AI search bots) so Googlebot stops crawling parameterized owner-update URLs while keeping `/for-makers` itself open for indexing.
+  - `src/components/MakerProfileOwnerBanner.tsx`: Added `rel="nofollow"` and `prefetch={false}` on the `<Link href={updateHref}>` owner-update button across all 328 bilingual maker profiles.
+- **Reason / Decision:**
+  - Google Search Console (`Вариант страницы с тегом canonical` validation report) showed 4 `/for-makers?mode=update&maker=...` URLs failing validation because crawlers repeatedly followed parameterized links from maker profiles. Blocking `/for-makers?*` + `nofollow` frees crawl budget for the 59 discovered-not-indexed pages and new `/ru/maysternya/...` routes.
+- **Verification:**
+  - `npx.cmd tsc --noEmit`: Exited `0`.
+  - `npm.cmd run build`: Exited `0`, 628/628 static pages generated (`/for-makers` static `○`, `/robots.txt` static `○`, `/api/lead` untouched).
+- **GitHub & Deploy:**
+  - Target branch: `main` (`https://www.crafohab.com.ua`).
+
 ## 2026-12-14 — Sprint 2: Bilingual Maker Profiles (/ru/maysternya), Enriched 15 City Combos & Sitemap Hreflang
 - **What changed:**
   - `src/lib/siteConfig.ts`: Added `'/maysternya'` to `RU_SUPPORTED_PREFIXES` and bumped `SITE_LAST_UPDATED` to `2026-12-14`.

@@ -79,6 +79,8 @@ export default function MakerProfileOwnerBanner({
         <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <Link
             href={updateHref}
+            rel="nofollow"
+            prefetch={false}
             onClick={() =>
               trackMakerClaimClick(makerId, 'form', { city, category: mainCategory })
             }
