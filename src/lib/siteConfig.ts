@@ -21,6 +21,7 @@ export const RU_SUPPORTED_PREFIXES = [
   '/privacy',
   '/katalog',
   '/tovary',
+  '/pro-nas',
 ] as const;
 
 export function hasRuRoute(ukPath: string): boolean {

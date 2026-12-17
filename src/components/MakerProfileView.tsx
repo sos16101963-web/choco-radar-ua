@@ -154,20 +154,29 @@ export function buildMakerProfileMetadata(slug: string, lang: 'uk' | 'ru'): Meta
 
   const url = `${SITE_URL}${prefix}/maysternya/${maker.slug}`;
 
+  const seoTitle = truncateSeo(title, 54);
+  const seoDescription = truncateSeo(description, 155);
+
   return {
-    title,
-    description,
+    title: seoTitle,
+    description: seoDescription,
     alternates: {
       canonical: url,
       languages: buildHreflangAlternates(`/maysternya/${maker.slug}`),
     },
     openGraph: {
-      title: `${title} | ${SITE_NAME}`,
-      description,
+      title: `${seoTitle} | ${SITE_NAME}`,
+      description: seoDescription,
       url,
       siteName: SITE_NAME,
       locale: isRu ? 'ru_UA' : 'uk_UA',
       type: 'website',
+      images: [toAbsoluteUrl(maker.imageUrl)],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${seoTitle} | ${SITE_NAME}`,
+      description: seoDescription,
       images: [toAbsoluteUrl(maker.imageUrl)],
     },
   };

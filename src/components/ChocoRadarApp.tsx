@@ -3084,6 +3084,12 @@ export default function ChocoRadarApp({
               <span>{lang === 'uk' ? 'Кабінет майстра (PIN)' : 'Кабинет мастера (PIN)'}</span>
             </Link>
             <Link
+              href={getLocalizedHref('/pro-nas')}
+              className="text-[#574D46] dark:text-[#C5B9AE] hover:text-[#B87A28] font-normal"
+            >
+              {lang === 'uk' ? 'Про нас' : 'О нас'}
+            </Link>
+            <Link
               href={getLocalizedHref('/privacy')}
               className="text-[#574D46] dark:text-[#C5B9AE] hover:text-[#B87A28] font-normal"
             >

@@ -62,6 +62,7 @@ export function getSitemapEntries(section: SitemapSection): SitemapUrlEntry[] {
         ...bilingualPair('/maysternya'),
         ...bilingualPair('/blog'),
         ...bilingualPair('/for-makers'),
+        ...bilingualPair('/pro-nas'),
         ...CHOCOLATE_VARIANTS.flatMap((v) => bilingualPair(`/shokolad/${v.slug}`)),
         ...CAKE_VARIANTS.flatMap((v) => bilingualPair(`/torty/${v.slug}`)),
         ...ZEFIR_VARIANTS.flatMap((v) => bilingualPair(`/zefir/${v.slug}`)),
@@ -80,7 +81,7 @@ export function getSitemapEntries(section: SitemapSection): SitemapUrlEntry[] {
         ...CITY_SECTION_COMBOS.flatMap((combo) =>
           bilingualPair(`/misto/${combo.citySlug}/${combo.categorySlug}`)
         ),
-        ...GEO_VARIANT_LANDINGS.flatMap((entry) =>
+        ...GEO_VARIANT_LANDINGS.filter((entry) => entry.localCount > 0).flatMap((entry) =>
           bilingualPair(`/misto/${entry.citySlug}/${entry.sectionSlug}`)
         ),
       ];
@@ -88,14 +89,17 @@ export function getSitemapEntries(section: SitemapSection): SitemapUrlEntry[] {
       return MAKERS.flatMap((maker) => bilingualPair(`/maysternya/${maker.slug}`));
     case 'blog':
       return BLOG_ARTICLES.flatMap((art) =>
-        bilingualPair(`/blog/${art.slug}`, art.publishedAt)
+        bilingualPair(`/blog/${art.slug}`, art.updatedAt || art.publishedAt)
       );
   }
 }
 
 export function renderSitemapIndexXml(): string {
   const latestBlog = BLOG_ARTICLES.reduce(
-    (acc, art) => (art.publishedAt > acc ? art.publishedAt : acc),
+    (acc, art) => {
+      const d = art.updatedAt || art.publishedAt;
+      return d > acc ? d : acc;
+    },
     SITE_LAST_UPDATED
   );
   const items = SITEMAP_SECTIONS.map((section) => {

@@ -396,7 +396,7 @@ export function generateBlogArticleSchema(
       description,
       image: [toAbsoluteUrl(article.heroImage)],
       datePublished: article.publishedAt,
-      dateModified: article.publishedAt,
+      dateModified: article.updatedAt || article.publishedAt,
       inLanguage: isRu ? 'ru-UA' : 'uk-UA',
       mainEntityOfPage: {
         '@type': 'WebPage',

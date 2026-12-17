@@ -4,7 +4,7 @@ import Link from 'next/link';
 import SubpageHeader from '@/components/SubpageHeader';
 import SubpageFooter from '@/components/SubpageFooter';
 import BackToTopButton from '@/components/BackToTopButton';
-import { BLOG_ARTICLES, CITY_SEO_HUBS } from '@/data/blogData';
+import { BLOG_ARTICLES, CITY_SEO_HUBS, estimateReadTimeMinutes } from '@/data/blogData';
 import { CATEGORIES, MAKERS } from '@/data/chocolateData';
 import { ArrowUpRight, BookOpen, Clock, Sparkles, MapPin } from 'lucide-react';
 import OptimizedImage from '@/components/OptimizedImage';
@@ -123,7 +123,7 @@ export default function RuBlogIndexPage() {
                   <div className="flex items-center gap-3 text-xs text-[#715f53] font-medium">
                     <span className="flex items-center gap-1">
                       <Clock className="w-3.5 h-3.5 text-[#B87A28]" />
-                      {article.readTimeMinutes} мин чтения
+                      {estimateReadTimeMinutes(article, 'ru')} мин чтения
                     </span>
                     <span>•</span>
                     <span>{article.authorRu}</span>

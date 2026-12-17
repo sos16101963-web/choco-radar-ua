@@ -53,6 +53,9 @@ export default function SubpageFooter({
           <Link href={`${prefix}/for-makers`} className="hover:text-[#B87A28] transition-colors">
             {isRu ? 'Мастерам' : 'Майстрам'}
           </Link>
+          <Link href={`${prefix}/pro-nas`} className="hover:text-[#B87A28] transition-colors">
+            {isRu ? 'О нас' : 'Про нас'}
+          </Link>
           <Link href={`${prefix}/privacy`} className="hover:text-[#B87A28] transition-colors">
             {isRu ? 'Конфиденциальность' : 'Конфіденційність'}
           </Link>

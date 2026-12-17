@@ -4,13 +4,14 @@ import Link from 'next/link';
 import SubpageHeader from '@/components/SubpageHeader';
 import SubpageFooter from '@/components/SubpageFooter';
 import { notFound } from 'next/navigation';
-import { BLOG_ARTICLES } from '@/data/blogData';
+import { BLOG_ARTICLES, estimateReadTimeMinutes } from '@/data/blogData';
 import { ArrowUpRight, Clock, Crown, Sparkles, Compass, BookOpen } from 'lucide-react';
 import OptimizedImage from '@/components/OptimizedImage';
 import Breadcrumbs from '@/components/Breadcrumbs';
 import ArticleUxBar, { ArticleShareButton } from '@/components/ArticleUxBar';
 import BentoWeightCalculator from '@/components/BentoWeightCalculator';
 import BackToTopButton from '@/components/BackToTopButton';
+import EditorialTeamBox from '@/components/EditorialTeamBox';
 import { buildHreflangAlternates, SITE_NAME, SITE_URL, toAbsoluteUrl, truncateSeo } from '@/lib/siteConfig';
 import { generateBlogArticleSchema } from '@/utils/seoSchema';
 
@@ -110,9 +111,11 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
             </Link>
             <span className="flex items-center gap-1 text-[#715f53]">
               <Clock className="w-3.5 h-3.5" />
-              {article.readTimeMinutes} хв читання
+              {estimateReadTimeMinutes(article, 'uk')} хв читання
             </span>
-            <span className="text-[#715f53]">• {article.authorUk}</span>
+            <Link href="/pro-nas" className="text-[#715f53] hover:text-[#B87A28] transition-colors">
+              • {article.authorUk}
+            </Link>
             <ArticleShareButton
               title={article.titleUk}
               url={`${SITE_URL}/blog/${article.slug}`}
@@ -170,6 +173,20 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
           </nav>
         )}
 
+        {article.tldrUk && (
+          <section
+            aria-label="Коротко за 30 секунд"
+            className="rounded-2xl border-l-4 border-[#B87A28] border border-l-[#B87A28] bg-[#FDF3E3]/70 p-5 space-y-1.5"
+          >
+            <div className="text-xs font-extrabold uppercase tracking-wider text-[#8C5A16]">
+              Коротко · відповідь за 30 сек
+            </div>
+            <p className="text-sm sm:text-base text-[#1E120D] leading-relaxed font-medium">
+              {article.tldrUk}
+            </p>
+          </section>
+        )}
+
         {/* Article Sections */}
         <div className="space-y-8 rounded-3xl border border-[#EAE1D5] bg-[#FFFFFF] p-6 sm:p-10 shadow-xs">
           {article.sections.map((sec, idx) => (
@@ -177,9 +194,56 @@ export default async function BlogArticlePage({ params }: BlogArticlePageProps) 
               <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1E120D]">
                 {sec.headingUk}
               </h2>
-              <p className="text-sm sm:text-base text-[#574D46] leading-relaxed">{sec.bodyUk}</p>
+              <p className="text-sm sm:text-base text-[#574D46] leading-relaxed whitespace-pre-line">
+                {sec.bodyUk}
+              </p>
+              {sec.table && (
+                <div className="overflow-x-auto rounded-xl border border-[#EAE1D5]">
+                  <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                    {sec.table.captionUk && (
+                      <caption className="px-4 py-2 text-left text-xs font-semibold text-[#574D46] bg-[#FAF6F0] border-b border-[#EAE1D5]">
+                        {sec.table.captionUk}
+                      </caption>
+                    )}
+                    <thead className="bg-[#FAF6F0] text-[#1E120D]">
+                      <tr>
+                        {sec.table.headersUk.map((h, hi) => (
+                          <th key={hi} className="px-4 py-2.5 font-bold border-b border-[#EAE1D5]">
+                            {h}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-[#EAE1D5] text-[#574D46]">
+                      {sec.table.rowsUk.map((row, ri) => (
+                        <tr key={ri} className="bg-white">
+                          {row.map((cell, ci) => (
+                            <td key={ci} className="px-4 py-2.5">
+                              {cell}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {sec.checklist && (
+                <div className="rounded-xl border border-[#EAE1D5] bg-[#FAF6F0] p-4 space-y-2">
+                  <div className="text-xs font-bold uppercase tracking-wider text-[#8C5A16]">
+                    {sec.checklist.titleUk}
+                  </div>
+                  <ul className="space-y-1.5 text-sm text-[#1E120D] list-disc pl-5">
+                    {sec.checklist.itemsUk.map((item, ii) => (
+                      <li key={ii}>{item}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </section>
           ))}
+
+          <EditorialTeamBox lang="uk" updatedAt={article.updatedAt || article.publishedAt} />
 
           {/* Related Category & City Links */}
           {article.relatedLinks && article.relatedLinks.length > 0 && (

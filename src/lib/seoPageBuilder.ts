@@ -80,29 +80,54 @@ export function buildGeoSectionMetadata(
     (c) => c.citySlug === citySlug && c.categorySlug === sectionSlug
   );
   if (combo) {
-    const title = lang === 'ru' ? combo.titleRu : combo.titleUk;
-    const description = lang === 'ru' ? combo.metaDescRu : combo.metaDescUk;
+    const title = truncateSeo(lang === 'ru' ? combo.titleRu : combo.titleUk, 54);
+    const description = truncateSeo(lang === 'ru' ? combo.metaDescRu : combo.metaDescUk, 155);
     return {
       title,
       description,
       alternates: { canonical, languages: buildHreflangAlternates(ukPath) },
-      openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale, type: 'website',
-      images: [DEFAULT_OG_IMAGE],
-    },
+      openGraph: {
+        title,
+        description,
+        url: canonical,
+        siteName: SITE_NAME,
+        locale,
+        type: 'website',
+        images: [DEFAULT_OG_IMAGE],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title,
+        description,
+        images: [DEFAULT_OG_IMAGE.url],
+      },
     };
   }
 
   const geoVariant = findGeoVariantLanding(citySlug, sectionSlug);
   if (geoVariant) {
-    const title = lang === 'ru' ? geoVariant.titleRu : geoVariant.titleUk;
-    const description = lang === 'ru' ? geoVariant.metaDescRu : geoVariant.metaDescUk;
+    const title = truncateSeo(lang === 'ru' ? geoVariant.titleRu : geoVariant.titleUk, 54);
+    const description = truncateSeo(lang === 'ru' ? geoVariant.metaDescRu : geoVariant.metaDescUk, 155);
     return {
       title,
       description,
+      ...(geoVariant.localCount === 0 ? { robots: { index: false, follow: true } } : {}),
       alternates: { canonical, languages: buildHreflangAlternates(ukPath) },
-      openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale, type: 'website',
-      images: [DEFAULT_OG_IMAGE],
-    },
+      openGraph: {
+        title,
+        description,
+        url: canonical,
+        siteName: SITE_NAME,
+        locale,
+        type: 'website',
+        images: [DEFAULT_OG_IMAGE],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title,
+        description,
+        images: [DEFAULT_OG_IMAGE.url],
+      },
     };
   }
 
