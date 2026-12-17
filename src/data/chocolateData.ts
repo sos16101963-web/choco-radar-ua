@@ -380,10 +380,10 @@ export const MAKERS: CraftMaker[] = [
       "Натуральні вершки 33%"
     ],
     "description": "Харківська кондитерська Олени Чечендаєвої: бісквітні, шоколадні та мусові торти на замовлення для днів народження, весіль і сімейних свят. Міні-торти на 1 кг коштують 1 250–1 500 грн, стандартні від 2 кг — від 990 до 1 300 грн/кг залежно від начинки. Доступний самовивіз і доставка по Харкову.",
-    "websiteUrl": "https://chebakery.com.ua/cake-gallery",
+    "websiteUrl": "https://chebakery.com.ua/",
     "categoryUrls": {
-      "avtorski-torty-ta-deserty": "https://chebakery.com.ua/cake-gallery",
-      "solodoshchi-dlia-ditei": "https://chebakery.com.ua/cake-gallery"
+      "avtorski-torty-ta-deserty": "https://chebakery.com.ua/minicake",
+      "solodoshchi-dlia-ditei": "https://chebakery.com.ua/"
     },
     "phone": "+38 (050) 033-50-00, +38 (093) 207-20-00 (Telegram)",
     "address": "м. Харків",
@@ -544,11 +544,11 @@ export const MAKERS: CraftMaker[] = [
       "Франція"
     ],
     "description": "Київська кондитерська Baker Street Bakery: бенто-торти (0,5–0,9 кг), авторські бісквітні й святкові торти, а також подарункові набори макаронс. Бенто стартують від 500 грн, повнорозмірні торти на 1,4–2,5 кг — орієнтовно 1 800–3 700 грн. Замовлення приймають безпосередньо на сайті з доставкою по Києву та самовивозом.",
-    "websiteUrl": "https://bakerstreet.ua/catalog/torty",
+    "websiteUrl": "https://bakerstreet.ua/",
     "categoryUrls": {
-      "avtorski-torty-ta-deserty": "https://bakerstreet.ua/catalog/torty",
+      "avtorski-torty-ta-deserty": "https://bakerstreet.ua/catalog/bento-torti",
       "solodoshchi-dlia-ditei": "https://bakerstreet.ua/catalog/dityachi-torti",
-      "kraftovyi-zefir-ta-bukety": "https://bakerstreet.ua/catalog/deserty"
+      "kraftovyi-zefir-ta-bukety": "https://bakerstreet.ua/"
     },
     "phone": "+38 (067) 409-72-77",
     "address": "м. Київ",
@@ -1949,7 +1949,7 @@ export const MAKERS: CraftMaker[] = [
       "Європа"
     ],
     "description": "Закарпатське крафтове виробництво Golden Fruit готує цукерки з добірного чорносливу з волоським горіхом, кураги та інших сухофруктів у шоколаді. Класичні поєднання без зайвої хімії зручно брати додому, у дорогу або як сувенірний набір. Доставка здійснюється Новою Поштою по Україні; ціни уточнюйте у виробника.",
-    "websiteUrl": "https://goldenfruit.ub.ua",
+    "websiteUrl": "https://www.facebook.com/LtdGoldenFruit",
     "phone": "+38 (068) 974-92-94, +38 (050) 679-88-58",
     "address": "Закарпатська обл., Тячівський р-н, смт Буштино, вул. Торгова, 3",
     "shippingNote": "Пряма відправка із Закарпаття Новою Поштою",
@@ -2073,7 +2073,8 @@ export const MAKERS: CraftMaker[] = [
       "ТРЦ Французький бульвар",
       "Доставка по Україні"
     ],
-    "imageUrl": "/images/catalog/artisan-bonbons-box.jpg"
+    "imageUrl": "/images/catalog/artisan-bonbons-box.jpg",
+    "priceMin": 590
   },
   {
     "id": "limar-kharkiv",
@@ -4284,7 +4285,7 @@ export const MAKERS: CraftMaker[] = [
       "Франція"
     ],
     "description": "Популярна запорізька кондитерська з фірмовими магазинами на пр. Соборному та вул. Європейській. Виготовлення святкових тортів на замовлення з натуральних інгредієнтів.",
-    "websiteUrl": "http://superpechenushka.com",
+    "websiteUrl": "https://www.instagram.com/spechenushka_centerzp/",
     "instagramHandle": "spechenushka_centerzp",
     "instagramUrl": "https://www.instagram.com/spechenushka_centerzp/",
     "phone": "+38 (068) 884-17-17",
@@ -6120,8 +6121,8 @@ export const MAKERS: CraftMaker[] = [
       "Україна (натуральні вершки 33% та ягідне пюре)"
     ],
     "description": "Локальна запорізька пекарня-кондитерська на вул. Бочарова: широкий вибір домашніх начинок, фотодрук та індивідуальне оформлення під подію.",
-    "websiteUrl": "https://www.tortiki.zp.ua/",
-    "phone": "+38 (066) 243-60-06",
+    "websiteUrl": "https://www.google.com/maps/search/?api=1&query=Tortiki+%D0%91%D0%BE%D1%87%D0%B0%D1%80%D0%BE%D0%B2%D0%B0+12%D0%91+%D0%97%D0%B0%D0%BF%D0%BE%D1%80%D1%96%D0%B6%D0%B6%D1%8F",
+    "phone": "+38 (066) 243-60-06, +38 (098) 030-10-73",
     "address": "м. Запоріжжя, вул. Бочарова, 12Б",
     "shippingNote": "Самовивіз у Запоріжжі (Шевченківський р-н) та доставка по місту",
     "badges": [
@@ -6231,7 +6232,9 @@ export const MAKERS: CraftMaker[] = [
       "Україна (натуральні вершки 33% та ягідне пюре)"
     ],
     "description": "Популярне бранч-кафе та кондитерська в Луцьку на вул. Яровиця, 17: готують фірмові бенто-тортики та десерти з можливістю швидкого онлайн-замовлення та доставки.",
-    "websiteUrl": "https://choiceqr.com/prod-eat-cafe-purpur",
+    "websiteUrl": "https://cafe-purpur.choiceqr.com/",
+    "instagramHandle": "@cafe.purpur",
+    "instagramUrl": "https://www.instagram.com/cafe.purpur/",
     "phone": "+38 (099) 100-00-25",
     "address": "м. Луцьк, вул. Яровиця, 17",
     "shippingNote": "Самовивіз у Луцьку (вул. Яровиця, 17) та кур’єрська доставка",
@@ -6929,7 +6932,7 @@ export const PRODUCTS: ChocolateProduct[] = [
     id: 'p-14',
     title: 'Подарунковий набір бельгійських цукерок ручної роботи та шоколадних фігур SWEETS (16 шт)',
     slug: 'sweets-net-ua-kharkiv-gift-chocolate-box-16',
-    makerId: 'sweets-net-ua',
+    makerId: 'sweets-kharkiv',
     makerName: 'SWEETS | солодощі & подарунки (sweets.net.ua)',
     makerCity: 'Харків',
     category: 'korpusni-ta-rozmalovani-tsukerky',

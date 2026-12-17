@@ -9,6 +9,23 @@
 
 ## Changelog
 
+## 2026-12-18 — Fix 7 Broken Maker Links, p-14 Product Relation & Section Variant 404s
+- **What changed:**
+  - `src/data/chocolateData.ts`:
+    - Fixed broken product relation `p-14` (`makerId: 'sweets-net-ua'` → `'sweets-kharkiv'`) and added `"priceMin": 590` on `sweets-kharkiv` (preserving partner's updated `/images/catalog/artisan-bonbons-box.jpg` image).
+    - Replaced 404 category/website URLs on `bakerstreet-kyiv` (`https://bakerstreet.ua/` + verified `/catalog/bento-torti`, `/catalog/dityachi-torti`) and `chebakery-kharkiv` (`https://chebakery.com.ua/` + verified `/minicake`).
+    - Replaced dead `choiceqr.com/prod-eat-cafe-purpur` on `pur-pur-lutsk` with verified `https://cafe-purpur.choiceqr.com/` + `instagramHandle: "@cafe.purpur"` / `instagramUrl: "https://www.instagram.com/cafe.purpur/"`.
+    - Replaced dead DNS/timeout/HTTP links on `tortiki-zp` (verified Google Maps bakery link + second phone `+38 (098) 030-10-73`), `golden-fruit-zakarpattia` (verified `https://www.facebook.com/LtdGoldenFruit`), and `superpechenushka-zp` (verified HTTPS `https://www.instagram.com/spechenushka_centerzp/`).
+    - Left `manzhosova-patisserie` (`https://manzhosova.com`) untouched (Cloudflare WAF 403 for automated bots only).
+  - `src/data/sectionVariants.ts`: Replaced matching 404 `customDirectUrls` (`chebakery.com.ua/cake-gallery`, `bakerstreet.ua/catalog/torty`, `bakerstreet.ua/catalog/deserty`) with verified HTTP `200` destinations.
+- **Verification:**
+  - All replacement URLs (`bakerstreet.ua/`, `chebakery.com.ua/`, `chebakery.com.ua/minicake`, `cafe-purpur.choiceqr.com/`, `instagram.com/cafe.purpur/`, `instagram.com/spechenushka_centerzp/`, `facebook.com/LtdGoldenFruit`, Google Maps for `tortiki-zp`) verified HTTP `200`.
+  - Grep across `src/` confirmed `0` remaining occurrences of old broken URLs or `makerId: 'sweets-net-ua'`.
+  - `npx.cmd next typegen`, `npx.cmd tsc --noEmit`: Exited `0`.
+  - `npm.cmd run build`: Exited `0`, 669/669 static pages generated (`/api/lead` untouched).
+- **GitHub & Deploy:**
+  - Target branch: `main` (`https://www.crafohab.com.ua`).
+
 ## 2026-12-17 — Full UI Redesign, P0–P3 UX/i18n Audit, Technical SEO/GEO & Content Sprints 1–3
 - **What changed:**
   - **UI Redesign & P0–P3 (`1b8ded4`):**
