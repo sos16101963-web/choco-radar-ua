@@ -58,7 +58,11 @@ export default function MakerProfileActions({
 
   const phoneDigits = extractPhoneDigits(phone);
   const displayPhone = phone
-    ? phone.split(',')[0].replace(/\s*\([^0-9)]*\)\s*/g, ' ').trim()
+    ? phone
+        .replace(/\s*\([^0-9)]*\)\s*/g, ' ')
+        .split(',')[0]
+        .replace(/\s*\([^)]*$/, '')
+        .trim()
     : '';
   const showInstagram = Boolean(instagramUrl && instagramUrl !== websiteUrl);
 
@@ -104,7 +108,7 @@ export default function MakerProfileActions({
           }
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex max-w-full min-w-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#b06a1e] to-[#8c4f12] hover:brightness-110 text-white font-extrabold px-5 sm:px-6 py-3 text-xs sm:text-sm shadow-md transition active:scale-[0.98]"
+          className="inline-flex max-w-full min-w-0 items-center justify-center gap-2 rounded-full bg-[#B87A28] hover:bg-[#9A631D] text-white font-semibold px-5 sm:px-6 py-3 text-xs sm:text-sm shadow-crisp transition-colors active:scale-[0.98]"
         >
           <span className="truncate">
             {isRu ? 'Перейти на сайт производителя' : 'Перейти на сайт виробника'} ({makerName.split('—')[0].trim()})
@@ -120,9 +124,9 @@ export default function MakerProfileActions({
             }
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#d4c3b3] bg-[#fefbf7] hover:border-[#b06a1e] text-[#302016] font-bold px-4 py-3 text-xs sm:text-sm transition"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE1D5] bg-[#FFFFFF] hover:border-[#B87A28] text-[#1E120D] font-bold px-4 py-3 text-xs sm:text-sm transition"
           >
-            <Instagram className="w-4 h-4 text-[#c75b7a]" />
+            <Instagram className="w-4 h-4 text-[#B87A28]" />
             <span>Instagram</span>
           </a>
         )}
@@ -132,22 +136,22 @@ export default function MakerProfileActions({
           onClick={handleToggleFavorite}
           className={`inline-flex items-center gap-1.5 rounded-full border font-bold px-4 py-3 text-xs transition active:scale-[0.98] ${
             isFav
-              ? 'bg-[#c75b7a] border-[#c75b7a] text-white shadow-sm'
-              : 'border-[#d4c3b3] bg-white hover:border-[#c75b7a] text-[#4a382e]'
+              ? 'bg-[#B87A28] border-[#B87A28] text-white shadow-sm'
+              : 'border-[#EAE1D5] bg-white hover:border-[#B87A28] text-[#574D46]'
           }`}
         >
-          <Heart className={`w-3.5 h-3.5 ${isFav ? 'fill-white' : 'text-[#c75b7a]'}`} />
+          <Heart className={`w-3.5 h-3.5 ${isFav ? 'fill-white' : 'text-[#B87A28]'}`} />
           <span>{isFav ? (isRu ? 'В избранном' : 'В обраному') : (isRu ? 'В избранное' : 'В обране')}</span>
         </button>
 
         <button
           type="button"
           onClick={handleShare}
-          className="inline-flex items-center gap-1.5 rounded-full border border-[#d4c3b3] bg-white hover:bg-[#f1e6da] text-[#4a382e] font-bold px-4 py-3 text-xs transition active:scale-[0.98]"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE1D5] bg-white hover:bg-[#FDF3E3] text-[#574D46] font-bold px-4 py-3 text-xs transition active:scale-[0.98]"
         >
           {shareState !== 'idle' ? (
             <>
-              <Check className="w-3.5 h-3.5 text-emerald-600" />
+              <Check className="w-3.5 h-3.5 text-[#B87A28]" />
               <span>
                 {shareState === 'shared'
                   ? isRu
@@ -160,7 +164,7 @@ export default function MakerProfileActions({
             </>
           ) : (
             <>
-              <Share2 className="w-3.5 h-3.5 text-[#b06a1e]" />
+              <Share2 className="w-3.5 h-3.5 text-[#B87A28]" />
               <span>{isRu ? 'Поделиться профилем' : 'Поділитися профілем'}</span>
             </>
           )}
@@ -174,16 +178,16 @@ export default function MakerProfileActions({
             onClick={() =>
               trackMakerClick(makerId, 'phone', { category: mainCategory, city })
             }
-            className="inline-flex items-center gap-1.5 font-bold text-[#302016] hover:text-[#b06a1e] transition"
+            className="inline-flex items-center gap-1.5 font-bold text-[#1E120D] hover:text-[#B87A28] transition"
           >
-            <Phone className="w-3.5 h-3.5 text-[#b06a1e]" />
+            <Phone className="w-3.5 h-3.5 text-[#B87A28]" />
             <span>{displayPhone}</span>
           </a>
 
           <button
             type="button"
             onClick={handleCopyPhone}
-            className="inline-flex items-center gap-1 rounded-full border border-[#d4c3b3] bg-white hover:border-[#b06a1e] px-2.5 py-0.5 text-[11px] font-bold text-[#4a382e] transition active:scale-95"
+            className="inline-flex items-center gap-1 rounded-full border border-[#EAE1D5] bg-white hover:border-[#B87A28] px-2.5 py-0.5 text-[11px] font-bold text-[#574D46] transition active:scale-95"
           >
             {phoneCopied ? (
               <>
@@ -192,16 +196,16 @@ export default function MakerProfileActions({
               </>
             ) : (
               <>
-                <Copy className="w-3 h-3 text-[#b06a1e]" />
+                <Copy className="w-3 h-3 text-[#B87A28]" />
                 <span>{isRu ? 'Копировать' : 'Копіювати'}</span>
               </>
             )}
           </button>
 
-          <span className="text-[#d4c3b3]">•</span>
+          <span className="text-[#EAE1D5]">•</span>
 
           <div className="flex items-center gap-2">
-            <span className="text-[11px] font-medium text-[#6e5d50]">
+            <span className="text-[11px] font-medium text-[#574D46]">
               {isRu ? 'Быстрый заказ:' : 'Швидке замовлення:'}
             </span>
             <a
@@ -229,6 +233,51 @@ export default function MakerProfileActions({
           </div>
         </div>
       )}
+      {/* Sticky Mobile CTA Bar */}
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 border-t border-[#EAE1D5] bg-white/95 backdrop-blur-md px-3 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] flex items-center gap-2 shadow-[0_-4px_20px_rgba(30,18,13,0.08)]">
+        <a
+          href={appendUtm(websiteUrl, makerId)}
+          onClick={() =>
+            trackMakerClick(
+              makerId,
+              websiteUrl.includes('instagram.com') ? 'instagram' : 'website',
+              { category: mainCategory, city }
+            )
+          }
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#B87A28] active:bg-[#9A631D] text-white font-semibold py-2.5 px-4 text-xs"
+        >
+          <span className="truncate">
+            {isRu ? 'На сайт мастерской' : 'На сайт майстерні'}
+          </span>
+          <ArrowUpRight className="w-4 h-4 shrink-0" />
+        </a>
+        {phoneDigits && phone && (
+          <>
+            <a
+              href={`tel:+${phoneDigits}`}
+              onClick={() => trackMakerClick(makerId, 'phone', { category: mainCategory, city })}
+              aria-label={isRu ? 'Позвонить' : 'Зателефонувати'}
+              className="w-10 h-10 rounded-full border border-[#EAE1D5] bg-[#FDF8F1] text-[#1E120D] flex items-center justify-center shrink-0"
+            >
+              <Phone className="w-4 h-4" />
+            </a>
+            <a
+              href={`https://t.me/+${phoneDigits}`}
+              onClick={() => trackMakerClick(makerId, 'telegram', { category: mainCategory, city })}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Telegram"
+              className="w-10 h-10 rounded-full border border-[#EAE1D5] bg-white flex items-center justify-center shrink-0"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="#229ED9" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.94 9.15c-.14.65-.53.81-1.08.5l-2.98-2.2-1.44 1.38c-.16.16-.29.29-.6.29l.21-3.04 5.53-5c.24-.21-.05-.33-.37-.12l-6.84 4.3-2.95-.92c-.64-.2-.65-.64.13-.95l11.53-4.44c.53-.2 1 .12.8 1.05z" />
+              </svg>
+            </a>
+          </>
+        )}
+      </div>
     </div>
   );
 }

@@ -24,7 +24,7 @@ export default function Breadcrumbs({
     <nav aria-label="Breadcrumb" className={className}>
       <ol
         className={`flex flex-wrap items-center gap-1.5 text-xs ${
-          isDark ? 'text-[#c2b6a9]' : 'text-[#6e5d50]'
+          isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'
         }`}
       >
         {items.map((item, idx) => {
@@ -40,8 +40,8 @@ export default function Breadcrumbs({
               {isLast || !item.href ? (
                 <span
                   aria-current={isLast ? 'page' : undefined}
-                  className={`font-bold truncate max-w-[260px] sm:max-w-md ${
-                    isDark ? 'text-[#faf4eb]' : 'text-[#302016]'
+                  className={`font-semibold truncate max-w-[260px] sm:max-w-md ${
+                    isDark ? 'text-[#FDF8F1]' : 'text-[#1E120D]'
                   }`}
                 >
                   {item.label}
@@ -49,7 +49,7 @@ export default function Breadcrumbs({
               ) : (
                 <Link
                   href={item.href}
-                  className="font-medium hover:text-[#b06a1e] transition truncate max-w-[220px] sm:max-w-xs"
+                  className="font-medium hover:text-[#B87A28] transition-colors truncate max-w-[220px] sm:max-w-xs"
                 >
                   {item.label}
                 </Link>

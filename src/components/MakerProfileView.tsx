@@ -1,6 +1,7 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
+import SubpageHeader from '@/components/SubpageHeader';
 import {
   Award,
   CheckCircle2,
@@ -240,7 +241,11 @@ export default function MakerProfileView({
       : 'натуральні крафтові інгредієнти без замінників';
 
   const phoneDigits = extractPhoneDigits(maker.phone);
-  const cleanPhone = maker.phone.split(',')[0].replace(/\s*\([^0-9)]*\)\s*/g, ' ').trim();
+  const cleanPhone = maker.phone
+    .replace(/\s*\([^0-9)]*\)\s*/g, ' ')
+    .split(',')[0]
+    .replace(/\s*\([^)]*$/, '')
+    .trim();
 
   const makerFaq: { q: string; a: string }[] = isRu
     ? [
@@ -317,68 +322,14 @@ export default function MakerProfileView({
     .slice(0, 4);
 
   return (
-    <div className="min-h-screen bg-[#fbf6ee] text-[#302016] overflow-x-clip">
+    <div className="min-h-screen pb-20 sm:pb-0 bg-[#FDF8F1] text-[#1E120D] overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Sticky Header */}
-      <header className="sticky top-0 z-40 border-b border-[#e1d5c8] bg-[#fbf6ee]/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-8">
-          <Link href={prefix || '/'} className="flex items-center gap-2 shrink-0">
-            <span className="grid w-9 h-9 place-items-center rounded-xl bg-gradient-to-br from-[#7a4a2b] to-[#3a2113] text-white shadow-md text-base">
-              🍫
-            </span>
-            <span className="flex flex-col leading-tight">
-              <span className="font-serif text-base sm:text-lg font-bold tracking-tight">
-                Crafo<span className="text-[#b06a1e]">Hab</span>
-              </span>
-              <span className="text-[10px] font-medium text-[#4a382e]">crafohab.com.ua</span>
-            </span>
-          </Link>
-
-          <div className="flex items-center gap-1.5 sm:gap-2">
-            {/* Language Switcher Pill */}
-            <div className="inline-flex items-center rounded-full p-0.5 border border-[#d4c3b3] bg-[#f1e6da] text-[11px] font-extrabold shrink-0">
-              {isRu ? (
-                <>
-                  <Link
-                    href={`/maysternya/${maker.slug}`}
-                    className="rounded-full px-2 py-1 text-[#4a382e] hover:text-[#1a100c] transition"
-                  >
-                    УКР
-                  </Link>
-                  <span className="rounded-full px-2 py-1 bg-[#462b1f] text-[#faf4eb]">РУС</span>
-                </>
-              ) : (
-                <>
-                  <span className="rounded-full px-2 py-1 bg-[#462b1f] text-[#faf4eb]">УКР</span>
-                  <Link
-                    href={`/ru/maysternya/${maker.slug}`}
-                    className="rounded-full px-2 py-1 text-[#4a382e] hover:text-[#1a100c] transition"
-                  >
-                    РУС
-                  </Link>
-                </>
-              )}
-            </div>
-
-            <Link
-              href={`${prefix}/maysternya`}
-              className="hidden sm:inline-flex rounded-full border border-[#d4c3b3] bg-white hover:bg-[#f1e6da] px-3.5 py-2 text-xs font-bold transition shrink-0"
-            >
-              {isRu ? `Все ${MAKERS.length} мастерских` : `Усі ${MAKERS.length} майстерень`}
-            </Link>
-            <Link
-              href={prefix || '/'}
-              className="rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-3.5 sm:px-4 py-2 text-xs font-bold transition shrink-0"
-            >
-              {isRu ? 'На главную' : 'На головну'}
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SubpageHeader lang={lang} activeNav="makers" ukHref={`/maysternya/${maker.slug}`} ruHref={`/ru/maysternya/${maker.slug}`} maxWidthClass="max-w-6xl" />
 
       <main
         id="main-content"
@@ -409,10 +360,10 @@ export default function MakerProfileView({
         />
 
         {/* Hero Maker Profile Card */}
-        <section className="rounded-3xl border border-[#e1d5c8] bg-[#fefbf7] p-5 sm:p-8 shadow-sm">
+        <section className="rounded-3xl border border-[#EAE1D5] bg-white p-5 sm:p-8 shadow-crisp">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
             {/* Image Showcase */}
-            <div className="lg:col-span-5 relative rounded-2xl overflow-hidden border border-[#e1d5c8] bg-[#f1e6da] aspect-[4/3]">
+            <div className="lg:col-span-5 relative rounded-2xl overflow-hidden border border-[#EAE1D5] bg-[#FDF3E3] aspect-[4/3]">
               <OptimizedImage
                 src={maker.imageUrl}
                 alt={dispName}
@@ -425,13 +376,13 @@ export default function MakerProfileView({
               />
               <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
                 {maker.isVerified && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#302016] shadow-sm">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-1 text-[11px] font-bold text-[#1E120D] shadow-sm">
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#B87A28]" />
                     <span>{isRu ? 'Проверено в каталоге' : 'Перевірено в каталозі'}</span>
                   </span>
                 )}
                 {maker.isBeanToBar && (
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#302016]/90 px-2.5 py-1 text-[11px] font-bold text-[#f5c492] shadow-sm">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#1E120D]/90 px-2.5 py-1 text-[11px] font-bold text-[#E6BE7A] shadow-sm">
                     <Award className="w-3.5 h-3.5" />
                     <span>Bean-to-Bar</span>
                   </span>
@@ -443,21 +394,21 @@ export default function MakerProfileView({
             <div className="lg:col-span-7 space-y-5">
               <div className="space-y-2">
                 <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#f1e6da] px-3 py-1 text-[#462b1f]">
-                    <MapPin className="w-3.5 h-3.5 text-[#b06a1e]" />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FDF3E3] px-3 py-1 text-[#1E120D]">
+                    <MapPin className="w-3.5 h-3.5 text-[#B87A28]" />
                     <span>{dispCity}</span>
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#fff8ef] border border-[#e39851]/40 px-3 py-1 text-[#8c4f12]">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FDF3E3] border border-[#D9A24A]/40 px-3 py-1 text-[#8C5A16]">
                     ★ {maker.rating} ({maker.reviewsCount} {isRu ? 'отзывов' : 'відгуків'})
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full bg-[#f1e6da]/70 px-3 py-1 text-[#5a4638]">
-                    <Calendar className="w-3.5 h-3.5 text-[#b06a1e]" />
+                  <span className="inline-flex items-center gap-1 rounded-full bg-[#FDF3E3]/70 px-3 py-1 text-[#574D46]">
+                    <Calendar className="w-3.5 h-3.5 text-[#B87A28]" />
                     <span>
                       {isRu ? `С ${maker.foundedYear} года` : `З ${maker.foundedYear} року`}
                     </span>
                   </span>
                   {dispPrice.min && (
-                    <span className="inline-flex items-center rounded-full bg-[#e39851]/20 border border-[#e39851]/40 px-3 py-1 text-[#8c4f12]">
+                    <span className="inline-flex items-center rounded-full bg-[#D9A24A]/20 border border-[#D9A24A]/40 px-3 py-1 text-[#8C5A16]">
                       {dispPrice.max && dispPrice.max > dispPrice.min
                         ? `${dispPrice.min}–${dispPrice.max} грн`
                         : isRu
@@ -472,17 +423,17 @@ export default function MakerProfileView({
                   {dispName}
                 </h1>
 
-                <p className="text-sm sm:text-base font-semibold text-[#8c4f12]">{dispSpec}</p>
+                <p className="text-sm sm:text-base font-semibold text-[#8C5A16]">{dispSpec}</p>
               </div>
 
-              <p className="text-sm leading-relaxed text-[#5a4638]">{dispDesc}</p>
+              <p className="text-sm leading-relaxed text-[#574D46]">{dispDesc}</p>
 
               {/* Cacao / Raw Origin & Badges */}
               <div className="flex flex-wrap gap-1.5">
                 {originsList.map((origin, idx) => (
                   <span
                     key={`origin-${idx}`}
-                    className="rounded-full bg-[#462b1f]/10 border border-[#462b1f]/15 px-3 py-1 text-[11px] font-bold text-[#462b1f]"
+                    className="rounded-full bg-[#1E120D]/10 border border-[#1E120D]/15 px-3 py-1 text-[11px] font-bold text-[#1E120D]"
                   >
                     🌱 {origin}
                   </span>
@@ -490,7 +441,7 @@ export default function MakerProfileView({
                 {badgesList.map((badge, idx) => (
                   <span
                     key={`badge-${idx}`}
-                    className="rounded-full bg-[#e39851]/15 border border-[#e39851]/30 px-3 py-1 text-[11px] font-bold text-[#8c4f12]"
+                    className="rounded-full bg-[#D9A24A]/15 border border-[#D9A24A]/30 px-3 py-1 text-[11px] font-bold text-[#8C5A16]"
                   >
                     {badge}
                   </span>
@@ -498,23 +449,23 @@ export default function MakerProfileView({
               </div>
 
               {/* Address & Delivery Card */}
-              <div className="rounded-2xl bg-[#f1e6da]/70 border border-[#e1d5c8] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+              <div className="rounded-2xl bg-[#FDF3E3]/70 border border-[#EAE1D5] p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                 <div className="flex items-start gap-2">
-                  <MapPin className="w-4 h-4 text-[#b06a1e] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#B87A28] shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-bold text-[#302016]">
+                    <div className="font-bold text-[#1E120D]">
                       {isRu ? 'Локация мастерской' : 'Локація майстерні'}
                     </div>
-                    <div className="text-[#5a4638] mt-0.5">{dispAddr || dispCity}</div>
+                    <div className="text-[#574D46] mt-0.5">{dispAddr || dispCity}</div>
                   </div>
                 </div>
                 <div className="flex items-start gap-2">
-                  <Truck className="w-4 h-4 text-[#b06a1e] shrink-0 mt-0.5" />
+                  <Truck className="w-4 h-4 text-[#B87A28] shrink-0 mt-0.5" />
                   <div>
-                    <div className="font-bold text-[#302016]">
+                    <div className="font-bold text-[#1E120D]">
                       {isRu ? 'Доставка и заказ' : 'Доставка та замовлення'}
                     </div>
-                    <div className="text-[#5a4638] mt-0.5">{dispShip}</div>
+                    <div className="text-[#574D46] mt-0.5">{dispShip}</div>
                   </div>
                 </div>
               </div>
@@ -537,7 +488,7 @@ export default function MakerProfileView({
               <div className="pt-1">
                 <a
                   href="#owner-update"
-                  className="inline-flex items-center gap-1 text-xs font-bold text-[#8c4f12] hover:text-[#b06a1e] hover:underline transition"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-[#8C5A16] hover:text-[#B87A28] hover:underline transition"
                 >
                   <span>
                     {isRu
@@ -551,20 +502,20 @@ export default function MakerProfileView({
         </section>
 
         {/* Categories & Direct Section Links */}
-        <section className="rounded-3xl border border-[#e1d5c8] bg-[#fefbf7] p-6 space-y-4">
+        <section className="rounded-3xl border border-[#EAE1D5] bg-[#FFFFFF] p-6 space-y-4">
           <h2 className="font-serif text-xl font-bold flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-[#b06a1e]" />
+            <Sparkles className="w-5 h-5 text-[#B87A28]" />
             <span>{isRu ? 'Категории продукции мастерской' : 'Категорії продукції майстерні'}</span>
           </h2>
           <div className="flex flex-wrap gap-2.5">
             {directCategoryEntries.map((entry) => (
               <div
                 key={entry.slug}
-                className="inline-flex items-center rounded-full border border-[#d4c3b3] bg-[#fbf6ee] overflow-hidden text-xs font-bold"
+                className="inline-flex items-center rounded-full border border-[#EAE1D5] bg-[#FDF8F1] overflow-hidden text-xs font-bold"
               >
                 <Link
-                  href={`/katalog/${entry.slug}`}
-                  className="px-3.5 py-2 hover:bg-[#f1e6da] transition flex items-center gap-1.5"
+                  href={`${prefix}/katalog/${entry.slug}`}
+                  className="px-3.5 py-2 hover:bg-[#FDF3E3] transition flex items-center gap-1.5"
                 >
                   <span>{entry.emoji}</span>
                   <span>{entry.label}</span>
@@ -574,7 +525,7 @@ export default function MakerProfileView({
                     href={entry.directUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="border-l border-[#d4c3b3] bg-[#462b1f] hover:bg-[#b06a1e] text-white px-3 py-2 flex items-center gap-1 transition"
+                    className="border-l border-[#EAE1D5] bg-[#1E120D] hover:bg-[#B87A28] text-white px-3 py-2 flex items-center gap-1 transition"
                     title={
                       isRu ? `Прямой раздел на сайте ${dispName}` : `Прямий розділ на сайті ${dispName}`
                     }
@@ -597,7 +548,7 @@ export default function MakerProfileView({
                   ? 'Популярные позиции и сравнение цены за 100 г'
                   : 'Популярні позиції та порівняння ціни за 100 г'}
               </h2>
-              <span className="text-xs font-bold text-[#8c4f12]">
+              <span className="text-xs font-bold text-[#8C5A16]">
                 {isRu ? 'Состав продукции' : 'Склад продукції'}
               </span>
             </div>
@@ -611,9 +562,9 @@ export default function MakerProfileView({
                 return (
                   <article
                     key={product.id}
-                    className="rounded-2xl border border-[#e1d5c8] bg-[#fefbf7] overflow-hidden flex flex-col justify-between shadow-xs"
+                    className="rounded-2xl border border-[#EAE1D5] bg-white overflow-hidden flex flex-col justify-between shadow-crisp hover:shadow-crispHover hover:border-[#D9A24A] transition-all"
                   >
-                    <div className="relative h-44 bg-[#f1e6da]">
+                    <div className="relative h-44 bg-[#FDF3E3]">
                       <OptimizedImage
                         src={product.imageUrl}
                         alt={prodTitle}
@@ -622,17 +573,17 @@ export default function MakerProfileView({
                         fallbackWidth={480}
                         className="object-cover"
                       />
-                      <span className="absolute top-3 right-3 rounded-full bg-[#302016]/90 text-[#f5c492] px-2.5 py-1 text-[11px] font-extrabold">
+                      <span className="absolute top-3 right-3 rounded-full bg-[#1E120D]/90 text-[#E6BE7A] px-2.5 py-1 text-[11px] font-extrabold">
                         {pricePer100g} ₴ / 100 г
                       </span>
                     </div>
                     <div className="p-4 space-y-2.5 flex-1 flex flex-col justify-between">
                       <div className="space-y-1.5">
                         <h3 className="font-serif text-base font-bold leading-snug">{prodTitle}</h3>
-                        <p className="text-xs text-[#5a4638] leading-relaxed">{prodVerdict}</p>
+                        <p className="text-xs text-[#574D46] leading-relaxed">{prodVerdict}</p>
                       </div>
 
-                      <div className="pt-2 border-t border-[#e1d5c8] space-y-1.5 text-xs">
+                      <div className="pt-2 border-t border-[#EAE1D5] space-y-1.5 text-xs">
                         <div className="flex items-center justify-between font-bold">
                           <span>
                             {isRu ? 'Цена:' : 'Ціна:'} {product.priceUah} ₴ ({product.weightGrams} г)
@@ -641,7 +592,7 @@ export default function MakerProfileView({
                             {isRu ? 'Чистота' : 'Чистота'} {product.cleanLabelScore}/100
                           </span>
                         </div>
-                        <div className="text-[11px] text-[#6e5d50]">
+                        <div className="text-[11px] text-[#574D46]">
                           {isRu ? 'Подсластитель:' : 'Підсолоджувач:'} {prodSweetener}
                         </div>
                       </div>
@@ -654,16 +605,16 @@ export default function MakerProfileView({
         )}
 
         {/* Factual Workshop Overview & Ordering Conditions */}
-        <section className="rounded-3xl border border-[#e1d5c8] bg-[#fefbf7] p-6 sm:p-7 space-y-4">
+        <section className="rounded-3xl border border-[#EAE1D5] bg-[#FFFFFF] p-6 sm:p-7 space-y-4">
           <h2 className="font-serif text-xl sm:text-2xl font-bold">
             {isRu
               ? `О мастерской «${dispName}» и условиях заказа`
               : `Про майстерню «${dispName}» та умови замовлення`}
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm leading-relaxed text-[#5a4638]">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm leading-relaxed text-[#574D46]">
             <div className="space-y-2">
               <p>
-                <strong className="text-[#302016]">
+                <strong className="text-[#1E120D]">
                   {isRu ? 'Опыт и локация:' : 'Досвід і локація:'}
                 </strong>{' '}
                 {isRu ? 'производство работает с' : 'виробництво працює з'} {maker.foundedYear}{' '}
@@ -674,7 +625,7 @@ export default function MakerProfileView({
                   : `Середня оцінка покупців у каталозі — ★ ${maker.rating} (${maker.reviewsCount} відгуків).`}
               </p>
               <p>
-                <strong className="text-[#302016]">
+                <strong className="text-[#1E120D]">
                   {isRu ? 'Направления ассортимента:' : 'Напрями асортименту:'}
                 </strong>{' '}
                 {categoryLabels}. {isRu ? 'Специализация:' : 'Спеціалізація:'} {dispSpec}.
@@ -682,13 +633,13 @@ export default function MakerProfileView({
             </div>
             <div className="space-y-2">
               <p>
-                <strong className="text-[#302016]">
+                <strong className="text-[#1E120D]">
                   {isRu ? 'Сырье и состав:' : 'Сировина та склад:'}
                 </strong>{' '}
                 {originsText}.
               </p>
               <p>
-                <strong className="text-[#302016]">
+                <strong className="text-[#1E120D]">
                   {isRu ? 'Доставка и оплата:' : 'Доставка й оплата:'}
                 </strong>{' '}
                 {dispShip}.{' '}
@@ -710,13 +661,13 @@ export default function MakerProfileView({
               <details
                 key={idx}
                 open={idx === 0}
-                className="group rounded-2xl border border-[#e1d5c8] bg-[#fefbf7] transition"
+                className="group rounded-2xl border border-[#EAE1D5] bg-[#FFFFFF] transition"
               >
-                <summary className="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[#302016] [&::-webkit-details-marker]:hidden">
+                <summary className="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-4 font-bold text-xs sm:text-sm text-[#1E120D] [&::-webkit-details-marker]:hidden">
                   <span>{faq.q}</span>
-                  <span className="text-[#b06a1e] font-bold shrink-0">+</span>
+                  <span className="text-[#B87A28] font-bold shrink-0">+</span>
                 </summary>
-                <div className="px-5 pb-4 text-xs sm:text-sm text-[#5a4638] leading-relaxed border-t border-[#e1d5c8]/60 pt-3">
+                <div className="px-5 pb-4 text-xs sm:text-sm text-[#574D46] leading-relaxed border-t border-[#EAE1D5]/60 pt-3">
                   {faq.a}
                 </div>
               </details>
@@ -741,19 +692,19 @@ export default function MakerProfileView({
                 <Link
                   key={other.id}
                   href={`${prefix}/maysternya/${other.slug}`}
-                  className="group rounded-2xl border border-[#e1d5c8] bg-[#fefbf7] hover:border-[#b06a1e] hover:shadow-md transition p-4 space-y-2.5 flex flex-col justify-between"
+                  className="group rounded-2xl border border-[#EAE1D5] bg-[#FFFFFF] hover:border-[#B87A28] hover:shadow-md transition p-4 space-y-2.5 flex flex-col justify-between"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2 text-xs">
-                      <span className="font-bold text-[#4a382e] truncate">📍 {otherCity}</span>
-                      <span className="font-extrabold text-[#8c4f12] shrink-0">★ {other.rating}</span>
+                      <span className="font-bold text-[#574D46] truncate">📍 {otherCity}</span>
+                      <span className="font-extrabold text-[#8C5A16] shrink-0">★ {other.rating}</span>
                     </div>
-                    <h3 className="font-serif text-sm font-bold leading-snug group-hover:text-[#b06a1e] transition line-clamp-2">
+                    <h3 className="font-serif text-sm font-bold leading-snug group-hover:text-[#B87A28] transition line-clamp-2">
                       {otherName}
                     </h3>
-                    <p className="text-xs text-[#5a4638] line-clamp-2">{otherSpec}</p>
+                    <p className="text-xs text-[#574D46] line-clamp-2">{otherSpec}</p>
                     {otherPrice.min && (
-                      <div className="inline-flex items-center rounded-full bg-[#e39851]/15 border border-[#e39851]/35 px-2.5 py-0.5 text-[11px] font-extrabold text-[#8c4f12]">
+                      <div className="inline-flex items-center rounded-full bg-[#D9A24A]/15 border border-[#D9A24A]/35 px-2.5 py-0.5 text-[11px] font-extrabold text-[#8C5A16]">
                         {otherPrice.max && otherPrice.max > otherPrice.min
                           ? `${otherPrice.min}–${otherPrice.max} грн`
                           : isRu
@@ -762,7 +713,7 @@ export default function MakerProfileView({
                       </div>
                     )}
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#b06a1e] pt-1">
+                  <span className="inline-flex items-center gap-1 text-[11px] font-bold text-[#B87A28] pt-1">
                     <span>{isRu ? 'Открыть профиль' : 'Переглянути профіль'}</span>
                     <ArrowUpRight className="w-3 h-3" />
                   </span>
@@ -789,14 +740,14 @@ export default function MakerProfileView({
 
       <BackToTopButton lang={lang} />
 
-      <footer className="mt-8 border-t border-[#e1d5c8] bg-[#f1e6da] py-6 px-4 text-center text-xs text-[#4a382e] space-y-1.5">
-        <div className="font-bold text-[#302016]">
+      <footer className="mt-8 border-t border-[#EAE1D5] bg-[#FDF3E3] py-6 px-4 text-center text-xs text-[#574D46] space-y-1.5">
+        <div className="font-bold text-[#1E120D]">
           {isRu
             ? 'CrafoHab Украина (crafohab.com.ua) — Шоколад • Авторские торты • Крафтовый зефир'
             : 'CrafoHab Україна (crafohab.com.ua) — Шоколад • Авторські торти • Крафтовий зефір'}
         </div>
-        <div className="text-[11px] text-[#7a6858]">
-          <Link href="/privacy" className="underline hover:text-[#b06a1e]">
+        <div className="text-[11px] text-[#574D46]">
+          <Link href={`${prefix}/privacy`} className="underline hover:text-[#B87A28]">
             {isRu
               ? `Политика конфиденциальности и контакты (${SITE_EMAIL})`
               : 'Політика конфіденційності та контакти'}

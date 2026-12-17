@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { CATEGORIES, CategorySlug, MAKERS } from '@/data/chocolateData';
 import { CITY_SECTION_COMBOS } from '@/data/cityCategorySeo';
 import { MAKERS_RU } from '@/data/makersRu';
+import { CATEGORIES_RU, NICHE_TRENDS_RU } from '@/data/katalogRu';
 import {
   buildGeoRelatedLinks,
   computeLandingStats,
@@ -492,20 +493,25 @@ export function buildGiftLandingPageData(slug: string, lang: 'uk' | 'ru'): Resol
   };
 }
 
-export function buildKatalogMetadata(slug: string): Metadata {
-  const url = `${SITE_URL}/katalog/${slug}`;
+export function buildKatalogMetadata(slug: string, lang: 'uk' | 'ru' = 'uk'): Metadata {
+  const path = lang === 'ru' ? `/ru/katalog/${slug}` : `/katalog/${slug}`;
+  const url = `${SITE_URL}${path}`;
+  const languages = buildHreflangAlternates(`/katalog/${slug}`);
   const cat = CATEGORIES.find((c) => c.slug === slug && c.slug !== 'all');
   if (cat) {
+    const ru = CATEGORIES_RU[cat.slug];
+    const title = lang === 'ru' && ru ? ru.seoH1Ru : cat.seoH1;
+    const description = lang === 'ru' && ru ? ru.seoDescriptionRu : cat.seoDescription;
     return {
-      title: cat.seoH1,
-      description: cat.seoDescription,
-      alternates: { canonical: url },
+      title,
+      description,
+      alternates: { canonical: url, languages },
       openGraph: {
-        title: cat.seoH1,
-        description: cat.seoDescription,
+        title,
+        description,
         url,
         siteName: SITE_NAME,
-        locale: 'uk_UA',
+        locale: lang === 'ru' ? 'ru_UA' : 'uk_UA',
         type: 'website',
       },
     };
@@ -513,16 +519,19 @@ export function buildKatalogMetadata(slug: string): Metadata {
 
   const trend = findNicheTrendLanding(slug);
   if (trend) {
+    const ru = NICHE_TRENDS_RU[trend.slug];
+    const title = lang === 'ru' && ru ? ru.titleRu : trend.titleUk;
+    const description = lang === 'ru' && ru ? ru.metaDescRu : trend.metaDescUk;
     return {
-      title: trend.titleUk,
-      description: trend.metaDescUk,
-      alternates: { canonical: url },
+      title,
+      description,
+      alternates: { canonical: url, languages },
       openGraph: {
-        title: trend.titleUk,
-        description: trend.metaDescUk,
+        title,
+        description,
         url,
         siteName: SITE_NAME,
-        locale: 'uk_UA',
+        locale: lang === 'ru' ? 'ru_UA' : 'uk_UA',
         type: 'website',
       },
     };
@@ -531,11 +540,15 @@ export function buildKatalogMetadata(slug: string): Metadata {
   return {};
 }
 
-export function buildKatalogPageData(slug: string): ResolvedSeoPageData | null {
-  const url = `${SITE_URL}/katalog/${slug}`;
+export function buildKatalogPageData(
+  slug: string,
+  lang: 'uk' | 'ru' = 'uk'
+): ResolvedSeoPageData | null {
+  const url = `${SITE_URL}${lang === 'ru' ? '/ru' : ''}/katalog/${slug}`;
   const cat = CATEGORIES.find((c) => c.slug === slug && c.slug !== 'all');
 
   if (cat) {
+    const ru = CATEGORIES_RU[cat.slug];
     const section =
       cat.slug === 'avtorski-torty-ta-deserty'
         ? 'cakes'
@@ -550,34 +563,55 @@ export function buildKatalogPageData(slug: string): ResolvedSeoPageData | null {
       titleRu: 'Специализированные подборки и тренды:',
       items: NICHE_TREND_LANDINGS.slice(0, 6).map((t) => ({
         labelUk: t.crumbUk,
-        labelRu: t.crumbUk,
+        labelRu: NICHE_TRENDS_RU[t.slug]?.crumbRu || t.crumbUk,
         hrefUk: `/katalog/${t.slug}`,
+        hrefRu: `/ru/katalog/${t.slug}`,
       })),
     };
 
     return {
       schemas: [
         generateBreadcrumbSchema([
-          { name: 'Крафтові солодощі України', url: SITE_URL },
-          { name: secMeta.labelUk, url: `${SITE_URL}${secMeta.hrefUk}` },
-          { name: cat.shortTitle, url },
+          {
+            name: lang === 'ru' ? 'Крафтовые сладости Украины' : 'Крафтові солодощі України',
+            url: lang === 'ru' ? `${SITE_URL}/ru` : SITE_URL,
+          },
+          {
+            name: lang === 'ru' ? secMeta.labelRu : secMeta.labelUk,
+            url: `${SITE_URL}${lang === 'ru' ? secMeta.hrefRu : secMeta.hrefUk}`,
+          },
+          { name: lang === 'ru' && ru ? ru.shortTitleRu : cat.shortTitle, url },
         ]),
       ],
       initialSection: section,
       initialCategory: cat.slug as CategorySlug,
       initialCity: 'all',
-      initialLang: 'uk',
+      initialLang: lang,
       seoOverride: {
         h1Uk: cat.seoH1,
+        h1Ru: ru?.seoH1Ru,
         leadUk: cat.seoDescription,
+        leadRu: ru?.seoDescriptionRu,
         articleTitleUk: cat.titleUk,
+        articleTitleRu: ru?.titleRu,
         articleUk: cat.expertGuide,
+        articleRu: ru?.expertGuideRu,
         statsBanner: formatSeoStatsBanner(stats),
         relatedLinks: [trendCrossLinks],
         breadcrumbs: [
-          { labelUk: 'Крафтові солодощі України', hrefUk: '/' },
-          { labelUk: secMeta.labelUk, hrefUk: secMeta.hrefUk },
-          { labelUk: cat.shortTitle },
+          {
+            labelUk: 'Крафтові солодощі України',
+            labelRu: 'Крафтовые сладости Украины',
+            hrefUk: '/',
+            hrefRu: '/ru',
+          },
+          {
+            labelUk: secMeta.labelUk,
+            labelRu: secMeta.labelRu,
+            hrefUk: secMeta.hrefUk,
+            hrefRu: secMeta.hrefRu,
+          },
+          { labelUk: cat.shortTitle, labelRu: ru?.shortTitleRu },
         ],
       },
     };
@@ -586,6 +620,7 @@ export function buildKatalogPageData(slug: string): ResolvedSeoPageData | null {
   const trend = findNicheTrendLanding(slug);
   if (!trend) return null;
 
+  const ru = NICHE_TRENDS_RU[trend.slug];
   const secMeta = getSectionMeta(trend.section);
   const stats = computeLandingStats(trend.categorySlug);
 
@@ -596,8 +631,9 @@ export function buildKatalogPageData(slug: string): ResolvedSeoPageData | null {
       .slice(0, 7)
       .map((t) => ({
         labelUk: t.crumbUk,
-        labelRu: t.crumbUk,
+        labelRu: NICHE_TRENDS_RU[t.slug]?.crumbRu || t.crumbUk,
         hrefUk: `/katalog/${t.slug}`,
+        hrefRu: `/ru/katalog/${t.slug}`,
       })),
   };
 
@@ -615,35 +651,56 @@ export function buildKatalogPageData(slug: string): ResolvedSeoPageData | null {
   return {
     schemas: [
       generateCityCategoryItemListSchema(
-        trend.h1Uk,
-        'Україна',
+        lang === 'ru' && ru ? ru.h1Ru : trend.h1Uk,
+        lang === 'ru' ? 'Украина' : 'Україна',
         stats.matchingMakers.slice(0, 10),
-        'uk'
+        lang
       ),
-      generateFaqSchema(trend.faqUk),
+      generateFaqSchema(lang === 'ru' && ru ? ru.faqRu : trend.faqUk),
       generateBreadcrumbSchema([
-        { name: 'Крафтові солодощі України', url: SITE_URL },
-        { name: secMeta.labelUk, url: `${SITE_URL}${secMeta.hrefUk}` },
-        { name: trend.crumbUk, url },
+        {
+          name: lang === 'ru' ? 'Крафтовые сладости Украины' : 'Крафтові солодощі України',
+          url: lang === 'ru' ? `${SITE_URL}/ru` : SITE_URL,
+        },
+        {
+          name: lang === 'ru' ? secMeta.labelRu : secMeta.labelUk,
+          url: `${SITE_URL}${lang === 'ru' ? secMeta.hrefRu : secMeta.hrefUk}`,
+        },
+        { name: lang === 'ru' && ru ? ru.crumbRu : trend.crumbUk, url },
       ]),
     ],
     initialSection: trend.section,
     initialCategory: trend.categorySlug,
     initialCity: 'all',
     initialVariantId: trend.variantId,
-    initialLang: 'uk',
+    initialLang: lang,
     seoOverride: {
       h1Uk: trend.h1Uk,
+      h1Ru: ru?.h1Ru,
       leadUk: trend.leadUk,
+      leadRu: ru?.leadRu,
       articleTitleUk: trend.articleTitleUk,
+      articleTitleRu: ru?.articleTitleRu,
       articleUk: trend.articleUk,
+      articleRu: ru?.articleRu,
       faqUk: trend.faqUk,
+      faqRu: ru?.faqRu,
       statsBanner: formatSeoStatsBanner(stats),
       relatedLinks: [siblingTrends, giftSuggestions],
       breadcrumbs: [
-        { labelUk: 'Крафтові солодощі України', hrefUk: '/' },
-        { labelUk: secMeta.labelUk, hrefUk: secMeta.hrefUk },
-        { labelUk: trend.crumbUk },
+        {
+          labelUk: 'Крафтові солодощі України',
+          labelRu: 'Крафтовые сладости Украины',
+          hrefUk: '/',
+          hrefRu: '/ru',
+        },
+        {
+          labelUk: secMeta.labelUk,
+          labelRu: secMeta.labelRu,
+          hrefUk: secMeta.hrefUk,
+          hrefRu: secMeta.hrefRu,
+        },
+        { labelUk: trend.crumbUk, labelRu: ru?.crumbRu },
       ],
     },
   };

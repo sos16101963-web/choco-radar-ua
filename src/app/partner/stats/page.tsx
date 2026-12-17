@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
+import SubpageHeader from '@/components/SubpageHeader';
 import { MAKERS, CraftMaker } from '@/data/chocolateData';
 import { getMakerStats, appendUtm, getStoredClicks } from '@/utils/analytics';
 import {
@@ -130,30 +131,30 @@ export default function PartnerStatsDashboard() {
   // If not logged in, show secure login form
   if (!isAuthenticated) {
     return (
-      <div className="min-h-screen bg-[#1a120e] text-[#eee7dd] flex items-center justify-center p-4">
-        <div className="max-w-md w-full bg-[#261b16] border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+      <div className="min-h-screen bg-[#140D0A] text-[#FDF8F1] flex items-center justify-center p-4">
+        <div className="max-w-md w-full bg-[#1D1511] border border-white/15 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
           <div className="text-center space-y-2">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#e39851] to-[#b06a1e] text-[#26140b] flex items-center justify-center mx-auto shadow-lg">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#D9A24A] to-[#B87A28] text-[#1E120D] flex items-center justify-center mx-auto shadow-lg">
               <Lock className="w-7 h-7" />
             </div>
-            <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest text-[#f0a556]">
+            <span className="inline-block text-[11px] font-extrabold uppercase tracking-widest text-[#E6BE7A]">
               Закритий доступ • CrafoHab Analytics
             </span>
             <h1 className="font-serif text-2xl font-bold text-white">
               Кабінет аналітики переходів
             </h1>
-            <p className="text-xs text-[#c2b6a9] leading-relaxed">
+            <p className="text-xs text-[#C5B9AE] leading-relaxed">
               Введіть персональний PIN-код виробника або пароль адміністратора хабу для перегляду статистики переходів покупців.
             </p>
           </div>
 
           <form onSubmit={handleLogin} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-[#f0a556] mb-1.5">
+              <label className="block text-xs font-bold text-[#E6BE7A] mb-1.5">
                 PIN-код або код майстерні
               </label>
               <div className="relative">
-                <KeyRound className="w-4 h-4 text-[#d4c9be] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <KeyRound className="w-4 h-4 text-[#C5B9AE] absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
                   type="password"
                   value={pinInput}
@@ -161,7 +162,7 @@ export default function PartnerStatsDashboard() {
                   placeholder="Введіть код..."
                   required
                   autoFocus
-                  className="w-full bg-[#1a120e] border border-white/20 focus:border-[#e39851] rounded-2xl pl-10 pr-4 py-3 text-sm text-white outline-none transition"
+                  className="w-full bg-[#140D0A] border border-white/20 focus:border-[#D9A24A] rounded-2xl pl-10 pr-4 py-3 text-sm text-white outline-none transition"
                 />
               </div>
               {errorMsg && (
@@ -173,27 +174,27 @@ export default function PartnerStatsDashboard() {
 
             <button
               type="submit"
-              className="w-full bg-gradient-to-r from-[#e39851] to-[#b06a1e] hover:brightness-110 text-[#26140b] font-extrabold py-3.5 rounded-2xl transition shadow-md text-sm flex items-center justify-center gap-2"
+              className="w-full bg-[#B87A28] hover:brightness-110 text-[#1E120D] font-extrabold py-3.5 rounded-2xl transition shadow-md text-sm flex items-center justify-center gap-2"
             >
               <ShieldCheck className="w-4 h-4" />
               <span>Увійти в кабінет</span>
             </button>
           </form>
 
-          <div className="pt-2 border-t border-white/10 text-center text-xs text-[#d4c9be] space-y-1">
+          <div className="pt-2 border-t border-white/10 text-center text-xs text-[#C5B9AE] space-y-1">
             <p>
               Не маєте коду? Напишіть у{' '}
               <a
                 href="https://t.me/crafohab_ua"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[#f0a556] underline"
+                className="text-[#E6BE7A] underline"
               >
                 Telegram @crafohab_ua
               </a>
             </p>
             <div className="pt-2">
-              <Link href="/" className="inline-flex items-center gap-1 text-xs text-[#f0a556] hover:underline">
+              <Link href="/" className="inline-flex items-center gap-1 text-xs text-[#E6BE7A] hover:underline">
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>Повернутися на головну</span>
               </Link>
@@ -206,53 +207,9 @@ export default function PartnerStatsDashboard() {
 
   // Authenticated Dashboard
   return (
-    <div className="min-h-screen bg-[#1a120e] text-[#eee7dd] pb-16">
+    <div className="min-h-screen bg-[#140D0A] text-[#FDF8F1] pb-16">
       {/* Top Bar */}
-      <header className="sticky top-0 z-30 bg-[#261b16]/95 border-b border-white/15 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#7a4a2b] to-[#3a2113] text-white flex items-center justify-center font-bold text-base shadow"
-            >
-              🍫
-            </Link>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-serif font-bold text-white text-base sm:text-lg">
-                  CrafoHab <span className="text-[#f0a556]">Analytics</span>
-                </span>
-                <span className="rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-extrabold px-2 py-0.5">
-                  Закритий доступ
-                </span>
-              </div>
-              <span className="text-[10px] text-[#d4c9be]">
-                {selectedMakerId === 'all'
-                  ? 'Адміністративна панель усього хабу'
-                  : `Персональний кабінет: ${activeMakerItem?.maker.name || ''}`}
-              </span>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2">
-            {selectedMakerId !== 'all' && (
-              <button
-                onClick={() => setSelectedMakerId('all')}
-                className="hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white/10 hover:bg-white/15 px-3 py-1.5 text-xs font-bold text-white transition"
-              >
-                <span>Усі майстерні</span>
-              </button>
-            )}
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#f0a556] text-[#26140b] font-bold px-3.5 py-1.5 text-xs hover:brightness-110 transition shadow-sm"
-            >
-              <ExternalLink className="w-3.5 h-3.5" />
-              <span>На вітрину</span>
-            </Link>
-          </div>
-        </div>
-      </header>
+      <SubpageHeader lang="uk" activeNav="none" maxWidthClass="max-w-6xl" />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
         {/* If All makers view is selected, show aggregate metrics cards */}
@@ -260,31 +217,31 @@ export default function PartnerStatsDashboard() {
           <>
             {/* Grand Header & Hub Overview */}
             <div className="space-y-2">
-              <span className="text-xs font-extrabold uppercase tracking-widest text-[#f0a556]">
+              <span className="text-xs font-extrabold uppercase tracking-widest text-[#E6BE7A]">
                 📊 Загальна статистика платформи
               </span>
               <h1 className="font-serif text-2xl sm:text-3xl font-bold text-white">
                 Переходи покупців з хабу до крафтових виробників
               </h1>
-              <p className="text-xs sm:text-sm text-[#c2b6a9] max-w-3xl">
+              <p className="text-xs sm:text-sm text-[#C5B9AE] max-w-3xl">
                 Фіксація реальних кліків покупців за прямими кнопками «Перейти на сайт», «Instagram», «Телефон» та відкриття карток. Дані захищені та не відображаються звичайним користувачам.
               </p>
             </div>
 
             {/* Metric KPI Widgets */}
             <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-              <div className="bg-[#261b16] border border-white/15 rounded-3xl p-5 space-y-2 shadow-sm">
-                <div className="flex items-center justify-between text-[#f0a556]">
+              <div className="bg-[#1D1511] border border-white/15 rounded-3xl p-5 space-y-2 shadow-sm">
+                <div className="flex items-center justify-between text-[#E6BE7A]">
                   <span className="text-xs font-bold uppercase tracking-wider">Всього лідів</span>
                   <MousePointerClick className="w-5 h-5" />
                 </div>
                 <div className="text-3xl font-serif font-extrabold text-white">
                   {totalAggregates.totalLeads.toLocaleString('uk-UA')}
                 </div>
-                <p className="text-[11px] text-[#d4c9be]">Прямих переходів до покупки</p>
+                <p className="text-[11px] text-[#C5B9AE]">Прямих переходів до покупки</p>
               </div>
 
-              <div className="bg-[#261b16] border border-white/15 rounded-3xl p-5 space-y-2 shadow-sm">
+              <div className="bg-[#1D1511] border border-white/15 rounded-3xl p-5 space-y-2 shadow-sm">
                 <div className="flex items-center justify-between text-emerald-400">
                   <span className="text-xs font-bold uppercase tracking-wider">На сайти / меню</span>
                   <ArrowUpRight className="w-5 h-5" />
@@ -292,10 +249,10 @@ export default function PartnerStatsDashboard() {
                 <div className="text-3xl font-serif font-extrabold text-white">
                   {totalAggregates.totalWeb.toLocaleString('uk-UA')}
                 </div>
-                <p className="text-[11px] text-[#d4c9be]">Кліків з UTM-міткою crafohab</p>
+                <p className="text-[11px] text-[#C5B9AE]">Кліків з UTM-міткою crafohab</p>
               </div>
 
-              <div className="bg-[#261b16] border border-white/15 rounded-3xl p-5 space-y-2 shadow-sm">
+              <div className="bg-[#1D1511] border border-white/15 rounded-3xl p-5 space-y-2 shadow-sm">
                 <div className="flex items-center justify-between text-pink-400">
                   <span className="text-xs font-bold uppercase tracking-wider">В Instagram</span>
                   <Instagram className="w-5 h-5" />
@@ -303,10 +260,10 @@ export default function PartnerStatsDashboard() {
                 <div className="text-3xl font-serif font-extrabold text-white">
                   {totalAggregates.totalInsta.toLocaleString('uk-UA')}
                 </div>
-                <p className="text-[11px] text-[#d4c9be]">Переходів у Direct / сторінку</p>
+                <p className="text-[11px] text-[#C5B9AE]">Переходів у Direct / сторінку</p>
               </div>
 
-              <div className="bg-[#261b16] border border-white/15 rounded-3xl p-5 space-y-2 shadow-sm">
+              <div className="bg-[#1D1511] border border-white/15 rounded-3xl p-5 space-y-2 shadow-sm">
                 <div className="flex items-center justify-between text-amber-400">
                   <span className="text-xs font-bold uppercase tracking-wider">Дзвінки / Контакти</span>
                   <Phone className="w-5 h-5" />
@@ -314,30 +271,30 @@ export default function PartnerStatsDashboard() {
                 <div className="text-3xl font-serif font-extrabold text-white">
                   {totalAggregates.totalPhone.toLocaleString('uk-UA')}
                 </div>
-                <p className="text-[11px] text-[#d4c9be]">Кліків за номерами телефонів</p>
+                <p className="text-[11px] text-[#C5B9AE]">Кліків за номерами телефонів</p>
               </div>
             </div>
 
             {/* List & Search */}
-            <div className="bg-[#261b16] border border-white/15 rounded-3xl p-5 sm:p-6 space-y-5">
+            <div className="bg-[#1D1511] border border-white/15 rounded-3xl p-5 sm:p-6 space-y-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                   <h2 className="font-serif text-lg sm:text-xl font-bold text-white">
                     Рейтинг майстерень за переходами покупців
                   </h2>
-                  <p className="text-xs text-[#d4c9be]">
+                  <p className="text-xs text-[#C5B9AE]">
                     Оберіть майстерню, щоб відкрити її персональний детальний звіт для демонстрації
                   </p>
                 </div>
 
                 <div className="relative w-full sm:w-72">
-                  <Search className="w-4 h-4 text-[#d4c9be] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                  <Search className="w-4 h-4 text-[#C5B9AE] absolute left-3.5 top-1/2 -translate-y-1/2" />
                   <input
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
                     placeholder="Пошук майстерні або міста..."
-                    className="w-full bg-[#1a120e] border border-white/20 focus:border-[#f0a556] rounded-full pl-9 pr-4 py-2 text-xs text-white outline-none transition"
+                    className="w-full bg-[#140D0A] border border-white/20 focus:border-[#E6BE7A] rounded-full pl-9 pr-4 py-2 text-xs text-white outline-none transition"
                   />
                 </div>
               </div>
@@ -346,7 +303,7 @@ export default function PartnerStatsDashboard() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left text-xs border-collapse">
                   <thead>
-                    <tr className="border-b border-white/10 text-[#d4c9be]">
+                    <tr className="border-b border-white/10 text-[#C5B9AE]">
                       <th className="py-3 px-3 font-bold uppercase tracking-wider">#</th>
                       <th className="py-3 px-3 font-bold uppercase tracking-wider">Виробник</th>
                       <th className="py-3 px-3 font-bold uppercase tracking-wider">Місто</th>
@@ -364,7 +321,7 @@ export default function PartnerStatsDashboard() {
                         onClick={() => setSelectedMakerId(maker.id)}
                         className="hover:bg-white/5 cursor-pointer transition"
                       >
-                        <td className="py-3.5 px-3 font-extrabold text-[#f0a556]">
+                        <td className="py-3.5 px-3 font-extrabold text-[#E6BE7A]">
                           #{idx + 1}
                         </td>
                         <td className="py-3.5 px-3">
@@ -376,7 +333,7 @@ export default function PartnerStatsDashboard() {
                                 className="w-8 h-8 rounded-lg object-cover shrink-0 border border-white/10"
                               />
                             ) : (
-                              <div className="w-8 h-8 rounded-lg bg-[#3a2113] flex items-center justify-center text-sm">
+                              <div className="w-8 h-8 rounded-lg bg-[#1E120D] flex items-center justify-center text-sm">
                                 🍫
                               </div>
                             )}
@@ -384,13 +341,13 @@ export default function PartnerStatsDashboard() {
                               <div className="font-bold text-white text-sm line-clamp-1">
                                 {maker.name.replace(/\s*\(.*\)/, '')}
                               </div>
-                              <div className="text-[10px] text-[#d4c9be] font-mono">
+                              <div className="text-[10px] text-[#C5B9AE] font-mono">
                                 ID: {maker.id}
                               </div>
                             </div>
                           </div>
                         </td>
-                        <td className="py-3.5 px-3 text-[#c2b6a9]">
+                        <td className="py-3.5 px-3 text-[#C5B9AE]">
                           {maker.city}
                         </td>
                         <td className="py-3.5 px-3 text-right font-medium text-emerald-400">
@@ -403,14 +360,14 @@ export default function PartnerStatsDashboard() {
                           {stats.phoneClicks}
                         </td>
                         <td className="py-3.5 px-3 text-right">
-                          <span className="inline-block rounded-full bg-[#f0a556]/15 text-[#f0a556] font-extrabold px-2.5 py-0.5 border border-[#f0a556]/30">
+                          <span className="inline-block rounded-full bg-[#E6BE7A]/15 text-[#E6BE7A] font-extrabold px-2.5 py-0.5 border border-[#E6BE7A]/30">
                             {stats.totalLeads}
                           </span>
                         </td>
                         <td className="py-3.5 px-3 text-center" onClick={(e) => e.stopPropagation()}>
                           <button
                             onClick={() => setSelectedMakerId(maker.id)}
-                            className="inline-flex items-center gap-1 rounded-full bg-white/10 hover:bg-[#f0a556] hover:text-[#26140b] text-white px-3 py-1 text-[11px] font-bold transition"
+                            className="inline-flex items-center gap-1 rounded-full bg-white/10 hover:bg-[#E6BE7A] hover:text-[#1E120D] text-white px-3 py-1 text-[11px] font-bold transition"
                           >
                             <span>Відкрити</span>
                             <ChevronRight className="w-3.5 h-3.5" />
@@ -430,14 +387,14 @@ export default function PartnerStatsDashboard() {
               {/* Back button */}
               <button
                 onClick={() => setSelectedMakerId('all')}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#f0a556] hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#E6BE7A] hover:underline"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>← Повернутися до всіх майстерень</span>
               </button>
 
               {/* Maker Spotlight Card */}
-              <div className="bg-[#261b16] border border-white/15 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
+              <div className="bg-[#1D1511] border border-white/15 rounded-3xl p-6 sm:p-8 space-y-6 shadow-xl">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/10 pb-6">
                   <div className="flex items-center gap-4">
                     {activeMakerItem.maker.imageUrl ? (
@@ -447,7 +404,7 @@ export default function PartnerStatsDashboard() {
                         className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover shrink-0 border border-white/20 shadow-md"
                       />
                     ) : (
-                      <div className="w-16 h-16 rounded-2xl bg-[#3a2113] flex items-center justify-center text-3xl">
+                      <div className="w-16 h-16 rounded-2xl bg-[#1E120D] flex items-center justify-center text-3xl">
                         🍫
                       </div>
                     )}
@@ -459,12 +416,12 @@ export default function PartnerStatsDashboard() {
                       <h2 className="font-serif text-xl sm:text-2xl font-bold text-white">
                         {activeMakerItem.maker.name}
                       </h2>
-                      <div className="flex items-center gap-2 text-xs text-[#d4c9be] mt-0.5">
+                      <div className="flex items-center gap-2 text-xs text-[#C5B9AE] mt-0.5">
                         <span>📍 {activeMakerItem.maker.city}</span>
                         <span>•</span>
                         <span>★ {activeMakerItem.maker.rating}</span>
                         <span>•</span>
-                        <span className="font-mono text-[#f0a556]">PIN: {activeMakerItem.maker.id}</span>
+                        <span className="font-mono text-[#E6BE7A]">PIN: {activeMakerItem.maker.id}</span>
                       </div>
                     </div>
                   </div>
@@ -490,7 +447,7 @@ export default function PartnerStatsDashboard() {
                       href={appendUtm(activeMakerItem.maker.websiteUrl, activeMakerItem.maker.id)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#f0a556] text-[#26140b] px-4 py-2 text-xs font-extrabold hover:brightness-110 transition shadow-sm"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#E6BE7A] text-[#1E120D] px-4 py-2 text-xs font-extrabold hover:brightness-110 transition shadow-sm"
                     >
                       <span>Перейти на сайт майстра</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
@@ -500,59 +457,59 @@ export default function PartnerStatsDashboard() {
 
                 {/* KPI Metrics */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                  <div className="bg-[#1a120e] rounded-2xl p-4 border border-white/10 space-y-1">
-                    <div className="text-[11px] font-bold text-[#d4c9be] uppercase">Всього звернень</div>
-                    <div className="text-3xl font-serif font-extrabold text-[#f0a556]">
+                  <div className="bg-[#140D0A] rounded-2xl p-4 border border-white/10 space-y-1">
+                    <div className="text-[11px] font-bold text-[#C5B9AE] uppercase">Всього звернень</div>
+                    <div className="text-3xl font-serif font-extrabold text-[#E6BE7A]">
                       {activeMakerItem.stats.totalLeads}
                     </div>
-                    <p className="text-[10px] text-[#c2b6a9]">Сума переходів та дзвінків</p>
+                    <p className="text-[10px] text-[#C5B9AE]">Сума переходів та дзвінків</p>
                   </div>
 
-                  <div className="bg-[#1a120e] rounded-2xl p-4 border border-white/10 space-y-1">
+                  <div className="bg-[#140D0A] rounded-2xl p-4 border border-white/10 space-y-1">
                     <div className="text-[11px] font-bold text-emerald-400 uppercase">На сайт / магазин</div>
                     <div className="text-3xl font-serif font-extrabold text-white">
                       {activeMakerItem.stats.websiteClicks}
                     </div>
-                    <p className="text-[10px] text-[#d4c9be]">З міткою utm_source=crafohab</p>
+                    <p className="text-[10px] text-[#C5B9AE]">З міткою utm_source=crafohab</p>
                   </div>
 
-                  <div className="bg-[#1a120e] rounded-2xl p-4 border border-white/10 space-y-1">
+                  <div className="bg-[#140D0A] rounded-2xl p-4 border border-white/10 space-y-1">
                     <div className="text-[11px] font-bold text-pink-400 uppercase">В Instagram</div>
                     <div className="text-3xl font-serif font-extrabold text-white">
                       {activeMakerItem.stats.instagramClicks}
                     </div>
-                    <p className="text-[10px] text-[#d4c9be]">Переходів у профіль / Direct</p>
+                    <p className="text-[10px] text-[#C5B9AE]">Переходів у профіль / Direct</p>
                   </div>
 
-                  <div className="bg-[#1a120e] rounded-2xl p-4 border border-white/10 space-y-1">
+                  <div className="bg-[#140D0A] rounded-2xl p-4 border border-white/10 space-y-1">
                     <div className="text-[11px] font-bold text-amber-400 uppercase">Дзвінки / Контакти</div>
                     <div className="text-3xl font-serif font-extrabold text-white">
                       {activeMakerItem.stats.phoneClicks}
                     </div>
-                    <p className="text-[10px] text-[#d4c9be]">Натискань за номером телефону</p>
+                    <p className="text-[10px] text-[#C5B9AE]">Натискань за номером телефону</p>
                   </div>
                 </div>
 
                 {/* Pitch block for negotiation with the maker */}
-                <div className="rounded-2xl p-5 bg-gradient-to-br from-[#302016] to-[#1f140e] border border-[#e39851]/40 space-y-3">
-                  <div className="flex items-center gap-2 text-[#f0a556] font-bold text-xs uppercase tracking-wider">
+                <div className="rounded-2xl p-5 bg-gradient-to-br from-[#1E120D] to-[#1f140e] border border-[#D9A24A]/40 space-y-3">
+                  <div className="flex items-center gap-2 text-[#E6BE7A] font-bold text-xs uppercase tracking-wider">
                     <Sparkles className="w-4 h-4" />
                     <span>Комерційна цінність для виробника</span>
                   </div>
                   <h3 className="font-serif text-lg font-bold text-white">
                     CrafoHab приводить платоспроможних клієнтів напряму без посередників
                   </h3>
-                  <p className="text-xs text-[#c2b6a9] leading-relaxed">
+                  <p className="text-xs text-[#C5B9AE] leading-relaxed">
                     Кожен клік з каталогу — це цільовий покупець, який уже обрав конкретний продукт (шоколадні квіти, торт на свято, бенто або набір цукерок), побачив місто та чесну ціну. Комісія хабу становить 0% на базовому рівні, клієнт купує за вашими цінами.
                   </p>
                   <div className="pt-2 flex flex-wrap gap-2 text-xs">
                     <div className="rounded-xl bg-white/5 border border-white/10 px-3 py-2 flex items-center gap-2">
                       <span className="text-emerald-400 font-bold">✓ 0%</span>
-                      <span className="text-[#eee7dd]">комісії за замовлення (на відміну від Prom/Rozetka 20-25%)</span>
+                      <span className="text-[#FDF8F1]">комісії за замовлення (на відміну від Prom/Rozetka 20-25%)</span>
                     </div>
                     <div className="rounded-xl bg-white/5 border border-white/10 px-3 py-2 flex items-center gap-2">
-                      <span className="text-[#f0a556] font-bold">✓ UTM-мітка</span>
-                      <span className="text-[#eee7dd]">для відстеження у вашій Google Analytics</span>
+                      <span className="text-[#E6BE7A] font-bold">✓ UTM-мітка</span>
+                      <span className="text-[#FDF8F1]">для відстеження у вашій Google Analytics</span>
                     </div>
                   </div>
                 </div>

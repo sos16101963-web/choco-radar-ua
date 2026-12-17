@@ -20,7 +20,7 @@ export function generateGlobalEntityGraph() {
         email: SITE_EMAIL,
         logo: {
           '@type': 'ImageObject',
-          url: `${SITE_URL}/images/crafo-collage.jpg`,
+          url: `${SITE_URL}/images/catalog/crafo-single-photo.jpg`,
         },
         description:
           'Каталог перевірених українських майстерень крафтового шоколаду, авторських тортів і зефіру ручної роботи.',
@@ -60,7 +60,7 @@ export function generateOrganizationSchema() {
     name: SITE_NAME,
     url: SITE_URL,
     email: SITE_EMAIL,
-    logo: `${SITE_URL}/images/crafo-collage.jpg`,
+    logo: `${SITE_URL}/images/catalog/crafo-single-photo.jpg`,
     description:
       'Каталог перевірених українських майстерень крафтового шоколаду, авторських тортів і зефіру ручної роботи.',
     sameAs: ['https://crafo.com.ua', 'https://instagram.com/crafo.choco'],

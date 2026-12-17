@@ -31,6 +31,7 @@ export interface CatalogMaker {
   categories: Exclude<CategorySlug, 'all'>[];
   mainCategory: Exclude<CategorySlug, 'all'>;
   rating: number;
+  reviewsCount?: number;
   description: string;
   websiteUrl: string;
   categoryUrls?: Partial<Record<Exclude<CategorySlug, 'all'>, string>>;
@@ -64,6 +65,228 @@ export interface CatalogSummary {
   popularCities: CatalogCityCount[];
 }
 
+export interface OccasionStory {
+  id: string;
+  uk: string;
+  ru: string;
+  imageUrl: string;
+  hrefUk?: string;
+}
+
+export const OCCASION_STORIES: OccasionStory[] = [
+  {
+    id: 'birthday',
+    uk: 'На день народження',
+    ru: 'На день рождения',
+    imageUrl: 'https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=240&q=80',
+    hrefUk: '/podarunky/na-den-narodzhennia',
+  },
+  {
+    id: 'love',
+    uk: 'Коханій',
+    ru: 'Любимой',
+    imageUrl: 'https://images.unsplash.com/photo-1588195538326-c5b1e9f80a1b?auto=format&fit=crop&w=240&q=80',
+    hrefUk: '/podarunky/dlia-kohanoyi',
+  },
+  {
+    id: 'mom',
+    uk: 'Подарунок мамі',
+    ru: 'Подарок маме',
+    imageUrl: 'https://images.unsplash.com/photo-1519340333755-56e9c1d04579?auto=format&fit=crop&w=240&q=80',
+    hrefUk: '/podarunky/dlia-mamy',
+  },
+  {
+    id: 'dubai',
+    uk: 'Дубайський шоколад',
+    ru: 'Дубайский шоколад',
+    imageUrl: 'https://images.unsplash.com/photo-1614088685112-0a760b71a3c8?auto=format&fit=crop&w=240&q=80',
+    hrefUk: '/katalog/dubaiskyi-shokolad',
+  },
+  {
+    id: 'bento',
+    uk: 'Бенто-торти',
+    ru: 'Бенто-торты',
+    imageUrl: 'https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=240&q=80',
+    hrefUk: '/torty/bento-torty',
+  },
+  {
+    id: 'nosugar',
+    uk: 'Без цукру',
+    ru: 'Без сахара',
+    imageUrl: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=240&q=80',
+    hrefUk: '/katalog/bez-tsukru',
+  },
+  {
+    id: 'corp',
+    uk: 'Корпоратив',
+    ru: 'Корпоратив',
+    imageUrl: 'https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=240&q=80',
+    hrefUk: '/podarunky/korporatyvni-podarunky',
+  },
+];
+
+export interface HomeShowcaseProduct {
+  id: string;
+  makerId: string;
+  section: 'chocolate' | 'cakes' | 'zefir';
+  featuredAll?: boolean;
+  tags: string[];
+  titleUk: string;
+  titleRu: string;
+  makerNameUk: string;
+  makerNameRu: string;
+  cityUk: string;
+  cityRu: string;
+  priceUah: number;
+  weightGrams: number;
+  pricePer100g: number;
+  imageUrl: string;
+  categoryHref: string;
+}
+
+export const HOME_SHOWCASE_PRODUCTS: HomeShowcaseProduct[] = [
+  {
+    id: 'p-13',
+    makerId: 'crafo-kharkiv',
+    section: 'chocolate',
+    featuredAll: true,
+    tags: ['dubai', 'love', 'corp'],
+    titleUk: 'Плитка Callebaut з фундуком і ягодами',
+    titleRu: 'Плитка Callebaut с фундуком и ягодами',
+    makerNameUk: 'Crafo',
+    makerNameRu: 'Crafo',
+    cityUk: 'Харків',
+    cityRu: 'Харьков',
+    priceUah: 110,
+    weightGrams: 100,
+    pricePer100g: 110,
+    imageUrl: 'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=640&q=80',
+    categoryHref: '/shokolad/plytky-shokoladu',
+  },
+  {
+    id: 'p-6',
+    makerId: 'cheese-sweets',
+    section: 'chocolate',
+    featuredAll: true,
+    tags: ['love', 'mom', 'corp'],
+    titleUk: 'Набір сирних трюфелів (9 шт)',
+    titleRu: 'Набор сырных трюфелей (9 шт)',
+    makerNameUk: 'Cheese Sweets',
+    makerNameRu: 'Cheese Sweets',
+    cityUk: 'Дніпро',
+    cityRu: 'Днепр',
+    priceUah: 520,
+    weightGrams: 145,
+    pricePer100g: 359,
+    imageUrl: '/images/catalog/cheese-truffles.jpg',
+    categoryHref: '/shokolad/tsukerky-ta-tryufeli',
+  },
+  {
+    id: 'p-20',
+    makerId: 'bakerstreet-kyiv',
+    section: 'cakes',
+    featuredAll: true,
+    tags: ['birthday', 'bento', 'love'],
+    titleUk: 'Бенто-торт і набір макаронів',
+    titleRu: 'Бенто-торт и набор макаронов',
+    makerNameUk: 'BAKERSTREET Bakery',
+    makerNameRu: 'BAKERSTREET Bakery',
+    cityUk: 'Київ',
+    cityRu: 'Киев',
+    priceUah: 780,
+    weightGrams: 650,
+    pricePer100g: 120,
+    imageUrl: '/images/catalog/bento-cake-berries.jpg',
+    categoryHref: '/torty/bento-torty',
+  },
+  {
+    id: 'p-17',
+    makerId: 'piolli-zefir',
+    section: 'zefir',
+    featuredAll: true,
+    tags: ['mom', 'love', 'birthday'],
+    titleUk: 'Букет із зефірних півоній і троянд',
+    titleRu: 'Букет из зефирных пионов и роз',
+    makerNameUk: 'Piolli',
+    makerNameRu: 'Piolli',
+    cityUk: 'Київ',
+    cityRu: 'Киев',
+    priceUah: 890,
+    weightGrams: 550,
+    pricePer100g: 162,
+    imageUrl: '/images/catalog/zefir-bouquet-roses.jpg',
+    categoryHref: '/zefir/zefirni-bukety',
+  },
+  {
+    id: 'p-7',
+    makerId: 'yandmi',
+    section: 'chocolate',
+    tags: ['nosugar', 'corp'],
+    titleUk: 'Горіхи в шоколаді Fino de Aroma',
+    titleRu: 'Орехи в шоколаде Fino de Aroma',
+    makerNameUk: 'YandMi',
+    makerNameRu: 'YandMi',
+    cityUk: 'Житомир',
+    cityRu: 'Житомир',
+    priceUah: 340,
+    weightGrams: 180,
+    pricePer100g: 189,
+    imageUrl: 'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=640&q=80',
+    categoryHref: '/shokolad/horikhy-ta-sukhofrukty',
+  },
+  {
+    id: 'p-1',
+    makerId: 'sisters-a',
+    section: 'chocolate',
+    tags: ['nosugar', 'dubai'],
+    titleUk: 'Моносортова плитка Tanzania 72%',
+    titleRu: 'Моносортовая плитка Tanzania 72%',
+    makerNameUk: 'Sisters A. Chocolate',
+    makerNameRu: 'Sisters A. Chocolate',
+    cityUk: 'Луцьк',
+    cityRu: 'Луцк',
+    priceUah: 245,
+    weightGrams: 75,
+    pricePer100g: 327,
+    imageUrl: 'https://images.unsplash.com/photo-1526081347589-7fa3cb41b4b2?auto=format&fit=crop&w=640&q=80',
+    categoryHref: '/shokolad/plytky-shokoladu',
+  },
+  {
+    id: 'p-19',
+    makerId: 'chebakery-kharkiv',
+    section: 'cakes',
+    tags: ['birthday', 'mom'],
+    titleUk: 'Мусовий торт «Фундук-Малина»',
+    titleRu: 'Муссовый торт «Фундук-Малина»',
+    makerNameUk: 'CheBakery',
+    makerNameRu: 'CheBakery',
+    cityUk: 'Харків',
+    cityRu: 'Харьков',
+    priceUah: 1350,
+    weightGrams: 1200,
+    pricePer100g: 112,
+    imageUrl: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=640&q=80',
+    categoryHref: '/torty',
+  },
+  {
+    id: 'p-18',
+    makerId: 'charivnyi-zefir',
+    section: 'zefir',
+    tags: ['nosugar', 'mom'],
+    titleUk: 'Ягідний зефір у шоколаді (9 шт)',
+    titleRu: 'Ягодный зефир в шоколаде (9 шт)',
+    makerNameUk: 'Чарівний Зефір',
+    makerNameRu: 'Чарівний Зефір',
+    cityUk: 'Україна',
+    cityRu: 'Украина',
+    priceUah: 460,
+    weightGrams: 360,
+    pricePer100g: 128,
+    imageUrl: '/images/catalog/zefir-box-berries.jpg',
+    categoryHref: '/zefir',
+  },
+];
+
 export const BLOG_PREVIEW_CARDS = [
   {
     slug: 'shokoladni-kvity-ta-bukety-ukraina-hyd-2027',
@@ -88,7 +311,7 @@ export const BLOG_PREVIEW_CARDS = [
     excerptRu:
       'На что смотреть в составе плитки, почему важно считать цену за 100 граммов и какие украинские мастерские делают шоколад с цельными орехами и ягодами без заменителей.',
     heroImage:
-      'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=1000&q=80',
+      'https://images.unsplash.com/photo-1511381939415-e44015466834?auto=format&fit=crop&w=1000&q=80',
   },
   {
     slug: 'dubaiskyi-shokolad-ta-korpusni-tsukerky-ukraina',
@@ -141,11 +364,11 @@ export interface SeoRelatedLinkGroup {
 }
 
 export const CITY_HUB_LINKS = [
-  { slug: 'kharkiv', cityNameUk: 'Харків', cityNameRu: 'Харьков' },
   { slug: 'kyiv', cityNameUk: 'Київ', cityNameRu: 'Киев' },
   { slug: 'lviv', cityNameUk: 'Львів', cityNameRu: 'Львов' },
-  { slug: 'dnipro', cityNameUk: 'Дніпро', cityNameRu: 'Днепр' },
   { slug: 'odesa', cityNameUk: 'Одеса', cityNameRu: 'Одесса' },
+  { slug: 'dnipro', cityNameUk: 'Дніпро', cityNameRu: 'Днепр' },
+  { slug: 'kharkiv', cityNameUk: 'Харків', cityNameRu: 'Харьков' },
   { slug: 'vinnytsia', cityNameUk: 'Вінниця', cityNameRu: 'Винница' },
   { slug: 'poltava', cityNameUk: 'Полтава', cityNameRu: 'Полтава' },
   { slug: 'zaporizhzhia', cityNameUk: 'Запоріжжя', cityNameRu: 'Запорожье' },

@@ -33,10 +33,10 @@ export default function BackToTopButton({
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label={label}
       title={label}
-      className={`fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-30 w-11 h-11 rounded-full flex items-center justify-center shadow-lg border backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 ${
+      className={`fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-30 w-10 h-10 rounded-full flex items-center justify-center shadow-crisp border backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 active:scale-95 ${
         isDark
-          ? 'bg-[#2a1b13]/90 border-[#e39851]/50 text-[#f0a556] hover:bg-[#3a251a]'
-          : 'bg-[#fefbf7]/95 border-[#d4a373] text-[#462b1f] hover:bg-[#fff8ef] hover:border-[#b06a1e]'
+          ? 'bg-[#1D1511]/95 border-[#3A2B24] text-[#E6BE7A] hover:border-[#D9A24A]'
+          : 'bg-white/95 border-[#EAE1D5] text-[#1E120D] hover:border-[#1E120D]'
       }`}
     >
       <ArrowUp className="w-4 h-4" />

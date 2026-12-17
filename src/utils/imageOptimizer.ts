@@ -9,7 +9,7 @@ export function getOptimizedImageUrl(
   width: number = 450,
   quality: number = 75
 ): string {
-  if (!url) return '/images/crafo-collage.webp';
+  if (!url) return '/images/catalog/crafo-single-photo.jpg';
 
   // 1. Local image paths (only legacy root hero/brand assets have .webp counterparts)
   if (url.startsWith('/images/')) {

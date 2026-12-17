@@ -103,7 +103,7 @@ export default function ForMakersAuditForm() {
   return (
     <form onSubmit={handleSubmit} className="space-y-3.5 text-xs sm:text-sm">
       {isUpdateMode && (
-        <div className="rounded-2xl border border-[#e39851]/50 bg-[#fff8ef] px-4 py-3 text-xs text-[#8c4f12] font-bold">
+        <div className="rounded-2xl border border-[#D9A24A]/50 bg-[#FDF3E3] px-4 py-3 text-xs text-[#8C5A16] font-bold">
           ✏️ Оновлення профілю майстерні{brandName ? ` «${brandName}»` : ''}
         </div>
       )}
@@ -119,7 +119,7 @@ export default function ForMakersAuditForm() {
       />
 
       <div>
-        <label className="block text-[11px] font-bold text-[#4a382e] mb-1">
+        <label className="block text-[11px] font-bold text-[#574D46] mb-1">
           Назва майстерні / бренду *
         </label>
         <input
@@ -128,13 +128,13 @@ export default function ForMakersAuditForm() {
           value={brandName}
           onChange={(e) => setBrandName(e.target.value)}
           placeholder="Наприклад: CheBakery або Львівський шоколатьє"
-          className="w-full bg-[#fbf6ee] border border-[#d4c3b3] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#b06a1e]"
+          className="w-full bg-[#FDF8F1] border border-[#EAE1D5] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#B87A28]"
         />
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label className="block text-[11px] font-bold text-[#4a382e] mb-1">
+          <label className="block text-[11px] font-bold text-[#574D46] mb-1">
             Місто виробництва *
           </label>
           <input
@@ -143,17 +143,17 @@ export default function ForMakersAuditForm() {
             value={city}
             onChange={(e) => setCity(e.target.value)}
             placeholder="Київ, Харків, Одеса..."
-            className="w-full bg-[#fbf6ee] border border-[#d4c3b3] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#b06a1e]"
+            className="w-full bg-[#FDF8F1] border border-[#EAE1D5] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#B87A28]"
           />
         </div>
         <div>
-          <label className="block text-[11px] font-bold text-[#4a382e] mb-1">
+          <label className="block text-[11px] font-bold text-[#574D46] mb-1">
             Основний напрямок *
           </label>
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="w-full bg-[#fbf6ee] border border-[#d4c3b3] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#b06a1e]"
+            className="w-full bg-[#FDF8F1] border border-[#EAE1D5] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#B87A28]"
           >
             <option>🍫 Крафтовий шоколад та цукерки</option>
             <option>🎂 Авторські торти та десерти</option>
@@ -164,7 +164,7 @@ export default function ForMakersAuditForm() {
       </div>
 
       <div>
-        <label className="block text-[11px] font-bold text-[#4a382e] mb-1">
+        <label className="block text-[11px] font-bold text-[#574D46] mb-1">
           Посилання на сайт або Instagram *
         </label>
         <input
@@ -173,12 +173,12 @@ export default function ForMakersAuditForm() {
           value={link}
           onChange={(e) => setLink(e.target.value)}
           placeholder="https://instagram.com/your_shop або сайт"
-          className="w-full bg-[#fbf6ee] border border-[#d4c3b3] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#b06a1e]"
+          className="w-full bg-[#FDF8F1] border border-[#EAE1D5] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#B87A28]"
         />
       </div>
 
       <div>
-        <label className="block text-[11px] font-bold text-[#4a382e] mb-1">
+        <label className="block text-[11px] font-bold text-[#574D46] mb-1">
           Телефон та месенджер для зв’язку (Telegram/Viber) *
         </label>
         <input
@@ -187,13 +187,13 @@ export default function ForMakersAuditForm() {
           value={contact}
           onChange={(e) => setContact(e.target.value)}
           placeholder="+38 (0XX) XXX-XX-XX або @username"
-          className="w-full bg-[#fbf6ee] border border-[#d4c3b3] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#b06a1e]"
+          className="w-full bg-[#FDF8F1] border border-[#EAE1D5] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#B87A28]"
         />
       </div>
 
       {isUpdateMode && (
         <div>
-          <label className="block text-[11px] font-bold text-[#4a382e] mb-1">
+          <label className="block text-[11px] font-bold text-[#574D46] mb-1">
             Що саме потрібно оновити? (ціни від–до грн, нові фото, телефон/Instagram, умови доставки)
           </label>
           <textarea
@@ -201,7 +201,7 @@ export default function ForMakersAuditForm() {
             value={updateNotes}
             onChange={(e) => setUpdateNotes(e.target.value)}
             placeholder="Наприклад: оновіть ціну на букети 650–2400 грн, додайте актуальний Instagram або нові фото..."
-            className="w-full bg-[#fbf6ee] border border-[#d4c3b3] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#b06a1e] resize-y"
+            className="w-full bg-[#FDF8F1] border border-[#EAE1D5] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#B87A28] resize-y"
           />
         </div>
       )}
@@ -224,7 +224,7 @@ export default function ForMakersAuditForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full bg-gradient-to-r from-[#b06a1e] to-[#8c4f12] text-white font-extrabold py-3.5 rounded-full shadow-md hover:brightness-110 transition text-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full bg-[#B87A28] hover:bg-[#9A631D] text-white font-extrabold py-3.5 rounded-full shadow-md hover:brightness-110 transition text-sm cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {loading
           ? 'Відправляємо заявку...'
@@ -233,9 +233,9 @@ export default function ForMakersAuditForm() {
           : '🚀 Відправити заявку на безкоштовний аудит'}
       </button>
 
-      <p className="text-[11px] text-center text-[#7a6858]">
+      <p className="text-[11px] text-center text-[#574D46]">
         Надсилаючи заявку, ви погоджуєтесь з{' '}
-        <Link href="/privacy" className="underline hover:text-[#b06a1e]">
+        <Link href="/privacy" className="underline hover:text-[#B87A28]">
           Політикою конфіденційності
         </Link>
         .

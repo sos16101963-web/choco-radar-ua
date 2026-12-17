@@ -45,6 +45,7 @@ import {
   X,
   Clock,
   SlidersHorizontal,
+  Menu,
 } from 'lucide-react';
 import { trackMakerClick, trackQuickFilterClick, appendUtm } from '@/utils/analytics';
 import { extractPhoneDigits, hasRuRoute, HOME_FAQ, SITE_URL } from '@/lib/siteConfig';
@@ -57,8 +58,10 @@ import {
   cleanDisplayName,
   getLocalizedMakerField,
   getMakerCategoryUrl,
+  HOME_SHOWCASE_PRODUCTS,
   Lang,
   localizeText,
+  OCCASION_STORIES,
   POPULAR_SEO_SHORTCUTS,
   SeoRelatedLinkGroup,
   SeoStatsBanner,
@@ -264,6 +267,9 @@ export default function ChocoRadarApp({
       if (cityParam && cityParam.trim() !== '') {
         setSelectedCity(cityParam.trim());
       }
+      if (params.get('fav') === '1') {
+        setIsFavoritesDrawerOpen(true);
+      }
       if (initialLang === 'ru') {
         try {
           localStorage.setItem('crafo_lang', 'ru');
@@ -365,6 +371,7 @@ export default function ChocoRadarApp({
   const [searchQuery, setSearchQuery] = useState('');
   const [activeQuickFilters, setActiveQuickFilters] = useState<QuickFilterKey[]>([]);
   const [showAllMakers, setShowAllMakers] = useState<boolean>(false);
+  const [visibleMakersCount, setVisibleMakersCount] = useState<number>(9);
   const [showMobileFilters, setShowMobileFilters] = useState<boolean>(!seoOverride);
 
   useEffect(() => {
@@ -399,7 +406,9 @@ export default function ChocoRadarApp({
     const citySlug = CITY_TO_SEO_SLUG[selectedCity];
     if (citySlug) {
       if (sec === 'zefir') {
-        return getLocalizedHref(`/misto/${citySlug}/zefirni-bukety`);
+        return getLocalizedHref(
+          TOP5_SECTION_CITY_SLUGS.has(citySlug) ? `/misto/${citySlug}/zefir` : `/misto/${citySlug}/zefirni-bukety`
+        );
       }
       if (sec === 'cakes') {
         return getLocalizedHref(
@@ -442,9 +451,16 @@ export default function ChocoRadarApp({
   const [recentMakers, setRecentMakers] = useState<RecentMakerEntry[]>([]);
   const [sortMode, setSortMode] = useState<'recommended' | 'rating'>('recommended');
   const [onlyFavorites, setOnlyFavorites] = useState(false);
+
+  useEffect(() => {
+    setVisibleMakersCount(9);
+  }, [activeSection, selectedVariantId, selectedCity, searchQuery, onlyFavorites, activeQuickFilters]);
   const [expandedMakerIds, setExpandedMakerIds] = useState<string[]>([]);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isFavoritesDrawerOpen, setIsFavoritesDrawerOpen] = useState(false);
+  const [showcaseTab, setShowcaseTab] = useState<'all' | 'chocolate' | 'cakes' | 'zefir'>('all');
+  const [selectedStory, setSelectedStory] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [copiedPhoneMakerId, setCopiedPhoneMakerId] = useState<string | null>(null);
 
@@ -536,6 +552,7 @@ export default function ChocoRadarApp({
 
       if (e.key === 'Escape') {
         setIsSearchOpen(false);
+        setIsMobileMenuOpen(false);
         setIsVariantDropdownOpen(false);
         setIsAssortmentDrawerOpen(false);
         setIsSommelierDrawerOpen(false);
@@ -569,11 +586,11 @@ export default function ChocoRadarApp({
 
   useEffect(() => {
     if (typeof document === 'undefined') return;
-    document.body.style.overflow = hasAnyOverlayOpen || isSearchOpen ? 'hidden' : '';
+    document.body.style.overflow = hasAnyOverlayOpen || isSearchOpen || isMobileMenuOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
     };
-  }, [hasAnyOverlayOpen, isSearchOpen]);
+  }, [hasAnyOverlayOpen, isSearchOpen, isMobileMenuOpen]);
 
   // Macro Pillar counts (computed on server in catalogSummary)
   const {
@@ -855,7 +872,7 @@ export default function ChocoRadarApp({
         .slice(0, 6);
     }
     if (selectedCity === 'all') {
-      const ids = ['crafo-kharkiv', 'chebakery-kharkiv', 'piolli-zefir'];
+      const ids = ['crafo-kharkiv', 'orikhivska-lviv', 'piolli-zefir'];
       return ids
         .map((id) => initialMakers.find((m) => m.id === id))
         .filter((m): m is CatalogMaker => !!m);
@@ -878,14 +895,14 @@ export default function ChocoRadarApp({
   const getMakerHeaderStyle = (maker: CatalogMaker) => {
     if (maker.segment === 'custom-cakes-pastry') {
       return {
-        gradient: 'linear-gradient(135deg, #c75b7a 0%, #8e2f4a 100%)',
+        gradient: 'linear-gradient(135deg, #B87A28 0%, #8C5A16 100%)',
         emoji: '🎂',
         pill: lang === 'uk' ? 'Торти та десерти' : 'Торты и десерты',
       };
     }
     if (maker.segment === 'craft-zefir-pastila') {
       return {
-        gradient: 'linear-gradient(135deg, #e0a866 0%, #b06a1e 100%)',
+        gradient: 'linear-gradient(135deg, #e0a866 0%, #B87A28 100%)',
         emoji: '🌸',
         pill: lang === 'uk' ? 'Крафтовий зефір' : 'Крафтовый зефир',
       };
@@ -905,7 +922,7 @@ export default function ChocoRadarApp({
       };
     }
     return {
-      gradient: 'linear-gradient(135deg, #7a4a2b 0%, #3a2113 100%)',
+      gradient: 'linear-gradient(135deg, #7a4a2b 0%, #1E120D 100%)',
       emoji: '🍫',
       pill: lang === 'uk' ? 'Плитка шоколаду, батончик' : 'Плитка шоколада, батончик',
     };
@@ -947,83 +964,49 @@ export default function ChocoRadarApp({
     return (
       <article
         key={maker.id}
-        className={`group relative flex flex-col overflow-hidden rounded-3xl transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${
-          isLeader
-            ? 'border-2 border-[#e39851] ring-2 ring-[#e39851]/35 shadow-xl'
-            : 'border'
-        } ${
+        className={`group relative flex flex-col h-full overflow-hidden rounded-2xl border transition-all duration-200 ${
           isDark
-            ? 'bg-[#221711]/90 backdrop-blur-md border-white/15 hover:border-[#f0a556]'
-            : 'bg-[#fefcf8]/90 backdrop-blur-md border-[#e1d5c8] hover:border-[#b06a1e] shadow-sm'
+            ? 'bg-[#1D1511] border-[#33261F] hover:border-[#D9A24A]/60'
+            : selectedCity !== 'all' && isDirectCityMatch(maker, selectedCity)
+            ? 'bg-white border-[#B87A28] ring-1 ring-[#B87A28]/25 shadow-crisp hover:shadow-crispHover'
+            : 'bg-white border-[#EAE1D5] shadow-crisp hover:shadow-crispHover hover:border-[#D9A24A]'
         }`}
       >
-        {/* Top Visual Showcase */}
+        {/* Top Visual Showcase (max 2 overlays: rating + heart) */}
         <div
-          className="relative h-60 sm:h-68 overflow-hidden cursor-pointer group/img"
-          style={{ background: headerMeta.gradient }}
+          className={`relative h-52 overflow-hidden cursor-pointer ${
+            isDark ? 'bg-[#261B15]' : 'bg-[#FDF8F1]'
+          }`}
           onClick={() => openMakerPreview(maker)}
         >
           {maker.imageUrl ? (
-            <>
-              <OptimizedImage
-                src={maker.imageUrl}
-                alt={maker.name}
-                fill
-                priority={rankIndex === 0}
-                sizes="(max-width: 768px) 100vw, 33vw"
-                fallbackWidth={500}
-                className="object-cover object-center brightness-105 contrast-105 transition-all duration-500 group-hover:scale-105"
-              />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
-              <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/70 backdrop-blur-md text-white text-xs font-bold shadow-lg border border-white/20">
-                  <Maximize2 className="w-3.5 h-3.5 text-[#f0a556]" />
-                  <span>{lang === 'uk' ? 'Роздивитися фото' : 'Рассмотреть фото'}</span>
-                </span>
-              </div>
-            </>
+            <OptimizedImage
+              src={maker.imageUrl}
+              alt={cleanDisplayName(getLocalizedMakerField(maker, 'name', lang))}
+              fill
+              priority={rankIndex === 0}
+              sizes="(max-width: 768px) 100vw, 33vw"
+              fallbackWidth={560}
+              className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+            />
           ) : (
-            <span className="absolute -right-3 -top-4 select-none text-8xl opacity-30">
+            <div className="flex h-full w-full items-center justify-center text-5xl opacity-35 select-none">
               {headerMeta.emoji}
-            </span>
+            </div>
           )}
 
-          {/* Top Left Rank & Leader Badge */}
-          <div className="absolute left-3.5 top-3.5 z-10 flex flex-wrap items-center gap-1.5 pr-20">
-            {rankIndex !== undefined && rankIndex < 3 && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#302016]/90 backdrop-blur-md text-[#f0a556] border border-[#f0a556]/40 px-2.5 py-1 text-[11px] font-extrabold shadow-md">
-                ТОП-{rankIndex + 1}
-              </span>
-            )}
-            {isLeader ? (
-              <span className="inline-flex items-center gap-1 rounded-full bg-gradient-to-r from-[#e39851] to-[#b06a1e] px-3 py-1 text-[11px] font-extrabold text-[#26140b] shadow-md">
-                <Crown className="w-3.5 h-3.5 shrink-0" />
-                <span>{lang === 'uk' ? 'Партнер платформи • Вибір редакції' : 'Партнер платформы • Выбор редакции'}</span>
-              </span>
-            ) : (
-              <span className="rounded-full bg-black/45 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-md border border-white/20">
-                {headerMeta.pill}
-              </span>
-            )}
-            <span className="rounded-full bg-[#fff8ef] px-2 py-0.5 text-[11px] font-bold text-[#302016] shadow-sm">
-              ★ {maker.rating}
-            </span>
-          </div>
+          {/* Top Left Rating Pill (crisp opaque white + gold star) */}
+          <span className="absolute left-3 top-3 z-10 inline-flex items-center gap-1 rounded-full bg-white border border-[#EAE1D5] px-2.5 py-1 text-[11px] font-bold text-[#1E120D] shadow-sm">
+            <svg className="w-3.5 h-3.5 fill-[#D9A24A]" viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+            </svg>
+            <span>{maker.rating}</span>
+            {maker.reviewsCount ? (
+              <span className="font-medium text-[#574D46]">({maker.reviewsCount})</span>
+            ) : null}
+          </span>
 
-          {/* Top Right Share & Favorite Buttons */}
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              handleShareMaker(maker);
-            }}
-            aria-label={lang === 'uk' ? 'Поділитися майстернею' : 'Поделиться мастерской'}
-            title={lang === 'uk' ? 'Поділитися майстернею' : 'Поделиться мастерской'}
-            className="absolute right-12 top-3 z-10 w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md bg-black/35 text-white/90 hover:bg-black/60 transition active:scale-95"
-          >
-            <Share2 className="w-3.5 h-3.5" />
-          </button>
-
+          {/* Top Right Favorite Button */}
           <button
             type="button"
             onClick={(e) => {
@@ -1032,31 +1015,46 @@ export default function ChocoRadarApp({
             }}
             aria-label={
               isFav
-                ? (lang === 'uk' ? 'Видалити з обраного' : 'Удалить из избранного')
-                : (lang === 'uk' ? 'Додати в обране' : 'Добавить в избранное')
+                ? lang === 'uk'
+                  ? 'Видалити з обраного'
+                  : 'Удалить из избранного'
+                : lang === 'uk'
+                ? 'Додати в обране'
+                : 'Добавить в избранное'
             }
-            className={`absolute right-3 top-3 z-10 w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md transition active:scale-95 ${
+            className={`absolute right-3 top-3 z-10 w-8 h-8 rounded-full flex items-center justify-center border shadow-sm transition active:scale-95 ${
               isFav
-                ? 'bg-[#c75b7a] text-white shadow-md'
-                : 'bg-black/35 text-white/85 hover:bg-black/55'
+                ? 'bg-white border-[#EAE1D5] text-[#B87A28]'
+                : 'bg-white border-[#EAE1D5] text-[#574D46] hover:text-[#B87A28]'
             }`}
           >
-            <Heart className={`w-4 h-4 ${isFav ? 'fill-white' : ''}`} />
+            <Heart className={`w-4 h-4 ${isFav ? 'fill-[#B87A28]' : ''}`} />
           </button>
-
-          {/* Bottom Left Verified Badge */}
-          <div className="absolute bottom-3 left-3.5 z-10 flex items-center gap-2">
-            <span className="inline-flex items-center gap-1 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-[#302016] shadow-sm">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-              <span>{lang === 'uk' ? 'Перевірений виробник' : 'Проверенный производитель'}</span>
-            </span>
-          </div>
         </div>
 
         {/* Card Body */}
-        <div className="flex flex-1 flex-col gap-3 p-4 sm:p-5">
+        <div className="flex flex-1 flex-col gap-2.5 p-5">
+          {/* Gold TOP badge + Verified Maker above title */}
+          <div className="flex items-center gap-2 text-[11px] font-semibold flex-wrap">
+            {rankIndex !== undefined && rankIndex < 3 && (
+              <span className="text-[#B87A28]">
+                ТОП-{rankIndex + 1} · {lang === 'uk' ? 'Вибір редакції' : 'Выбор редакции'}
+              </span>
+            )}
+            {rankIndex !== undefined && rankIndex < 3 && (
+              <span aria-hidden="true" className={isDark ? 'text-white/25' : 'text-[#EAE1D5]'}>
+                •
+              </span>
+            )}
+            <span className={`inline-flex items-center gap-1 ${isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'}`}>
+              <CheckCircle2 className="w-3.5 h-3.5 text-[#B87A28] shrink-0" />
+              <span>{lang === 'uk' ? 'Перевірений виробник' : 'Проверенный производитель'}</span>
+            </span>
+          </div>
+
           <div>
-            <h3 className="font-serif text-base sm:text-lg font-bold leading-snug">
+            {/* Full Workshop Name (no truncation) */}
+            <h3 className="font-serif text-lg font-semibold leading-snug">
               <Link
                 href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${maker.slug}`}
                 onClick={() =>
@@ -1070,56 +1068,68 @@ export default function ChocoRadarApp({
                     })
                   )
                 }
-                className="hover:underline hover:text-[#b06a1e] transition"
+                className="hover:text-[#B87A28] transition-colors"
               >
                 {cleanDisplayName(getLocalizedMakerField(maker, 'name', lang))}
               </Link>
             </h3>
             <p
-              className={`mt-1 flex items-center gap-1 text-xs font-medium ${
-                isDark ? 'text-[#d4c9be]' : 'text-[#4a382e]'
+              className={`mt-1 text-xs font-medium ${
+                isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'
               }`}
             >
-              <MapPin className="w-3.5 h-3.5 text-[#b06a1e] shrink-0" />
-              <span>{getLocalizedMakerField(maker, 'city', lang)}</span>
+              {getLocalizedMakerField(maker, 'city', lang)}
             </p>
           </div>
 
           <p
-            className={`line-clamp-2 text-xs sm:text-sm leading-relaxed ${
-              isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'
+            className={`line-clamp-3 text-xs sm:text-[13px] leading-relaxed ${
+              isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'
             }`}
           >
             {getLocalizedMakerField(maker, maker.description ? 'description' : 'specialty', lang)}
           </p>
 
-          {/* Price & Phone Contact Row */}
-          <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs font-bold">
+          {/* Phone & Price Range */}
+          <div className="flex items-center justify-between gap-2 pt-1 text-xs">
             {phoneNum ? (
               <a
                 href={`tel:${maker.phone.split(',')[0].replace(/[^\d+]/g, '')}`}
                 onClick={() => trackMakerClick(maker.id, 'phone', { category: effectiveCategory, city: maker.city })}
-                className={`flex items-center gap-1.5 hover:text-[#b06a1e] ${
-                  isDark ? 'text-[#eee7dd]' : 'text-[#302016]'
+                className={`font-medium truncate hover:text-[#B87A28] ${
+                  isDark ? 'text-[#FDF8F1]' : 'text-[#1E120D]'
                 }`}
               >
-                <Phone className="w-3.5 h-3.5 text-[#b06a1e] shrink-0" />
-                <span>{formatPhoneDisplay(maker.phone)}</span>
+                {formatPhoneDisplay(maker.phone)}
               </a>
             ) : (
-              <div className="flex items-center gap-1.5 text-[#b06a1e]">
-                <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                <span>{lang === 'uk' ? 'Доставка по Україні' : 'Доставка по Украине'}</span>
-              </div>
+              <span className={`font-medium truncate ${isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'}`}>
+                {lang === 'uk' ? 'Доставка по Україні' : 'Доставка по Украине'}
+              </span>
             )}
-            {maker.priceMin && (
-              <span className="inline-flex items-center rounded-full bg-[#e39851]/15 border border-[#e39851]/35 px-2.5 py-0.5 text-[11px] font-extrabold text-[#8c4f12] dark:text-[#f0a556] shrink-0">
+            {maker.priceMin ? (
+              <span
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold shrink-0 whitespace-nowrap ${
+                  isDark
+                    ? 'bg-[#2C1F15] text-[#E6BE7A]'
+                    : 'bg-[#FDF3E3] text-[#8C5A16]'
+                }`}
+              >
                 {maker.priceMax && maker.priceMax > maker.priceMin
                   ? `${maker.priceMin}–${maker.priceMax} грн`
                   : lang === 'uk'
                   ? `від ${maker.priceMin} грн`
                   : `от ${maker.priceMin} грн`}
-                {maker.priceUnit ? ` • ${getLocalizedMakerField(maker, 'priceUnit', lang)}` : ''}
+              </span>
+            ) : (
+              <span
+                className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium shrink-0 whitespace-nowrap border ${
+                  isDark
+                    ? 'border-[#332A24] bg-[#1D1612] text-[#B8ABA0]'
+                    : 'border-[#EAE1D5] bg-[#FAF6F0] text-[#6E6259]'
+                }`}
+              >
+                {lang === 'uk' ? 'Прайс на сайті' : 'Прайс на сайте'}
               </span>
             )}
           </div>
@@ -1127,13 +1137,13 @@ export default function ChocoRadarApp({
           {isExpanded && (
             <div
               className={`pt-3 mt-1 border-t space-y-2 text-xs ${
-                isDark ? 'border-white/10 text-[#eee7dd]' : 'border-[#e1d5c8] text-[#302016]'
+                isDark ? 'border-[#2E2621] text-[#FDF8F1]' : 'border-[#EAE1D5] text-[#1E120D]'
               }`}
             >
               <p className="leading-relaxed">{getLocalizedMakerField(maker, 'description', lang)}</p>
               <div
                 className={`rounded-xl p-3 space-y-1.5 ${
-                  isDark ? 'bg-[#1a120e]' : 'bg-[#f1e6da]/70'
+                  isDark ? 'bg-[#14100E]' : 'bg-[#F8F7F4]'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1148,7 +1158,7 @@ export default function ChocoRadarApp({
                             city: maker.city,
                           })
                         }
-                        className="font-bold hover:text-[#b06a1e] hover:underline"
+                        className="font-semibold hover:text-[#B87A28] hover:underline"
                       >
                         {formatPhoneDisplay(maker.phone)}
                       </a>
@@ -1160,20 +1170,20 @@ export default function ChocoRadarApp({
                     <button
                       type="button"
                       onClick={() => handleCopyPhone(maker)}
-                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-bold border transition ${
+                      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold border transition ${
                         isDark
-                          ? 'border-white/15 bg-white/5 hover:border-[#e39851] text-[#f0a556]'
-                          : 'border-[#d4c3b3] bg-white hover:border-[#b06a1e] text-[#462b1f]'
+                          ? 'border-[#3A312B] bg-[#211B17] text-[#FDF8F1]'
+                          : 'border-[#D6D3CD] bg-white text-[#1E120D] hover:border-[#1E120D]'
                       }`}
                     >
                       {copiedPhoneMakerId === maker.id ? (
                         <>
-                          <Check className="w-3 h-3 text-emerald-600" />
+                          <Check className="w-3 h-3 text-[#2F6F4E]" />
                           <span>{lang === 'uk' ? 'Скопійовано' : 'Скопировано'}</span>
                         </>
                       ) : (
                         <>
-                          <Copy className="w-3 h-3 text-[#b06a1e]" />
+                          <Copy className="w-3 h-3" />
                           <span>{lang === 'uk' ? 'Копіювати' : 'Копировать'}</span>
                         </>
                       )}
@@ -1192,14 +1202,15 @@ export default function ChocoRadarApp({
                 </div>
               </div>
 
-              {/* Secret discreet button for maker's analytics access + profile link */}
               <div className="pt-1 flex items-center justify-between gap-2 flex-wrap">
-                <Link
-                  href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${maker.slug}`}
-                  className="text-[11px] font-bold text-[#b06a1e] hover:underline inline-flex items-center gap-1"
+                <button
+                  type="button"
+                  onClick={() => handleShareMaker(maker)}
+                  className="text-[11px] font-semibold text-[#574D46] dark:text-[#A89F96] hover:text-[#1E120D] inline-flex items-center gap-1"
                 >
-                  <span>{lang === 'uk' ? 'Повний профіль майстерні →' : 'Полный профиль мастерской →'}</span>
-                </Link>
+                  <Share2 className="w-3 h-3" />
+                  <span>{lang === 'uk' ? 'Поділитися' : 'Поделиться'}</span>
+                </button>
                 <button
                   type="button"
                   onClick={(e) => {
@@ -1208,8 +1219,7 @@ export default function ChocoRadarApp({
                     setIsMakerStatsModalOpen(true);
                   }}
                   aria-label={lang === 'uk' ? 'Статистика майстерні' : 'Статистика мастерской'}
-                  className="text-[11px] text-[#4a382e] dark:text-[#d4c9be] hover:text-[#b06a1e] flex items-center gap-1 opacity-80 hover:opacity-100 transition"
-                  title="Статистика переходів для виробника"
+                  className="text-[11px] text-[#574D46] dark:text-[#A89F96] hover:text-[#B87A28] flex items-center gap-1 transition"
                 >
                   <BarChart2 className="w-3 h-3" />
                   <span>{lang === 'uk' ? 'Статистика майстерні' : 'Статистика мастерской'}</span>
@@ -1218,9 +1228,30 @@ export default function ChocoRadarApp({
             </div>
           )}
 
-          {/* Direct Action Buttons: Primary Site/Catalog */}
-          <div className="mt-auto flex flex-col gap-2 pt-2 min-w-0">
+          {/* Direct Action Buttons: Honest split (Internal Profile vs External Site) */}
+          <div className="mt-auto flex flex-col gap-2 pt-2.5 border-t border-[#EAE1D5] dark:border-[#2E2621] min-w-0">
             <div className="flex items-center gap-2 min-w-0">
+              <Link
+                href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${maker.slug}`}
+                onClick={() =>
+                  setRecentMakers(
+                    recordRecentMaker({
+                      id: maker.id,
+                      slug: maker.slug,
+                      name: maker.name,
+                      city: maker.city,
+                      imageUrl: maker.imageUrl,
+                    })
+                  )
+                }
+                className="flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-full btn-primary-2027 px-3.5 py-2.5 text-xs sm:text-[13px] font-semibold transition whitespace-nowrap"
+              >
+                <span className="truncate">
+                  {lang === 'uk' ? 'Профіль та ціни' : 'Профиль и цены'}
+                </span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
+              </Link>
+
               <a
                 href={appendUtm(directDestinationUrl, maker.id)}
                 onClick={() => {
@@ -1229,97 +1260,104 @@ export default function ChocoRadarApp({
                 }}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs sm:text-sm font-extrabold transition ${
-                  isLeader
-                    ? 'btn-amber-2027 font-black'
-                    : 'btn-primary-2027'
+                className={`inline-flex items-center gap-1 rounded-full px-3 py-2.5 text-xs font-semibold border transition shrink-0 whitespace-nowrap ${
+                  isDark ? 'dark-btn-glass-pill' : 'btn-glass-pill'
                 }`}
+                title={lang === 'uk' ? 'На сайт майстерні' : 'На сайт мастерской'}
               >
-                <span className="truncate">
+                <span>
                   {cleanDomain.includes('instagram.com')
                     ? 'Instagram'
                     : lang === 'uk'
-                    ? 'Перейти у каталог'
-                    : 'Перейти в каталог'}
+                    ? 'На сайт'
+                    : 'На сайт'}
                 </span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" />
+                <ArrowUpRight className="w-3.5 h-3.5 shrink-0" />
               </a>
 
               <button
+                type="button"
                 onClick={() => toggleMakerExpand(maker.id)}
                 aria-label={
                   isExpanded
-                    ? (lang === 'uk' ? 'Згорнути детальну інформацію' : 'Свернуть подробную информацию')
-                    : (lang === 'uk' ? 'Розгорнути детальну інформацію' : 'Развернуть подробную информацию')
+                    ? lang === 'uk'
+                      ? 'Згорнути детальну інформацію'
+                      : 'Свернуть подробную информацию'
+                    : lang === 'uk'
+                    ? 'Розгорнути детальну інформацію'
+                    : 'Развернуть подробную информацию'
                 }
-                className={`inline-flex items-center gap-1 rounded-full px-3 py-2.5 text-xs font-bold border transition shrink-0 ${
-                  isDark
-                    ? 'border-white/15 text-[#f0a556] hover:bg-white/10'
-                    : 'border-[#d4c3b3] text-[#462b1f] hover:bg-[#f1e6da]'
+                className={`w-9 h-9 rounded-full inline-flex items-center justify-center border transition shrink-0 ${
+                  isDark ? 'dark-btn-glass-pill' : 'btn-glass-pill'
                 }`}
               >
-                <span>
-                  {isExpanded
-                    ? lang === 'uk'
-                      ? 'Згорнути'
-                      : 'Свернуть'
-                    : lang === 'uk'
-                    ? 'Інфо'
-                    : 'Инфо'}
-                </span>
                 {isExpanded ? (
-                  <ChevronUp className="w-3.5 h-3.5" />
+                  <ChevronUp className="w-4 h-4" />
                 ) : (
-                  <ChevronDown className="w-3.5 h-3.5" />
+                  <ChevronDown className="w-4 h-4" />
                 )}
               </button>
             </div>
 
-            {/* Quick Order: Viber, Telegram & Instagram (WhatsApp Removed) */}
-            {((phoneNum && !maker.phone.startsWith('Замовлення')) || extraInstaUrl) && (
-              <div className="flex items-center gap-2 pt-0.5 text-xs text-[#6e5d50] dark:text-[#b8a99c]">
-                <span className="text-[11px] font-medium shrink-0">
-                  {lang === 'uk' ? 'Швидке замовлення:' : 'Быстрый заказ:'}
+            {/* Lively Branded Messenger Pills (crisp white + authentic colored SVG icons) */}
+            <div className="mt-1 pt-2.5 border-t border-[#EAE1D5] dark:border-[#33261F] flex items-center gap-1.5 min-h-[30px] text-[11px] font-semibold overflow-x-auto no-scrollbar whitespace-nowrap">
+              {phoneNum && !maker.phone.startsWith('Замовлення') ? (
+                <>
+                  <a
+                    href={`viber://chat?number=%2B${phoneNum}`}
+                    onClick={() => trackMakerClick(maker.id, 'viber', { category: effectiveCategory, city: maker.city })}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 border transition ${
+                      isDark
+                        ? 'bg-[#211712] border-[#3A2B24] text-[#FDF8F1] hover:border-[#7360F2]'
+                        : 'bg-white border-[#EAE1D5] text-[#1E120D] hover:border-[#7360F2]'
+                    }`}
+                  >
+                    <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#7360F2" aria-hidden="true">
+                      <path d="M11.4 0C5.5 0 .7 4.4.7 10.1c0 3 1.3 5.7 3.5 7.6v4.6l4.3-2.4c.9.3 1.9.4 2.9.4 5.9 0 10.7-4.4 10.7-10.1C22.1 4.4 17.3 0 11.4 0zm5.3 14.3c-.2.7-1.2 1.3-1.7 1.4-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.4.2.5.7 1.8.8 1.9.1.1.1.3 0 .5-.1.2-.2.3-.3.4-.1.1-.3.3-.4.4-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 1.7.8 2 1 .3.1.5.2.6.4.1.2.1.8-.1 1.4z" />
+                    </svg>
+                    <span>Viber</span>
+                  </a>
+                  <a
+                    href={`https://t.me/+${phoneNum}`}
+                    onClick={() => trackMakerClick(maker.id, 'telegram', { category: effectiveCategory, city: maker.city })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 border transition ${
+                      isDark
+                        ? 'bg-[#211712] border-[#3A2B24] text-[#FDF8F1] hover:border-[#229ED9]'
+                        : 'bg-white border-[#EAE1D5] text-[#1E120D] hover:border-[#229ED9]'
+                    }`}
+                  >
+                    <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#229ED9" aria-hidden="true">
+                      <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.56 8.16l-1.94 9.15c-.14.65-.53.81-1.08.5l-2.98-2.2-1.44 1.38c-.16.16-.29.29-.6.29l.21-3.04 5.53-5c.24-.21-.05-.33-.37-.12l-6.84 4.3-2.95-.92c-.64-.2-.65-.64.13-.95l11.53-4.44c.53-.2 1 .12.8 1.05z" />
+                    </svg>
+                    <span>Telegram</span>
+                  </a>
+                </>
+              ) : (
+                <span className={isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'}>
+                  {lang === 'uk' ? 'Замовлення через сайт або Direct' : 'Заказ через сайт или Direct'}
                 </span>
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  {phoneNum && !maker.phone.startsWith('Замовлення') && (
-                    <>
-                      <a
-                        href={`viber://chat?number=%2B${phoneNum}`}
-                        onClick={() => trackMakerClick(maker.id, 'viber', { category: effectiveCategory, city: maker.city })}
-                        className="inline-flex items-center justify-center rounded-full px-3 py-1.5 text-xs font-bold bg-[#7360f2]/15 text-[#5e35b1] dark:text-[#c4b5fd] hover:bg-[#7360f2] hover:text-white border border-[#7360f2]/30 transition"
-                        title={lang === 'uk' ? 'Швидке замовлення у Viber' : 'Быстрый заказ в Viber'}
-                      >
-                        Viber
-                      </a>
-                      <a
-                        href={`https://t.me/+${phoneNum}`}
-                        onClick={() => trackMakerClick(maker.id, 'telegram', { category: effectiveCategory, city: maker.city })}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center rounded-full px-3 py-1.5 text-xs font-bold bg-[#229ed9]/15 text-[#0088cc] dark:text-[#7dd3fc] hover:bg-[#229ed9] hover:text-white border border-[#229ed9]/30 transition"
-                        title={lang === 'uk' ? 'Швидке замовлення у Telegram' : 'Быстрый заказ в Telegram'}
-                      >
-                        Telegram
-                      </a>
-                    </>
-                  )}
-                  {extraInstaUrl && (
-                    <a
-                      href={appendUtm(extraInstaUrl, maker.id)}
-                      onClick={() => trackMakerClick(maker.id, 'instagram', { category: effectiveCategory, city: maker.city })}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1 rounded-full px-3 py-1.5 text-xs font-bold bg-[#c75b7a]/15 text-[#a63a5a] dark:text-[#f5a7be] hover:bg-[#c75b7a] hover:text-white border border-[#c75b7a]/30 transition"
-                      title="Instagram"
-                    >
-                      <Instagram className="w-3 h-3" />
-                      <span>Instagram</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            )}
+              )}
+              {extraInstaUrl && (
+                <a
+                  href={appendUtm(extraInstaUrl, maker.id)}
+                  onClick={() => trackMakerClick(maker.id, 'instagram', { category: effectiveCategory, city: maker.city })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 border transition ${
+                    isDark
+                      ? 'bg-[#211712] border-[#3A2B24] text-[#FDF8F1] hover:border-[#E1306C]'
+                      : 'bg-white border-[#EAE1D5] text-[#1E120D] hover:border-[#E1306C]'
+                  }`}
+                >
+                  <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="#E1306C" aria-hidden="true">
+                    <path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.22.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.05.41 2.22.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.22-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.05.36-2.22.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.22-.41a3.7 3.7 0 01-1.38-.9 3.7 3.7 0 01-.9-1.38c-.16-.42-.36-1.05-.41-2.22C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.22.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.05-.36 2.22-.41 1.27-.06 1.65-.07 4.85-.07M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63a5.86 5.86 0 00-2.12 1.38A5.86 5.86 0 00.63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12a5.86 5.86 0 002.12 1.38c.76.3 1.64.5 2.91.56 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 002.12-1.38 5.86 5.86 0 001.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 00-1.38-2.12A5.86 5.86 0 0019.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm6.4-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+              )}
+            </div>
           </div>
         </div>
       </article>
@@ -1334,111 +1372,121 @@ export default function ChocoRadarApp({
 
   return (
     <div
-      className={`min-h-screen flex flex-col pb-20 sm:pb-0 transition-colors duration-300 craft-grain-overlay overflow-x-clip ${
-        isDark ? 'bg-crafo-aura-dark text-[#eee7dd]' : 'bg-crafo-aura-light text-[#302016]'
+      className={`min-h-screen flex flex-col pb-20 sm:pb-0 transition-colors duration-300 overflow-x-clip ${
+        isDark ? 'bg-crafo-aura-dark text-[#FDF8F1]' : 'bg-crafo-aura-light text-[#1E120D]'
       }`}
     >
-      {/* STICKY HEADER */}
+      {/* STICKY CRISP FROSTED HEADER */}
       <header
-        className={`sticky top-0 z-40 w-full border-b backdrop-blur-xl transition-colors ${
-          isDark ? 'border-white/10 bg-[#170f0b]/90' : 'border-[#e1d5c8]/80 bg-[#faf5ee]/90 shadow-xs'
+        className={`sticky top-0 z-40 w-full h-14 md:h-16 border-b backdrop-blur-md transition-colors ${
+          isDark ? 'border-[#33261F] bg-[#140D0A]/95' : 'border-[#EAE1D5] bg-[#FDF8F1]/95'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
           <Link
             href={getLocalizedHref('/')}
             onClick={() => setActiveSection('home')}
-            className="flex items-center gap-2 text-left outline-none shrink-0"
+            className="flex items-center gap-2.5 group text-left outline-none shrink-0"
           >
-            <span className="grid w-9 h-9 sm:w-10 sm:h-10 place-items-center rounded-xl bg-gradient-to-br from-[#7a4a2b] to-[#3a2113] text-white shadow-md text-lg">
-              🍫
-            </span>
-            <span className="flex flex-col items-start leading-tight">
-              <span className="font-serif text-base sm:text-lg font-bold tracking-tight inline-flex items-baseline gap-1.5 whitespace-nowrap">
-                <span>Crafo<span className="text-[#b06a1e]">Hab</span></span>
-                <span className="hidden sm:inline text-[11px] sm:text-xs font-semibold text-[#b06a1e]">
-                  {lang === 'uk' ? 'в Україні' : 'в Украине'}
-                </span>
-              </span>
-              <span
-                className={`text-[10px] sm:text-[11px] font-medium ${
-                  isDark ? 'text-[#d4c9be]' : 'text-[#4a382e]'
-                }`}
-              >
-                crafohab.com.ua
-              </span>
+            <div className="w-9 h-9 rounded-xl bg-[#1E120D] flex items-center justify-center relative overflow-hidden border border-[#E6BE7A]/40 group-hover:bg-[#B87A28] transition-colors">
+              <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 2.5L20.5 12L12 21.5L3.5 12L12 2.5Z" fill="#B87A28" stroke="#E6BE7A" strokeWidth="1.5" />
+                <path d="M12 6.5L16.5 12L12 17.5L7.5 12L12 6.5Z" fill="#E6BE7A" fillOpacity="0.4" />
+              </svg>
+            </div>
+            <span className="font-serif font-semibold text-xl tracking-tight whitespace-nowrap">
+              Crafo<span className="text-[#B87A28]">Hab</span>
             </span>
           </Link>
 
-          {/* Desktop Section Links */}
-          <nav className="ml-2 hidden lg:flex items-center gap-1.5 shrink-0">
+          {/* Desktop Section Links (centered) */}
+          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium shrink-0" aria-label={lang === 'uk' ? 'Основна навігація' : 'Основная навигация'}>
             <Link
               href={getSectionHref('chocolate')}
               onClick={() => handleSelectSection('chocolate')}
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition whitespace-nowrap shrink-0 ${
+              className={`transition-colors whitespace-nowrap ${
                 activeSection === 'chocolate'
-                  ? 'btn-pill-active'
+                  ? 'text-[#B87A28] font-semibold'
                   : isDark
-                  ? 'dark-btn-glass-pill'
-                  : 'btn-glass-pill'
+                  ? 'text-[#FDF8F1] hover:text-[#E6BE7A]'
+                  : 'text-[#1E120D] hover:text-[#B87A28]'
               }`}
             >
-              🍫 {lang === 'uk' ? 'Шоколад' : 'Шоколад'}
+              {lang === 'uk' ? 'Шоколад' : 'Шоколад'}
             </Link>
             <Link
               href={getSectionHref('cakes')}
               onClick={() => handleSelectSection('cakes')}
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition whitespace-nowrap shrink-0 ${
+              className={`transition-colors whitespace-nowrap ${
                 activeSection === 'cakes'
-                  ? 'bg-gradient-to-b from-[#a33857] to-[#79243c] text-white shadow-md'
+                  ? 'text-[#B87A28] font-semibold'
                   : isDark
-                  ? 'dark-btn-glass-pill hover:text-[#f8719d]'
-                  : 'btn-glass-pill hover:text-[#8e2f4a]'
+                  ? 'text-[#FDF8F1] hover:text-[#E6BE7A]'
+                  : 'text-[#1E120D] hover:text-[#B87A28]'
               }`}
             >
-              🎂 {lang === 'uk' ? 'Торти' : 'Торты'}
+              {lang === 'uk' ? 'Торти' : 'Торты'}
             </Link>
             <Link
               href={getSectionHref('zefir')}
               onClick={() => handleSelectSection('zefir')}
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition whitespace-nowrap shrink-0 ${
+              className={`transition-colors whitespace-nowrap ${
                 activeSection === 'zefir'
-                  ? 'btn-amber-2027'
+                  ? 'text-[#B87A28] font-semibold'
                   : isDark
-                  ? 'dark-btn-glass-pill hover:text-[#f59e0b]'
-                  : 'btn-glass-pill hover:text-[#b06a1e]'
+                  ? 'text-[#FDF8F1] hover:text-[#E6BE7A]'
+                  : 'text-[#1E120D] hover:text-[#B87A28]'
               }`}
             >
-              🌸 {lang === 'uk' ? 'Зефір' : 'Зефир'}
+              {lang === 'uk' ? 'Зефір' : 'Зефир'}
             </Link>
             <Link
-              href="/for-makers"
-              className={`rounded-full px-3 py-1.5 text-xs font-bold transition flex items-center gap-1 border whitespace-nowrap shrink-0 ${
+              href={getLocalizedHref('/maysternya')}
+              className={`transition-colors whitespace-nowrap ${
                 isDark
-                  ? 'border-amber-500/40 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25 shadow-xs'
-                  : 'border-amber-600/30 bg-amber-50/90 text-amber-900 hover:bg-amber-100 shadow-xs'
+                  ? 'text-[#FDF8F1] hover:text-[#E6BE7A]'
+                  : 'text-[#1E120D] hover:text-[#B87A28]'
               }`}
             >
-              <span>✨</span>
-              <span>{lang === 'uk' ? 'Виробникам' : 'Мастерам'}</span>
+              {lang === 'uk' ? 'Майстерні' : 'Мастерские'}
+            </Link>
+            <Link
+              href={getLocalizedHref('/blog')}
+              className={`transition-colors whitespace-nowrap ${
+                isDark
+                  ? 'text-[#FDF8F1] hover:text-[#E6BE7A]'
+                  : 'text-[#1E120D] hover:text-[#B87A28]'
+              }`}
+            >
+              Блог
+            </Link>
+            <Link
+              href={getLocalizedHref('/for-makers')}
+              className={`transition-colors whitespace-nowrap ${
+                isDark
+                  ? 'text-[#C5B9AE] hover:text-[#E6BE7A]'
+                  : 'text-[#574D46] hover:text-[#B87A28]'
+              }`}
+            >
+              {lang === 'uk' ? 'Майстрам' : 'Мастерам'}
             </Link>
           </nav>
 
           {/* Right Header Triggers */}
-          <div className="ml-auto flex items-center gap-1.5 shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setIsSearchOpen(true)}
               aria-label={lang === 'uk' ? 'Пошук по каталогу (Ctrl+K)' : 'Поиск по каталогу (Ctrl+K)'}
               title={lang === 'uk' ? 'Пошук по каталогу (Ctrl+K)' : 'Поиск по каталогу (Ctrl+K)'}
-              className={`inline-flex items-center gap-1.5 rounded-full px-2.5 sm:px-3 py-1.5 text-xs font-extrabold transition shrink-0 ${
+              className={`inline-flex items-center gap-2 h-9 px-3 rounded-full text-sm font-medium border transition-colors shrink-0 ${
                 isDark
-                  ? 'dark-btn-glass-pill hover:bg-[#462b1f]'
-                  : 'btn-glass-pill hover:bg-[#f1e6da]'
+                  ? 'border-[#3A2B24] bg-[#211712] text-[#FDF8F1] hover:border-[#D9A24A]'
+                  : 'border-[#EAE1D5] bg-white text-[#1E120D] hover:border-[#1E120D]'
               }`}
             >
-              <Search className="w-3.5 h-3.5 text-[#b06a1e]" />
-              <span className="hidden xl:inline whitespace-nowrap">
+              <Search className="w-4 h-4 text-[#574D46] dark:text-[#C5B9AE]" />
+              <span className="hidden sm:inline whitespace-nowrap">
                 {lang === 'uk' ? 'Пошук' : 'Поиск'}
               </span>
             </button>
@@ -1448,93 +1496,72 @@ export default function ChocoRadarApp({
               onClick={() => setIsFavoritesDrawerOpen(true)}
               aria-label={lang === 'uk' ? 'Обрані майстерні та порівняння' : 'Избранные мастерские и сравнение'}
               title={lang === 'uk' ? 'Обрані майстерні та порівняння' : 'Избранные мастерские и сравнение'}
-              className={`relative inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-extrabold transition shrink-0 ${
+              className={`hidden sm:inline-flex relative w-9 h-9 items-center justify-center rounded-full border transition-colors shrink-0 ${
                 isDark
-                  ? 'dark-btn-glass-pill hover:bg-[#462b1f]'
-                  : 'btn-glass-pill hover:bg-[#f1e6da]'
+                  ? 'border-[#3A2B24] bg-[#211712] text-[#FDF8F1] hover:border-[#B87A28] hover:text-[#E6BE7A]'
+                  : 'border-[#EAE1D5] bg-white text-[#1E120D] hover:border-[#B87A28] hover:text-[#B87A28]'
               }`}
             >
               <Heart
-                className={`w-3.5 h-3.5 ${
-                  favoriteMakerIds.length > 0 ? 'text-[#c75b7a] fill-[#c75b7a]' : 'text-[#b06a1e]'
+                className={`w-4 h-4 ${
+                  favoriteMakerIds.length > 0 ? 'text-[#B87A28] fill-[#B87A28]' : ''
                 }`}
               />
               {favoriteMakerIds.length > 0 && (
-                <span className="rounded-full bg-[#c75b7a] text-white px-1.5 py-0.5 text-[10px] leading-none font-extrabold">
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-[#B87A28] text-white text-[10px] font-bold flex items-center justify-center">
                   {favoriteMakerIds.length}
                 </span>
               )}
             </button>
 
-            <button
-              onClick={() => {
-                if (activeSection !== 'home') setDrawerSectionTab(activeSection);
-                setIsAssortmentDrawerOpen(true);
-              }}
-              aria-label={lang === 'uk' ? 'Відкрити асортимент продукції' : 'Открыть ассортимент продукции'}
-              className={`hidden md:inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-extrabold transition whitespace-nowrap shrink-0 ${
-                isDark
-                  ? 'dark-btn-glass-pill text-[#f0a556]'
-                  : 'btn-glass-pill text-[#462b1f]'
-              }`}
-            >
-              <LayoutList className="w-3.5 h-3.5 text-[#b06a1e]" />
-              <span>{lang === 'uk' ? 'Асортимент' : 'Ассортимент'}</span>
-            </button>
-
-            <button
-              onClick={() => setIsSommelierDrawerOpen(true)}
-              aria-label={lang === 'uk' ? 'Підбір подарунка сомельє' : 'Подбор подарка сомелье'}
-              className="hidden md:inline-flex items-center gap-1.5 rounded-full btn-amber-2027 px-3 py-1.5 text-xs font-extrabold whitespace-nowrap shrink-0"
-            >
-              <Wand2 className="w-3.5 h-3.5" />
-              <span>{lang === 'uk' ? 'Сомельє' : 'Сомелье'}</span>
-            </button>
-
             {/* Language Switcher Pill (УКР | РУС) */}
             <div
-              className={`inline-flex items-center rounded-full p-0.5 border text-[11px] font-extrabold shrink-0 ${
-                isDark ? 'bg-[#362820] border-white/20' : 'bg-[#f1e6da] border-[#d4c3b3]'
+              className={`inline-flex items-center rounded-full p-0.5 border text-xs font-semibold shrink-0 ${
+                isDark ? 'bg-[#211712] border-[#3A2B24]' : 'bg-white border-[#EAE1D5]'
               }`}
             >
               <button
+                type="button"
                 onClick={() => changeLanguage('uk')}
                 aria-label="Українська мова"
-                className={`rounded-full px-2 py-1 transition ${
+                className={`rounded-full px-2.5 py-1 transition-colors ${
                   lang === 'uk'
-                    ? 'bg-[#462b1f] text-[#faf4eb]'
-                    : 'text-[#4a382e] hover:text-[#1a100c]'
+                    ? 'bg-[#1E120D] text-white'
+                    : isDark
+                    ? 'text-[#C5B9AE] hover:text-white'
+                    : 'text-[#574D46] hover:text-[#1E120D]'
                 }`}
               >
                 УКР
               </button>
               <button
+                type="button"
                 onClick={() => changeLanguage('ru')}
                 aria-label="Русский язык"
-                className={`rounded-full px-2 py-1 transition ${
+                className={`rounded-full px-2.5 py-1 transition-colors ${
                   lang === 'ru'
-                    ? 'bg-[#462b1f] text-[#faf4eb]'
-                    : 'text-[#4a382e] hover:text-[#1a100c]'
+                    ? 'bg-[#1E120D] text-white'
+                    : isDark
+                    ? 'text-[#C5B9AE] hover:text-white'
+                    : 'text-[#574D46] hover:text-[#1E120D]'
                 }`}
               >
                 РУС
               </button>
             </div>
 
+            {/* Mobile/Tablet Menu Trigger */}
             <button
-              onClick={() => setIsDark(!isDark)}
-              aria-label={
+              type="button"
+              onClick={() => setIsMobileMenuOpen(true)}
+              aria-label={lang === 'uk' ? 'Відкрити меню' : 'Открыть меню'}
+              className={`lg:hidden w-9 h-9 rounded-full flex items-center justify-center border transition shrink-0 ${
                 isDark
-                  ? (lang === 'uk' ? 'Увімкнути світлу тему' : 'Включить светлую тему')
-                  : (lang === 'uk' ? 'Увімкнути темну тему' : 'Включить темную тему')
-              }
-              className={`w-8 h-8 rounded-full flex items-center justify-center border transition shrink-0 ${
-                isDark
-                  ? 'border-white/20 bg-[#362820] text-[#f0a556]'
-                  : 'border-[#e1d5c8] bg-[#f1e6da] text-[#462b1f]'
+                  ? 'border-[#3A2B24] bg-[#211712] text-[#FDF8F1]'
+                  : 'border-[#EAE1D5] bg-white text-[#1E120D]'
               }`}
             >
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+              <Menu className="w-4 h-4" />
             </button>
           </div>
         </div>
@@ -1550,42 +1577,41 @@ export default function ChocoRadarApp({
           /* =================================================================
              STEP 1: HOME PAGE — CLEAN, EASY-TO-UNDERSTAND 3-SECTION GATEWAY
           ================================================================= */
-          <div className="mx-auto max-w-7xl px-3 py-6 sm:px-6 sm:py-10 lg:px-8 space-y-10">
+          <div className="mx-auto max-w-7xl px-3 pb-8 md:px-6 md:pb-12 lg:px-8">
             {visibleBreadcrumbs.length > 0 && (
               <Breadcrumbs
                 items={visibleBreadcrumbs}
                 isDark={isDark}
-                className="flex justify-center"
+                className="flex justify-start md:justify-center pt-3 md:pt-4"
               />
             )}
 
-            {/* Clean Grand Hero Banner */}
-            <div className="text-center max-w-3xl mx-auto space-y-3.5">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#b06a1e]/40 bg-[#e39851]/20 px-3.5 py-1 text-xs font-extrabold text-[#8c4f12] dark:text-[#f0a556]">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>
-                  {lang === 'uk'
-                    ? `CrafoHab • ${totalMakersCount} перевірених майстерень України`
-                    : `CrafoHab • ${totalMakersCount} проверенных мастерских Украины`}
-                </span>
-              </span>
-
-              <h1 className="font-serif text-2xl sm:text-5xl font-bold leading-tight tracking-tight">
+            {/* Festive Crisp Hero Block */}
+            <section className="text-center pt-4 pb-5 sm:pt-7 sm:pb-6 max-w-3xl mx-auto">
+              <h1
+                className={`font-serif font-semibold text-[28px] sm:text-[40px] lg:text-[44px] leading-[1.12] tracking-[-0.02em] ${
+                  isDark ? 'text-[#FDF8F1]' : 'text-[#1E120D]'
+                }`}
+              >
                 {seoOverride?.h1Uk ? (
                   lang === 'uk' ? seoOverride.h1Uk : seoOverride.h1Ru || seoOverride.h1Uk
+                ) : lang === 'uk' ? (
+                  <>
+                    Крафтовий шоколад, торти та зефір — для подарунків і{' '}
+                    <em className="italic font-semibold text-[#B87A28]">особливих моментів</em>
+                  </>
                 ) : (
                   <>
-                    {lang === 'uk' ? 'Крафтовий шоколад, торти та зефір ' : 'Крафтовый шоколад, торты и зефир '}
-                    <span className="bg-gradient-to-r from-[#7a4a2b] via-[#b06a1e] to-[#c75b7a] bg-clip-text text-transparent">
-                      {lang === 'uk' ? 'від перевірених майстерень України' : 'от проверенных мастерских Украины'}
-                    </span>
+                    Крафтовый шоколад, торты и зефир — для подарков и{' '}
+                    <em className="italic font-semibold text-[#B87A28]">особенных моментов</em>
                   </>
                 )}
               </h1>
 
+              {/* Subtitle */}
               <p
-                className={`text-xs sm:text-base max-w-2xl mx-auto leading-relaxed ${
-                  isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'
+                className={`mt-2.5 sm:mt-3 text-sm sm:text-[15.5px] leading-relaxed max-w-2xl mx-auto ${
+                  isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'
                 }`}
               >
                 {seoOverride?.leadUk
@@ -1593,506 +1619,705 @@ export default function ChocoRadarApp({
                     ? seoOverride.leadUk
                     : seoOverride.leadRu || seoOverride.leadUk
                   : lang === 'uk'
-                  ? 'Каталог CrafoHab (crafohab.com.ua), де зібрані майстерні шоколаду, авторських тортів та зефіру: обирайте за фото й ціною за 100 г, порівнюйте склад і переходьте на пряме замовлення.'
-                  : 'Каталог CrafoHab (crafohab.com.ua), где собраны мастерские шоколада, авторских тортов и зефира: выбирайте по фото и цене за 100 г, сравнивайте состав и заказывайте напрямую.'}
+                  ? `${totalMakersCount} перевірені майстерні України: порівнюйте чесну ціну за 100 г і натуральний склад, замовляйте напряму без націнок.`
+                  : `${totalMakersCount} проверенные мастерские Украины: сравнивайте честную цену за 100 г и натуральный состав, заказывайте напрямую без наценок.`}
               </p>
 
-              {/* Quick Triggers Bar without the word "Шторка" */}
-              <div className="pt-1 flex flex-wrap items-center justify-center gap-2.5">
+              {/* Two Crisp Solid CTA Buttons (NO gradients, NO colored glow) */}
+              <div className="hidden sm:flex items-center justify-center gap-3 mt-5">
                 <button
-                  onClick={() => {
-                    setDrawerSectionTab('chocolate');
-                    setIsAssortmentDrawerOpen(true);
-                  }}
-                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-extrabold transition ${
-                    isDark
-                      ? 'dark-btn-glass-pill hover:bg-[#362820]'
-                      : 'btn-glass-pill hover:bg-[#f1e6da]'
+                  type="button"
+                  onClick={() => setIsSommelierDrawerOpen(true)}
+                  className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full btn-amber-2027 text-sm font-semibold"
+                >
+                  <Gift className="w-4 h-4 text-[#E6BE7A]" />
+                  <span>
+                    {lang === 'uk'
+                      ? 'Підібрати подарунок за 30 сек'
+                      : 'Подобрать подарок за 30 сек'}
+                  </span>
+                </button>
+
+                <Link
+                  href={getLocalizedHref('/tovary')}
+                  className={`inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-sm font-semibold transition ${
+                    isDark ? 'dark-btn-glass-pill' : 'btn-glass-pill'
                   }`}
                 >
-                  <LayoutList className="w-4 h-4 text-[#b06a1e]" />
                   <span>
                     {lang === 'uk'
-                      ? 'Весь асортимент продукції'
-                      : 'Весь ассортимент продукции'}
+                      ? 'Усі товари з ціною за 100 г'
+                      : 'Все товары с ценой за 100 г'}
                   </span>
-                </button>
-
-                <button
-                  onClick={() => setIsSommelierDrawerOpen(true)}
-                  className="inline-flex items-center gap-2 rounded-full btn-amber-2027 px-5 py-2.5 text-xs sm:text-sm font-extrabold"
-                >
-                  <Wand2 className="w-4 h-4" />
-                  <span>
-                    {lang === 'uk'
-                      ? 'Підібрати з Сомельє'
-                      : 'Подобрать с Сомелье'}
-                  </span>
-                </button>
+                </Link>
               </div>
 
-              {/* Prominent City Filter Bar across Ukraine on Home */}
-              <div className="pt-2 flex items-center justify-center gap-1.5 flex-wrap">
-                <span className="text-xs font-extrabold text-[#b06a1e] shrink-0 flex items-center gap-1 mr-1">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>{lang === 'uk' ? 'Місто:' : 'Город:'}</span>
-                </span>
-                {popularCities.slice(0, 6).map((city) => {
-                  const active = selectedCity === city.id;
-                  return (
+              {/* Interactive City Bar in One Clean Row */}
+              {(() => {
+                const topCities = popularCities.slice(0, 6);
+                const totalCitiesCount = popularCities.filter((c) => c.id !== 'all').length;
+                const remainingCount = Math.max(0, totalCitiesCount - 5);
+                const isOtherSelected =
+                  selectedCity !== 'all' && !topCities.some((c) => c.id === selectedCity);
+                return (
+                  <div
+                    className="mt-4 sm:mt-5 flex items-center justify-start sm:justify-center gap-1.5 overflow-x-auto no-scrollbar pb-1 -mx-3 px-3 sm:mx-0 sm:px-0 whitespace-nowrap"
+                    role="group"
+                    aria-label={lang === 'uk' ? 'Фільтр по місту' : 'Фильтр по городу'}
+                  >
+                    {topCities.map((city) => {
+                      const active = selectedCity === city.id;
+                      return (
+                        <button
+                          key={city.id}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setSelectedCity(city.id)}
+                          className={`shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                            active
+                              ? 'btn-pill-active'
+                              : isDark
+                              ? 'text-[#C5B9AE] hover:text-[#FDF8F1] hover:bg-[#211712] border border-transparent hover:border-[#3A2B24]'
+                              : 'text-[#574D46] hover:text-[#1E120D] hover:bg-white border border-transparent hover:border-[#EAE1D5]'
+                          }`}
+                        >
+                          {lang === 'uk' ? city.uk : city.ru}
+                        </button>
+                      );
+                    })}
                     <button
-                      key={city.id}
-                      onClick={() => setSelectedCity(city.id)}
-                      className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition ${
-                        active
+                      type="button"
+                      onClick={() => setIsCitySelectorModalOpen(true)}
+                      className={`shrink-0 px-3 py-1.5 rounded-full text-xs sm:text-[13px] font-semibold transition-colors whitespace-nowrap ${
+                        isOtherSelected
                           ? 'btn-pill-active'
                           : isDark
-                          ? 'dark-btn-glass-pill'
-                          : 'btn-glass-pill'
+                          ? 'text-[#E6BE7A] hover:bg-[#211712]'
+                          : 'text-[#B87A28] hover:bg-white'
                       }`}
                     >
-                      {lang === 'uk' ? city.uk : city.ru}
-                      <span className="ml-1 opacity-60 text-[10px]">({city.count})</span>
+                      {isOtherSelected
+                        ? `${localizeText(selectedCity, lang)} ▾`
+                        : lang === 'uk'
+                        ? `Ще ${remainingCount} ▾`
+                        : `Ещё ${remainingCount} ▾`}
                     </button>
-                  );
-                })}
-                <button
-                  onClick={() => setIsCitySelectorModalOpen(true)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-extrabold transition flex items-center gap-1.5 ${
-                    selectedCity !== 'all' && !popularCities.slice(0, 6).some((c) => c.id === selectedCity)
-                      ? 'btn-amber-2027'
-                      : isDark
-                      ? 'dark-btn-glass-pill text-[#f0a556]'
-                      : 'btn-glass-pill text-[#b06a1e]'
-                  }`}
-                >
-                  <Search className="w-3.5 h-3.5" />
-                  <span>
-                    {selectedCity !== 'all' && !popularCities.slice(0, 6).some((c) => c.id === selectedCity)
-                      ? localizeText(selectedCity, lang)
-                      : formatCitiesButtonText(popularCities.filter((c) => c.id !== 'all').length, lang)}
-                  </span>
-                </button>
-              </div>
-            </div>
+                  </div>
+                );
+              })()}
+            </section>
 
-            {/* 3 LARGE VISUAL SECTION CARDS (Шоколад / Торти / Зефір) */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
-              {/* CARD 1: CHOCOLATE */}
+            {/* 3 CATEGORY CARDS (Champagne & Gold crisp design; horizontal 84x84 on mobile) */}
+            {(() => {
+              const categoryCards: {
+                section: Exclude<MacroSectionId, 'home'>;
+                imageUrl: string;
+                titleUk: string;
+                titleRu: string;
+                examplesUk: string;
+                examplesRu: string;
+                badgeUk: string;
+                badgeRu: string;
+                ctaUk: string;
+                ctaRu: string;
+                priority?: boolean;
+              }[] = [
+                {
+                  section: 'chocolate',
+                  imageUrl:
+                    'https://images.unsplash.com/photo-1549007994-cb92caebd54b?auto=format&fit=crop&w=800&q=85',
+                  titleUk: 'Шоколад та цукерки',
+                  titleRu: 'Шоколад и конфеты',
+                  examplesUk: 'Плитки, дубайський шоколад, трюфелі, букети',
+                  examplesRu: 'Плитки, дубайский шоколад, трюфели, букеты',
+                  badgeUk:
+                    selectedCity !== 'all' && citySectionCounts && citySectionCounts.chocolate > 0
+                      ? `${citySectionCounts.chocolate} у м. ${selectedCity} · від 150 грн`
+                      : `${chocolateMakersCount} майстерні · від 150 грн`,
+                  badgeRu:
+                    selectedCity !== 'all' && citySectionCounts && citySectionCounts.chocolate > 0
+                      ? `${citySectionCounts.chocolate} в г. ${localizeText(selectedCity, 'ru')} · от 150 грн`
+                      : `${chocolateMakersCount} мастерских · от 150 грн`,
+                  ctaUk: 'Обрати шоколад',
+                  ctaRu: 'Выбрать шоколад',
+                  priority: true,
+                },
+                {
+                  section: 'cakes',
+                  imageUrl:
+                    'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=85',
+                  titleUk: 'Авторські торти',
+                  titleRu: 'Авторские торты',
+                  examplesUk: 'Бенто-торти, святкові, дитячі, макарони',
+                  examplesRu: 'Бенто-торты, праздничные, детские, макароны',
+                  badgeUk:
+                    selectedCity !== 'all' && citySectionCounts && citySectionCounts.cakes > 0
+                      ? `${citySectionCounts.cakes} у м. ${selectedCity} · від 480 грн`
+                      : `${cakeMakersCount} кондитерських · від 480 грн`,
+                  badgeRu:
+                    selectedCity !== 'all' && citySectionCounts && citySectionCounts.cakes > 0
+                      ? `${citySectionCounts.cakes} в г. ${localizeText(selectedCity, 'ru')} · от 480 грн`
+                      : `${cakeMakersCount} кондитерских · от 480 грн`,
+                  ctaUk: 'Обрати торт',
+                  ctaRu: 'Выбрать торт',
+                },
+                {
+                  section: 'zefir',
+                  imageUrl: '/images/catalog/zefir-bouquet-peonies.jpg',
+                  titleUk: 'Зефір та букети',
+                  titleRu: 'Зефир и букеты',
+                  examplesUk: 'Зефірні півонії й троянди, пастила, у шоколаді',
+                  examplesRu: 'Зефирные пионы и розы, пастила, в шоколаде',
+                  badgeUk:
+                    selectedCity !== 'all' && citySectionCounts && citySectionCounts.zefir > 0
+                      ? `${citySectionCounts.zefir} у м. ${selectedCity} · від 380 грн`
+                      : `${zefirMakersCount} майстерень · від 380 грн`,
+                  badgeRu:
+                    selectedCity !== 'all' && citySectionCounts && citySectionCounts.zefir > 0
+                      ? `${citySectionCounts.zefir} в г. ${localizeText(selectedCity, 'ru')} · от 380 грн`
+                      : `${zefirMakersCount} мастерских · от 380 грн`,
+                  ctaUk: 'Обрати зефір',
+                  ctaRu: 'Выбрать зефир',
+                },
+              ];
+
+              return (
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-5">
+                  {categoryCards.map((card) => (
+                    <Link
+                      key={card.section}
+                      href={getSectionHref(card.section)}
+                      onClick={() => handleSelectSection(card.section)}
+                      className={`group relative overflow-hidden rounded-2xl border transition-all duration-200 flex flex-row sm:flex-col items-center sm:items-stretch p-2.5 sm:p-0 gap-3 sm:gap-0 ${
+                        isDark
+                          ? 'bg-[#1D1511] border-[#33261F] hover:border-[#D9A24A]/60'
+                          : 'bg-white border-[#EAE1D5] shadow-crisp hover:shadow-crispHover hover:border-[#D9A24A]'
+                      }`}
+                    >
+                      {/* Mobile square thumb (84x84) / Desktop wide banner (h-48) */}
+                      <div
+                        className={`relative w-[84px] h-[84px] rounded-xl sm:w-full sm:h-48 sm:rounded-none overflow-hidden shrink-0 ${
+                          isDark ? 'bg-[#261B15]' : 'bg-[#FDF8F1]'
+                        }`}
+                      >
+                        <OptimizedImage
+                          src={card.imageUrl}
+                          alt={lang === 'uk' ? card.titleUk : card.titleRu}
+                          fill
+                          priority={card.priority}
+                          sizes="(max-width: 640px) 84px, 33vw"
+                          fallbackWidth={640}
+                          className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                        />
+                        {/* Desktop crisp white opaque pill badge */}
+                        <span className="hidden sm:inline-flex items-center rounded-full bg-white border border-[#EAE1D5] px-3 py-1 text-[11px] font-semibold text-[#1E120D] absolute top-3 left-3 shadow-sm">
+                          {lang === 'uk' ? card.badgeUk : card.badgeRu}
+                        </span>
+                      </div>
+
+                      {/* Content */}
+                      <div className="min-w-0 flex-1 flex flex-col justify-between sm:p-4">
+                        <div className="min-w-0">
+                          <h2 className="font-serif font-semibold text-base sm:text-xl leading-snug group-hover:text-[#B87A28] transition-colors truncate">
+                            {lang === 'uk' ? card.titleUk : card.titleRu}
+                          </h2>
+                          <p
+                            className={`mt-0.5 sm:mt-1 text-xs sm:text-[13px] line-clamp-1 sm:line-clamp-2 ${
+                              isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'
+                            }`}
+                          >
+                            {lang === 'uk' ? card.examplesUk : card.examplesRu}
+                          </p>
+                          {/* Mobile price badge */}
+                          <span className={`sm:hidden inline-block mt-1.5 text-[11px] font-semibold ${isDark ? 'text-[#E6BE7A]' : 'text-[#8C5A16]'}`}>
+                            {lang === 'uk' ? card.badgeUk : card.badgeRu}
+                          </span>
+                        </div>
+
+                        {/* Desktop unified Deep Belgian Cocoa CTA button */}
+                        <div className="hidden sm:block mt-3.5">
+                          <span className="w-full inline-flex items-center justify-center gap-1.5 py-2.5 px-4 rounded-full bg-[#1E120D] group-hover:bg-[#B87A28] text-white text-sm font-semibold transition-colors">
+                            <span>{lang === 'uk' ? card.ctaUk : card.ctaRu}</span>
+                            <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Mobile right arrow */}
+                      <div className={`sm:hidden pr-1 font-bold text-lg transition-colors ${isDark ? 'text-[#FDF8F1]' : 'text-[#1E120D]'} group-hover:text-[#B87A28]`}>
+                        →
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              );
+            })()}
+
+            {/* Mobile CTA right below the 3 category cards */}
+            <div className="sm:hidden mt-3.5 space-y-2 text-center">
+              <button
+                type="button"
+                onClick={() => setIsSommelierDrawerOpen(true)}
+                className="w-full inline-flex items-center justify-center gap-2 rounded-full btn-amber-2027 py-3 px-5 text-sm font-semibold"
+              >
+                <Gift className="w-4 h-4 text-[#E6BE7A]" />
+                <span>
+                  {lang === 'uk'
+                    ? 'Підібрати подарунок за 30 сек'
+                    : 'Подобрать подарок за 30 сек'}
+                </span>
+              </button>
               <Link
-                href={getSectionHref('chocolate')}
-                onClick={() => handleSelectSection('chocolate')}
-                className={`group relative flex flex-col overflow-hidden rounded-3xl border-2 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${
-                  isDark
-                    ? 'bg-[#261b16] border-[#e39851]/60 hover:border-[#f0a556]'
-                    : 'bg-[#fefbf7] border-[#d4b08c] hover:border-[#b06a1e] shadow-md'
+                href={getLocalizedHref('/tovary')}
+                className={`inline-flex items-center justify-center gap-1 text-xs font-semibold py-1 transition ${
+                  isDark ? 'text-[#E6BE7A]' : 'text-[#1E120D] underline decoration-[#EAE1D5] underline-offset-4'
                 }`}
               >
-                <div className="relative h-64 sm:h-72 overflow-hidden bg-[#24130a]">
-                  <OptimizedImage
-                    src="/images/crafo-collage.webp"
-                    alt={lang === 'uk' ? 'Шоколад та цукерки' : 'Шоколад и конфеты'}
-                    fill
-                    priority
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    fallbackWidth={640}
-                    className="object-cover object-center brightness-110 contrast-105 saturate-110 transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none" />
-                  <div className="absolute top-4 left-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e39851] px-3 py-1 text-xs font-extrabold text-[#26140b] shadow-md">
-                      {selectedCity !== 'all' && citySectionCounts && citySectionCounts.chocolate > 0
-                        ? lang === 'uk'
-                          ? `🍫 ${citySectionCounts.chocolate} у місті ${selectedCity}`
-                          : `🍫 ${citySectionCounts.chocolate} в городе ${selectedCity}`
-                        : `🍫 ${chocolateMakersCount} ${lang === 'uk' ? 'майстерень' : 'мастерских'}`}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4 text-white drop-shadow-md">
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-[#f5c492]">
-                      {lang === 'uk' ? 'Розділ 1' : 'Раздел 1'}
-                    </div>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-bold mt-0.5">
-                      {lang === 'uk' ? 'Шоколад та цукерки' : 'Шоколад и конфеты'}
-                    </h2>
-                  </div>
-                </div>
-
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2.5">
-                    <p
-                      className={`text-xs sm:text-sm leading-relaxed ${
-                        isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'
-                      }`}
-                    >
-                      {lang === 'uk'
-                        ? 'Авторські плитки шоколаду, батончики, корпусні цукерки ручної роботи, шоколадні квіти і букети, малина в шоколаді, вироби без цукру та для дітей.'
-                        : 'Авторские плитки шоколада, батончики, корпусные конфеты ручной работы, шоколадные цветы и букеты, малина в шоколаде, изделия без сахара и для детей.'}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {[
-                        lang === 'uk' ? '🍫 Плитки і батончики' : '🍫 Плитки и батончики',
-                        lang === 'uk' ? '🍬 Цукерки' : '🍬 Конфеты',
-                        lang === 'uk' ? '🌹 Шоколадні квіти' : '🌹 Шоколадные цветы',
-                        lang === 'uk' ? '🍓 Ягоди і горіхи' : '🍓 Ягоды и орехи',
-                      ].map((tag, i) => (
-                        <span
-                          key={i}
-                          className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                            isDark ? 'bg-[#362820] text-[#eee7dd]' : 'bg-[#f1e6da] text-[#3e281b]'
-                          }`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 pt-1">
-                    <div className="flex-1 rounded-full btn-primary-2027 font-black py-3 px-4 text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
-                      <span>
-                        {lang === 'uk'
-                          ? 'Перейти у розділ'
-                          : 'Перейти в раздел'}
-                      </span>
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setDrawerSectionTab('chocolate');
-                        setIsAssortmentDrawerOpen(true);
-                      }}
-                      aria-label={lang === 'uk' ? 'Відкрити асортимент шоколаду справа' : 'Открыть ассортимент шоколада справа'}
-                      className="rounded-full btn-glass-pill px-3.5 py-3 text-xs font-extrabold flex items-center gap-1.5 shrink-0"
-                      title={lang === 'uk' ? 'Відкрити асортимент шоколаду справа' : 'Открыть ассортимент шоколада справа'}
-                    >
-                      <LayoutList className="w-4 h-4 text-[#b06a1e]" />
-                      <span>{lang === 'uk' ? 'Асортимент' : 'Ассортимент'}</span>
-                    </button>
-                  </div>
-                </div>
-              </Link>
-
-              {/* CARD 2: CAKES */}
-              <Link
-                href={getSectionHref('cakes')}
-                onClick={() => handleSelectSection('cakes')}
-                className={`group relative flex flex-col overflow-hidden rounded-3xl border-2 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${
-                  isDark
-                    ? 'bg-[#261b16] border-[#c75b7a]/50 hover:border-[#c75b7a]'
-                    : 'bg-[#fefbf7] border-[#e2bec8] hover:border-[#c75b7a] shadow-md'
-                }`}
-              >
-                <div className="relative h-64 sm:h-72 overflow-hidden bg-[#5a182c]">
-                  <OptimizedImage
-                    src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=75"
-                    alt={lang === 'uk' ? 'Авторські торти та десерти' : 'Авторские торты и десерты'}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    fallbackWidth={600}
-                    className="object-cover object-center brightness-105 contrast-105 transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none" />
-                  <div className="absolute top-4 left-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#c75b7a] px-3 py-1 text-xs font-extrabold text-white shadow-md">
-                      {selectedCity !== 'all' && citySectionCounts && citySectionCounts.cakes > 0
-                        ? lang === 'uk'
-                          ? `🎂 ${citySectionCounts.cakes} у місті ${selectedCity}`
-                          : `🎂 ${citySectionCounts.cakes} в городе ${selectedCity}`
-                        : `🎂 ${cakeMakersCount} ${lang === 'uk' ? 'кондитерських' : 'кондитерских'}`}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4 text-white drop-shadow-md">
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-pink-200">
-                      {lang === 'uk' ? 'Розділ 2' : 'Раздел 2'}
-                    </div>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-bold mt-0.5">
-                      {lang === 'uk' ? 'Торти та десерти' : 'Торты и десерты'}
-                    </h2>
-                  </div>
-                </div>
-
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2.5">
-                    <p
-                      className={`text-xs sm:text-sm leading-relaxed ${
-                        isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'
-                      }`}
-                    >
-                      {lang === 'uk'
-                        ? 'Святкові та мусові торти у шоколадному велюрі, мінімалістичні бенто-торти з вашим написом, дитячі, весільні торти, французькі макарони та еклери.'
-                        : 'Праздничные и муссовые торты в шоколадном велюре, минималистичные бенто-торты с вашей надписью, детские, свадебные торты, французские макароны и эклеры.'}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {[
-                        lang === 'uk' ? '🎂 Святкові торти' : '🎂 Праздничные торты',
-                        lang === 'uk' ? '🍱 Бенто-торти' : '🍱 Бенто-торты',
-                        lang === 'uk' ? '🧸 Дитячі торти' : '🧸 Детские торты',
-                        lang === 'uk' ? '🧁 Макарони і тістечка' : '🧁 Макароны и пирожные',
-                      ].map((tag, i) => (
-                        <span
-                          key={i}
-                          className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                            isDark ? 'bg-[#362820] text-[#eee7dd]' : 'bg-[#f1e6da] text-[#3e281b]'
-                          }`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 pt-1">
-                    <div className="flex-1 rounded-full btn-rose-2027 font-black py-3 px-4 text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
-                      <span>
-                        {lang === 'uk'
-                          ? 'Перейти у розділ'
-                          : 'Перейти в раздел'}
-                      </span>
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setDrawerSectionTab('cakes');
-                        setIsAssortmentDrawerOpen(true);
-                      }}
-                      aria-label={lang === 'uk' ? 'Відкрити асортимент тортів справа' : 'Открыть ассортимент тортов справа'}
-                      className="rounded-full btn-glass-pill px-3.5 py-3 text-xs font-extrabold flex items-center gap-1.5 shrink-0"
-                      title={lang === 'uk' ? 'Відкрити асортимент тортів справа' : 'Открыть ассортимент тортов справа'}
-                    >
-                      <LayoutList className="w-4 h-4 text-[#c75b7a]" />
-                      <span>{lang === 'uk' ? 'Асортимент' : 'Ассортимент'}</span>
-                    </button>
-                  </div>
-                </div>
-              </Link>
-
-              {/* CARD 3: ZEFIR */}
-              <Link
-                href={getSectionHref('zefir')}
-                onClick={() => handleSelectSection('zefir')}
-                className={`group relative flex flex-col overflow-hidden rounded-3xl border-2 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl ${
-                  isDark
-                    ? 'bg-[#261b16] border-[#e0a866]/50 hover:border-[#e0a866]'
-                    : 'bg-[#fefbf7] border-[#e6ccb2] hover:border-[#b06a1e] shadow-md'
-                }`}
-              >
-                <div className="relative h-64 sm:h-72 overflow-hidden bg-[#7a4a2b]">
-                  <OptimizedImage
-                    src="/images/catalog/zefir-bouquet-peonies.jpg"
-                    alt={lang === 'uk' ? 'Крафтовий зефір та букети' : 'Крафтовый зефир и букеты'}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                    fallbackWidth={600}
-                    className="object-cover object-center brightness-105 contrast-105 transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/85 via-black/35 to-transparent pointer-events-none" />
-                  <div className="absolute top-4 left-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e0a866] px-3 py-1 text-xs font-extrabold text-[#26140b] shadow-md">
-                      {selectedCity !== 'all' && citySectionCounts && citySectionCounts.zefir > 0
-                        ? lang === 'uk'
-                          ? `🌸 ${citySectionCounts.zefir} у місті ${selectedCity}`
-                          : `🌸 ${citySectionCounts.zefir} в городе ${selectedCity}`
-                        : `🌸 ${zefirMakersCount} ${lang === 'uk' ? 'майстерень' : 'мастерских'}`}
-                    </span>
-                  </div>
-                  <div className="absolute bottom-4 left-4 right-4 text-white drop-shadow-md">
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-amber-200">
-                      {lang === 'uk' ? 'Розділ 3' : 'Раздел 3'}
-                    </div>
-                    <h2 className="font-serif text-2xl sm:text-3xl font-bold mt-0.5">
-                      {lang === 'uk' ? 'Зефір та букети' : 'Зефир и букеты'}
-                    </h2>
-                  </div>
-                </div>
-
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                  <div className="space-y-2.5">
-                    <p
-                      className={`text-xs sm:text-sm leading-relaxed ${
-                        isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'
-                      }`}
-                    >
-                      {lang === 'uk'
-                        ? 'Їстівні букети з реалістичних зефірних півоній і троянд, натуральний ягідний зефір на агар-агарі, зефір у бельгійському шоколаді та пастила.'
-                        : 'Съедобные букеты из реалистичных зефирных пионов и роз, натуральный ягодный зефир на агар-агаре, зефир в бельгийском шоколаде и пастила.'}
-                    </p>
-                    <div className="flex flex-wrap gap-1.5 pt-1">
-                      {[
-                        lang === 'uk' ? '💐 Зефірні букети' : '💐 Зефирные букеты',
-                        lang === 'uk' ? '🌸 Ягідний зефір' : '🌸 Ягодный зефир',
-                        lang === 'uk' ? '🍫 Зефір у шоколаді' : '🍫 Зефир в шоколаде',
-                        lang === 'uk' ? '🌿 Натуральна пастила' : '🌿 Натуральная пастила',
-                      ].map((tag, i) => (
-                        <span
-                          key={i}
-                          className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
-                            isDark ? 'bg-[#362820] text-[#eee7dd]' : 'bg-[#f1e6da] text-[#3e281b]'
-                          }`}
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-2 pt-1">
-                    <div className="flex-1 rounded-full btn-amber-2027 font-black py-3 px-4 text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
-                      <span>
-                        {lang === 'uk'
-                          ? 'Перейти у розділ'
-                          : 'Перейти в раздел'}
-                      </span>
-                      <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </div>
-                    <button
-                      type="button"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        setDrawerSectionTab('zefir');
-                        setIsAssortmentDrawerOpen(true);
-                      }}
-                      aria-label={lang === 'uk' ? 'Відкрити асортимент зефіру справа' : 'Открыть ассортимент зефира справа'}
-                      className="rounded-full btn-glass-pill px-3.5 py-3 text-xs font-extrabold flex items-center gap-1.5 shrink-0"
-                      title={lang === 'uk' ? 'Відкрити асортимент зефіру справа' : 'Открыть ассортимент зефира справа'}
-                    >
-                      <LayoutList className="w-4 h-4 text-[#b06a1e]" />
-                      <span>{lang === 'uk' ? 'Асортимент' : 'Ассортимент'}</span>
-                    </button>
-                  </div>
-                </div>
+                <span>
+                  {lang === 'uk'
+                    ? 'Дивитись усі товари з ціною за 100 г →'
+                    : 'Смотреть все товары с ценой за 100 г →'}
+                </span>
               </Link>
             </div>
 
             {/* ===============================================================
-                NEW 2027 PILLAR: TENDER EXCHANGE (СЦЕНАРІЙ 2: ІНДИВІДУАЛЬНІ ЗАМОВЛЕННЯ)
+                VISUAL OCCASION STORIES ("ОБЕРІТЬ ПРИВІД АБО ТРЕНД")
             =============================================================== */}
-            <section className={`rounded-3xl border-2 p-6 sm:p-8 shadow-lg transition-all ${
-              isDark
-                ? 'bg-gradient-to-br from-[#2a1a12] via-[#22150e] to-[#2c141c] border-[#e39851]/40'
-                : 'bg-gradient-to-br from-[#fffbf5] via-[#faf0e4] to-[#fdeded] border-[#b06a1e]/30'
-            }`}>
-              <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
-                <div className="space-y-3 max-w-2xl">
-                  <div className="inline-flex items-center gap-1.5 rounded-full bg-[#b06a1e]/15 border border-[#b06a1e]/30 px-3 py-1 text-xs font-extrabold text-[#b06a1e]">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    <span>{lang === 'uk' ? 'Індивідуальні замовлення' : 'Индивидуальные заказы'}</span>
-                  </div>
-                  <h2 className="font-serif text-2xl sm:text-3xl font-bold leading-tight">
-                    {lang === 'uk'
-                      ? 'Тендерна біржа CrafoHab: один запит — 3–5 пропозицій від майстрів вашого міста'
-                      : 'Тендерная биржа CrafoHab: один запрос — 3–5 предложений от мастеров вашего города'}
+            <section className="mt-8 sm:mt-10 py-2">
+              <div className="flex items-center justify-between mb-3">
+                <div className="flex items-center gap-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#B87A28]" />
+                  <h2 className={`text-xs sm:text-sm font-bold uppercase tracking-wider ${isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'}`}>
+                    {lang === 'uk' ? 'Оберіть привід або тренд' : 'Выберите повод или тренд'}
                   </h2>
-                  <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'}`}>
-                    {lang === 'uk'
-                      ? 'Потрібен авторський торт на свято, їстівний зефірний букет або корпоративні подарунки? Не пишіть у 10 різних Instagram-акаунтів вручну. Опишіть задачу за 1 хвилину — вільні перевірені кондитери вашого міста самі надішлють розрахунок вартості та фото зразків.'
-                      : 'Нужен авторский торт на праздник, съедобный зефирный букет или корпоративные подарки? Не пишите в 10 разных Instagram-аккаунтов вручную. Опишите задачу за 1 минуту — свободные проверенные кондитеры вашего города сами пришлют расчет стоимости и фото образцов.'}
-                  </p>
-                  <div className="flex flex-wrap gap-4 pt-1 text-xs font-bold">
-                    <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
-                      <CheckCircle2 className="w-4 h-4 shrink-0" />
-                      {lang === 'uk' ? 'Відповідь за 1 годину' : 'Ответ за 1 час'}
-                    </span>
-                    <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
-                      <CheckCircle2 className="w-4 h-4 shrink-0" />
-                      {lang === 'uk' ? 'Без націнок та посередників' : 'Без наценок и посредников'}
-                    </span>
-                    <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
-                      <CheckCircle2 className="w-4 h-4 shrink-0" />
-                      {lang === 'uk' ? 'Тільки перевірені майстерні' : 'Только проверенные мастерские'}
-                    </span>
-                  </div>
                 </div>
-
-                <div className="shrink-0 w-full sm:w-auto flex flex-col sm:flex-row lg:flex-col gap-3">
+                {selectedStory && (
                   <button
-                    onClick={() => {
-                      setTenderCategory('cake');
-                      setIsTenderModalOpen(true);
-                    }}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full btn-amber-2027 font-black px-6 py-3.5 text-xs sm:text-sm"
+                    type="button"
+                    onClick={() => setSelectedStory(null)}
+                    className="text-xs font-semibold text-[#B87A28] hover:underline"
                   >
-                    <Gift className="w-4 h-4" />
-                    <span>{lang === 'uk' ? '🎯 Оголосити тендер безкоштовно' : '🎯 Объявить тендер бесплатно'}</span>
+                    {lang === 'uk' ? 'Скинути фільтр' : 'Сбросить фильтр'}
                   </button>
-                  <button
-                    onClick={() => setIsMethodologyModalOpen(true)}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full btn-glass-pill font-bold px-5 py-3 text-xs"
-                  >
-                    <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                    <span>{lang === 'uk' ? 'Як ми верифікуємо майстрів' : 'Как мы верифицируем мастеров'}</span>
-                  </button>
-                </div>
+                )}
+              </div>
+              <div className="flex items-start gap-4 sm:gap-6 overflow-x-auto no-scrollbar py-1 -mx-3 px-3 sm:mx-0 sm:px-0">
+                {OCCASION_STORIES.map((st) => {
+                  const active = selectedStory === st.id;
+                  return (
+                    <button
+                      key={st.id}
+                      type="button"
+                      onClick={() => {
+                        const next = active ? null : st.id;
+                        setSelectedStory(next);
+                        if (next) {
+                          document.getElementById('products-showcase')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                      }}
+                      className="group flex flex-col items-center gap-1.5 w-[78px] sm:w-[86px] shrink-0 text-center"
+                    >
+                      <div className={`w-[72px] h-[72px] rounded-full ${active ? 'story-ring-active' : 'story-ring'} transition-transform group-hover:scale-105`}>
+                        <div className={`relative w-full h-full rounded-full p-0.5 overflow-hidden ${isDark ? 'bg-[#1D1511]' : 'bg-white'}`}>
+                          <OptimizedImage
+                            src={st.imageUrl}
+                            alt={lang === 'uk' ? st.uk : st.ru}
+                            fill
+                            sizes="72px"
+                            fallbackWidth={160}
+                            className="object-cover rounded-full"
+                          />
+                        </div>
+                      </div>
+                      <span
+                        className={`text-[11px] sm:text-xs leading-tight font-semibold transition-colors ${
+                          active
+                            ? 'text-[#B87A28]'
+                            : isDark
+                            ? 'text-[#FDF8F1] group-hover:text-[#E6BE7A]'
+                            : 'text-[#1E120D] group-hover:text-[#B87A28]'
+                        }`}
+                      >
+                        {lang === 'uk' ? st.uk : st.ru}
+                      </span>
+                    </button>
+                  );
+                })}
               </div>
             </section>
 
             {/* ===============================================================
-                2 TRUST STANDARDS OF CRAFOHAB (ЦІНА ЗА 100 Г + ЧИСТИЙ СКЛАД)
+                BELOW THE FOLD: INTERACTIVE PRODUCT SHOWCASE WITH PRICE / 100G
             =============================================================== */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className={`p-5 sm:p-6 rounded-3xl border transition ${
-                isDark ? 'bg-[#261b16] border-white/10' : 'bg-[#fffbf6] border-[#e1d5c8] shadow-sm'
-              }`}>
-                <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-2xl bg-[#b06a1e]/15 text-[#b06a1e] flex items-center justify-center font-bold text-lg">
-                    ⚖️
-                  </span>
-                  <div>
-                    <h3 className="font-serif text-base sm:text-lg font-bold">
-                      {lang === 'uk' ? 'Чесна ціна за 100 г' : 'Честная цена за 100 г'}
-                    </h3>
-                    <span className="text-[11px] font-bold text-[#b06a1e]">
-                      {lang === 'uk' ? 'Без хитрощів із вагою' : 'Без уловок с весом'}
-                    </span>
-                  </div>
-                </div>
-                <p className={`mt-3 text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'}`}>
-                  {lang === 'uk'
-                    ? 'Коробка цукерок може важити як 70 г, так і 250 г при однаковій зовнішній ціні. CrafoHab автоматично розраховує вартість за 100 грамів для кожного товару, щоб ви бачили чесне співвідношення ціни та об’єму.'
-                    : 'Коробка конфет может весить как 70 г, так и 250 г при одинаковой внешней цене. CrafoHab автоматически рассчитывает стоимость за 100 граммов для каждого товара, чтобы вы видели честное соотношение цены и объема.'}
-                </p>
-              </div>
+            {(() => {
+              const filteredShowcase = HOME_SHOWCASE_PRODUCTS.filter((p) => {
+                if (showcaseTab !== 'all' && p.section !== showcaseTab) return false;
+                if (selectedStory && !p.tags.includes(selectedStory)) return false;
+                if (selectedCity !== 'all') {
+                  const needle = selectedCity.toLowerCase();
+                  if (!p.cityUk.toLowerCase().includes(needle) && !p.cityRu.toLowerCase().includes(needle)) {
+                    return false;
+                  }
+                }
+                return true;
+              });
+              const displayShowcase =
+                showcaseTab === 'all' && !selectedStory && selectedCity === 'all'
+                  ? filteredShowcase.filter((p) => p.featuredAll)
+                  : filteredShowcase;
+              const activeStoryObj = selectedStory
+                ? OCCASION_STORIES.find((s) => s.id === selectedStory)
+                : null;
 
-              <div className={`p-5 sm:p-6 rounded-3xl border transition ${
-                isDark ? 'bg-[#261b16] border-white/10' : 'bg-[#fffbf6] border-[#e1d5c8] shadow-sm'
-              }`}>
-                <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 rounded-2xl bg-emerald-500/15 text-emerald-600 flex items-center justify-center font-bold text-lg">
-                    🌱
-                  </span>
-                  <div>
-                    <h3 className="font-serif text-base sm:text-lg font-bold">
-                      {lang === 'uk' ? 'Натуральний склад' : 'Натуральный состав'}
-                    </h3>
-                    <span className="text-[11px] font-bold text-emerald-600">
-                      {lang === 'uk' ? 'Без пальмової олії та глазурі' : 'Без пальмового масла и глазури'}
+              return (
+                <section id="products-showcase" className="mt-8 sm:mt-10 space-y-5">
+                  <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                    <div>
+                      <h2 className="font-serif font-semibold text-2xl sm:text-3xl tracking-tight">
+                        {lang === 'uk'
+                          ? 'Популярні товари з чесною ціною за 100 г'
+                          : 'Популярные товары с честной ценой за 100 г'}
+                      </h2>
+                      <p className={`mt-1 text-sm ${isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'}`}>
+                        {lang === 'uk'
+                          ? 'Рахуємо реальну вартість за 100 г, щоб легко порівнювати без хитрощів із вагою.'
+                          : 'Считаем реальную стоимость за 100 г, чтобы легко сравнивать без уловок с весом.'}
+                      </p>
+                    </div>
+
+                    {/* Segmented Filter Tabs + All Link */}
+                    <div className="flex items-center justify-between sm:justify-end gap-2 flex-wrap">
+                      <div
+                        className={`inline-flex items-center gap-1 rounded-full p-1 border ${
+                          isDark ? 'bg-[#1D1511] border-[#33261F]' : 'bg-white border-[#EAE1D5]'
+                        }`}
+                      >
+                        {(
+                          [
+                            { id: 'all', uk: 'Усі', ru: 'Все' },
+                            { id: 'chocolate', uk: 'Шоколад', ru: 'Шоколад' },
+                            { id: 'cakes', uk: 'Торти', ru: 'Торты' },
+                            { id: 'zefir', uk: 'Зефір', ru: 'Зефир' },
+                          ] as const
+                        ).map((tab) => {
+                          const active = showcaseTab === tab.id;
+                          return (
+                            <button
+                              key={tab.id}
+                              type="button"
+                              onClick={() => setShowcaseTab(tab.id)}
+                              className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
+                                active
+                                  ? 'bg-[#1E120D] text-white'
+                                  : isDark
+                                  ? 'text-[#C5B9AE] hover:text-white'
+                                  : 'text-[#574D46] hover:text-[#1E120D]'
+                              }`}
+                            >
+                              {lang === 'uk' ? tab.uk : tab.ru}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <Link
+                        href={getLocalizedHref('/tovary')}
+                        className={`text-xs sm:text-sm font-semibold whitespace-nowrap ml-1 transition-colors ${
+                          isDark ? 'text-[#E6BE7A] hover:underline' : 'text-[#B87A28] hover:text-[#9A631D]'
+                        }`}
+                      >
+                        {lang === 'uk' ? 'Усі товари →' : 'Все товары →'}
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Active Filter Banner */}
+                  {(selectedCity !== 'all' || selectedStory) && (
+                    <div
+                      className={`px-4 py-2.5 rounded-xl border flex items-center justify-between text-xs sm:text-sm ${
+                        isDark ? 'bg-[#1D1511] border-[#33261F]' : 'bg-white border-[#EAE1D5]'
+                      }`}
+                    >
+                      <span className="font-medium">
+                        {[
+                          selectedCity !== 'all'
+                            ? `${lang === 'uk' ? 'Місто:' : 'Город:'} ${localizeText(selectedCity, lang)}`
+                            : null,
+                          activeStoryObj
+                            ? `${lang === 'uk' ? 'Привід:' : 'Повод:'} ${lang === 'uk' ? activeStoryObj.uk : activeStoryObj.ru}`
+                            : null,
+                        ]
+                          .filter(Boolean)
+                          .join(' · ')}{' '}
+                        ({filteredShowcase.length})
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedCity('all');
+                          setSelectedStory(null);
+                          setShowcaseTab('all');
+                        }}
+                        className="text-[#B87A28] font-semibold hover:underline"
+                      >
+                        {lang === 'uk' ? 'Показати все' : 'Показать всё'}
+                      </button>
+                    </div>
+                  )}
+
+                  {displayShowcase.length === 0 ? (
+                    <div
+                      className={`rounded-2xl border p-8 text-center ${
+                        isDark ? 'bg-[#1D1511] border-[#33261F]' : 'bg-white border-[#EAE1D5]'
+                      }`}
+                    >
+                      <p className="font-serif text-lg font-semibold">
+                        {lang === 'uk'
+                          ? 'За цим фільтром зараз немає позицій на вітрині'
+                          : 'По этому фильтру сейчас нет позиций на витрине'}
+                      </p>
+                      <p className={`mt-1 text-sm ${isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'}`}>
+                        {lang === 'uk'
+                          ? 'Спробуйте обрати «Вся Україна» або залиште швидку заявку майстрам.'
+                          : 'Попробуйте выбрать «Вся Украина» или оставьте быструю заявку мастерам.'}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setSelectedCity('all');
+                          setSelectedStory(null);
+                          setShowcaseTab('all');
+                        }}
+                        className="mt-4 px-5 py-2 rounded-full btn-amber-2027 text-xs font-semibold"
+                      >
+                        {lang === 'uk' ? 'Показати все' : 'Показать всё'}
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                      {displayShowcase.map((item) => {
+                        const maker = initialMakers.find((m) => m.id === item.makerId);
+                        const href = maker
+                          ? `${lang === 'ru' ? '/ru' : ''}/maysternya/${maker.slug}`
+                          : getLocalizedHref(item.categoryHref);
+                        return (
+                          <Link
+                            key={item.id}
+                            href={href}
+                            className={`group flex flex-col overflow-hidden rounded-2xl border transition-all duration-200 ${
+                              isDark
+                                ? 'bg-[#1D1511] border-[#33261F] hover:border-[#D9A24A]/60'
+                                : 'bg-white border-[#EAE1D5] shadow-crisp hover:shadow-crispHover hover:border-[#D9A24A]'
+                            }`}
+                          >
+                            <div className={`relative h-48 overflow-hidden ${isDark ? 'bg-[#261B15]' : 'bg-[#FDF8F1]'}`}>
+                              <OptimizedImage
+                                src={item.imageUrl}
+                                alt={lang === 'uk' ? item.titleUk : item.titleRu}
+                                fill
+                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                                fallbackWidth={480}
+                                className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
+                              />
+                            </div>
+                            <div className="p-4 flex-1 flex flex-col justify-between">
+                              <div>
+                                <p className={`text-xs font-medium ${isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'}`}>
+                                  {lang === 'uk' ? item.makerNameUk : item.makerNameRu} ·{' '}
+                                  {lang === 'uk' ? item.cityUk : item.cityRu}
+                                </p>
+                                <h3 className="mt-1 font-serif font-semibold text-base leading-snug group-hover:text-[#B87A28] transition-colors">
+                                  {lang === 'uk' ? item.titleUk : item.titleRu}
+                                </h3>
+                              </div>
+
+                              <div className="mt-4">
+                                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#EAE1D5] dark:border-[#33261F]">
+                                  <div className="min-w-0">
+                                    <span className="text-base font-bold whitespace-nowrap">{item.priceUah} грн</span>
+                                    <span className={`text-xs ml-1 whitespace-nowrap ${isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'}`}>
+                                      · {item.weightGrams} г
+                                    </span>
+                                  </div>
+                                  <span
+                                    className={`px-2.5 py-0.5 rounded-full border text-[11px] font-bold whitespace-nowrap ${
+                                      isDark
+                                        ? 'bg-[#2C1F15] border-[#B87A28]/40 text-[#E6BE7A]'
+                                        : 'bg-[#FDF3E3] border-[#B87A28]/25 text-[#8C5A16]'
+                                    }`}
+                                  >
+                                    {item.pricePer100g} грн / 100 г
+                                  </span>
+                                </div>
+                                <div className="mt-2.5 flex items-center justify-between text-xs font-semibold group-hover:text-[#B87A28] transition-colors">
+                                  <span>{lang === 'uk' ? 'До майстерні →' : 'К мастерской →'}</span>
+                                </div>
+                              </div>
+                            </div>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {/* Sleek 1-Row Trust Strip (Champagne + Gold circular icon badges) */}
+                  <div
+                    className={`rounded-2xl border px-4 sm:px-6 py-3.5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 items-center ${
+                      isDark ? 'bg-[#1D1511] border-[#33261F]' : 'bg-white border-[#EAE1D5]'
+                    }`}
+                  >
+                    <div className="flex items-center gap-2.5">
+                      <span className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 text-[#D9A24A] ${isDark ? 'bg-[#261B15] border-[#33261F]' : 'bg-[#FDF8F1] border-[#EAE1D5]'}`}>
+                        <Calculator className="w-4 h-4" />
+                      </span>
+                      <span className="text-xs sm:text-sm font-semibold">
+                        {lang === 'uk' ? 'Чесна ціна за 100 г' : 'Честная цена за 100 г'}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <span className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 text-[#D9A24A] ${isDark ? 'bg-[#261B15] border-[#33261F]' : 'bg-[#FDF8F1] border-[#EAE1D5]'}`}>
+                        <ShieldCheck className="w-4 h-4" />
+                      </span>
+                      <span className="text-xs sm:text-sm font-semibold">
+                        {lang === 'uk' ? '100% какао-масло, без глазурі' : '100% какао-масло, без глазури'}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <span className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 text-[#D9A24A] ${isDark ? 'bg-[#261B15] border-[#33261F]' : 'bg-[#FDF8F1] border-[#EAE1D5]'}`}>
+                        <Check className="w-4 h-4" />
+                      </span>
+                      <span className="text-xs sm:text-sm font-semibold">
+                        {lang === 'uk' ? 'Напряму · 0% комісії' : 'Напрямую · 0% комиссии'}
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2.5">
+                      <span className={`w-8 h-8 rounded-full border flex items-center justify-center shrink-0 text-[#D9A24A] ${isDark ? 'bg-[#261B15] border-[#33261F]' : 'bg-[#FDF8F1] border-[#EAE1D5]'}`}>
+                        <MapPin className="w-4 h-4" />
+                      </span>
+                      <span className="text-xs sm:text-sm font-semibold">
+                        {lang === 'uk' ? 'Доставка по всій Україні' : 'Доставка по всей Украине'}
+                      </span>
+                    </div>
+                  </div>
+                </section>
+              );
+            })()}
+
+            <div className="mt-8 sm:mt-12 space-y-10">
+            {/* ===============================================================
+                DEEP BELGIAN CHOCOLATE FESTIVE BANNER
+            =============================================================== */}
+            <section className="dark-drama-bg rounded-3xl p-6 sm:p-10 lg:p-12 border border-[#E6BE7A]/25 overflow-hidden relative">
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                {/* Left Content */}
+                <div className="lg:col-span-7">
+                  <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-[#E6BE7A]/30 text-[#E6BE7A] text-[11px] sm:text-xs font-semibold tracking-wider uppercase">
+                    <span>
+                      {lang === 'uk'
+                        ? 'ІНДИВІДУАЛЬНІ ЗАМОВЛЕННЯ • 0% КОМІСІЇ'
+                        : 'ИНДИВИДУАЛЬНЫЕ ЗАКАЗЫ • 0% КОМИССИИ'}
                     </span>
                   </div>
+
+                  <h2 className="mt-4 font-serif font-semibold text-2xl sm:text-4xl leading-[1.15] text-[#FDF8F1] tracking-tight">
+                    {lang === 'uk' ? (
+                      <>
+                        Персональний підбір: 1 заявка — 3–5 пропозицій від{' '}
+                        <em className="italic font-semibold text-[#E6BE7A]">кондитерів</em>
+                      </>
+                    ) : (
+                      <>
+                        Персональный подбор: 1 заявка — 3–5 предложений от{' '}
+                        <em className="italic font-semibold text-[#E6BE7A]">кондитеров</em>
+                      </>
+                    )}
+                  </h2>
+
+                  <p className="mt-3.5 text-sm sm:text-base text-[#FDF8F1]/80 leading-relaxed max-w-xl">
+                    {lang === 'uk'
+                      ? 'Не пишіть у 10 різних Instagram-акаунтів вручну. Опишіть свято, бюджет і дату за 1 хвилину — перевірені локальні майстри самі надішлють фото робіт і точний розрахунок вартості напряму у Telegram або Viber.'
+                      : 'Не пишите в 10 разных Instagram-аккаунтов вручную. Опишите праздник, бюджет и дату за 1 минуту — проверенные локальные мастера сами пришлют фото работ и точный расчёт стоимости напрямую в Telegram или Viber.'}
+                  </p>
+
+                  {/* Gold Checkmarks */}
+                  <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-xs sm:text-sm text-[#FDF8F1]/90 font-medium">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Check className="w-4 h-4 text-[#E6BE7A]" />
+                      <span>{lang === 'uk' ? 'Відповідь за 1 годину' : 'Ответ за 1 час'}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Check className="w-4 h-4 text-[#E6BE7A]" />
+                      <span>{lang === 'uk' ? 'Без націнок' : 'Без наценок'}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Check className="w-4 h-4 text-[#E6BE7A]" />
+                      <span>{lang === 'uk' ? 'Перевірені майстерні' : 'Проверенные мастерские'}</span>
+                    </span>
+                  </div>
+
+                  {/* Buttons */}
+                  <div className="mt-6 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setTenderCategory('cake');
+                        setIsTenderModalOpen(true);
+                      }}
+                      className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full btn-amber-2027 text-sm font-semibold"
+                    >
+                      <span>{lang === 'uk' ? 'Залишити заявку безкоштовно' : 'Оставить заявку бесплатно'}</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setIsMethodologyModalOpen(true)}
+                      className="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-full bg-transparent border border-[#FDF8F1]/25 hover:border-[#E6BE7A] text-[#FDF8F1] text-sm font-medium transition-colors"
+                    >
+                      <span>{lang === 'uk' ? 'Як ми верифікуємо майстрів' : 'Как мы верифицируем мастеров'}</span>
+                    </button>
+                  </div>
                 </div>
-                <p className={`mt-3 text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'}`}>
-                  {lang === 'uk'
-                    ? 'Усі майстерні проходять перевірку сировини: виключно натуральне какао-масло (Barry Callebaut, Fino de Aroma), ягоди, горіхи та агар-агар. Жодних пальмових еквівалентів, штучних замінників чи дешевої кондитерської глазурі.'
-                    : 'Все мастерские проходят проверку сырья: исключительно натуральное какао-масло (Barry Callebaut, Fino de Aroma), ягоды, орехи и агар-агар. Никаких пальмовых эквивалентов, искусственных заменителей или дешевой кондитерской глазури.'}
-                </p>
+
+                {/* Right Framed Luxury Gift Photo */}
+                <div className="lg:col-span-5">
+                  <div className="relative rounded-2xl p-2 bg-white/5 border border-[#E6BE7A]/25">
+                    <div className="relative w-full h-56 sm:h-72 overflow-hidden rounded-xl">
+                      <OptimizedImage
+                        src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=900&q=85"
+                        alt={lang === 'uk' ? 'Святковий авторський торт' : 'Праздничный авторский торт'}
+                        fill
+                        sizes="(max-width: 1024px) 100vw, 40vw"
+                        fallbackWidth={700}
+                        className="object-cover object-center"
+                      />
+                    </div>
+                    <div className="absolute bottom-5 left-5 right-5 bg-[#1E120D]/90 backdrop-blur-md border border-[#E6BE7A]/30 rounded-xl px-4 py-2.5 flex items-center justify-between">
+                      <div>
+                        <p className="text-[11px] uppercase tracking-wider text-[#E6BE7A] font-semibold">
+                          {lang === 'uk' ? 'Приклад підбору' : 'Пример подбора'}
+                        </p>
+                        <p className="text-xs sm:text-sm text-[#FDF8F1] font-medium">
+                          {lang === 'uk' ? '4 пропозиції за 35 хв · Київ' : '4 предложения за 35 мин · Киев'}
+                        </p>
+                      </div>
+                      <span className="px-2.5 py-1 rounded-full bg-[#D9A24A]/20 text-[#E6BE7A] text-xs font-bold">
+                        0%
+                      </span>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
+            </section>
 
             {/* RECENTLY VIEWED MAKERS (if any in localStorage) */}
             {recentMakers.length > 0 && (
               <section
                 aria-label={lang === 'uk' ? 'Нещодавно переглянуті' : 'Недавно просмотренные'}
                 className={`rounded-2xl border px-4 py-3 flex items-center gap-2.5 overflow-x-auto no-scrollbar ${
-                  isDark ? 'bg-[#221711]/80 border-white/10' : 'bg-[#fefbf7]/90 border-[#e1d5c8] shadow-xs'
+                  isDark ? 'bg-[#1D1511]/80 border-white/10' : 'bg-[#FFFFFF]/90 border-[#EAE1D5] shadow-xs'
                 }`}
               >
-                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#b06a1e] shrink-0">
+                <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#B87A28] shrink-0">
                   <Clock className="w-3.5 h-3.5" />
                   <span>{lang === 'uk' ? 'Нещодавно переглянуті:' : 'Недавно просмотренные:'}</span>
                 </span>
@@ -2102,8 +2327,8 @@ export default function ChocoRadarApp({
                     href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${item.slug}`}
                     className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-bold transition ${
                       isDark
-                        ? 'bg-[#2e1e16] border-white/15 text-[#eee7dd] hover:border-[#e39851]'
-                        : 'bg-white border-[#d4c3b3] text-[#302016] hover:border-[#b06a1e] hover:bg-[#fff8ef]'
+                        ? 'bg-[#261B15] border-white/15 text-[#FDF8F1] hover:border-[#D9A24A]'
+                        : 'bg-white border-[#EAE1D5] text-[#1E120D] hover:border-[#B87A28] hover:bg-[#FDF3E3]'
                     }`}
                   >
                     <span className="truncate max-w-[180px]">
@@ -2118,16 +2343,21 @@ export default function ChocoRadarApp({
             )}
 
             {/* FLAGSHIP TOP-3 SHOWCASE ON HOME */}
-            <section className="space-y-5 pt-4">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#e1d5c8] pb-4">
+            <section className="space-y-5 pt-2">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#EAE1D5] dark:border-[#2E2621] pb-4">
                 <div>
-                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#b06a1e]">
-                    {lang === 'uk'
-                      ? 'Вибір редакції'
-                      : 'Выбор редакции'}
-                  </span>
-                  <h2 className="font-serif text-xl sm:text-3xl font-bold mt-0.5">
-                    {lang === 'uk'
+                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#B87A28]">
+                    <svg className="w-3.5 h-3.5 fill-[#D9A24A]" viewBox="0 0 20 20" aria-hidden="true">
+                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                    </svg>
+                    <span>{lang === 'uk' ? 'Вибір редакції' : 'Выбор редакции'}</span>
+                  </div>
+                  <h2 className="font-serif text-xl sm:text-2xl font-semibold tracking-[-0.015em] mt-0.5">
+                    {selectedCity !== 'all'
+                      ? lang === 'uk'
+                        ? `Три майстерні — ${selectedCity}`
+                        : `Три мастерские — ${localizeText(selectedCity, 'ru')}`
+                      : lang === 'uk'
                       ? 'Три майстерні, з яких варто почати'
                       : 'Три мастерские, с которых стоит начать'}
                   </h2>
@@ -2136,23 +2366,29 @@ export default function ChocoRadarApp({
                   <Link
                     href={getSectionHref('chocolate')}
                     onClick={() => handleSelectSection('chocolate')}
-                    className="rounded-full bg-[#f1e6da] hover:bg-[#e5d5c3] text-[#302016] px-4 py-2 text-xs font-extrabold transition"
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${
+                      isDark ? 'dark-btn-glass-pill' : 'btn-glass-pill'
+                    }`}
                   >
-                    🍫 {lang === 'uk' ? 'Шоколад →' : 'Шоколад →'}
+                    {lang === 'uk' ? 'Шоколад →' : 'Шоколад →'}
                   </Link>
                   <Link
                     href={getSectionHref('cakes')}
                     onClick={() => handleSelectSection('cakes')}
-                    className="rounded-full bg-[#f9e6ec] hover:bg-[#f2d0db] text-[#79243c] px-4 py-2 text-xs font-extrabold transition"
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${
+                      isDark ? 'dark-btn-glass-pill' : 'btn-glass-pill'
+                    }`}
                   >
-                    🎂 {lang === 'uk' ? 'Торти →' : 'Торты →'}
+                    {lang === 'uk' ? 'Торти →' : 'Торты →'}
                   </Link>
                   <Link
                     href={getSectionHref('zefir')}
                     onClick={() => handleSelectSection('zefir')}
-                    className="rounded-full bg-[#faebd7] hover:bg-[#f2dbc0] text-[#8c4f12] px-4 py-2 text-xs font-extrabold transition"
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${
+                      isDark ? 'dark-btn-glass-pill' : 'btn-glass-pill'
+                    }`}
                   >
-                    🌸 {lang === 'uk' ? 'Зефірні букети →' : 'Зефирные букеты →'}
+                    {lang === 'uk' ? 'Зефір →' : 'Зефир →'}
                   </Link>
                 </div>
               </div>
@@ -2161,6 +2397,7 @@ export default function ChocoRadarApp({
                 {homeTop3Makers.map((maker, idx) => renderMakerCard(maker, idx))}
               </div>
             </section>
+            </div>
           </div>
         ) : (
           /* =================================================================
@@ -2169,526 +2406,118 @@ export default function ChocoRadarApp({
              - Right Drawer Triggers (Assortment & Sommelier)
              - TOP-4 MAIN PRODUCERS for the chosen product!
           ================================================================= */
-          <div className="mx-auto max-w-7xl px-3 py-5 sm:px-6 sm:py-8 lg:px-8 space-y-6">
+          <div className="mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 lg:px-8 space-y-4">
             {visibleBreadcrumbs.length > 0 && (
               <Breadcrumbs items={visibleBreadcrumbs} isDark={isDark} />
             )}
 
-            {/* Top Navigation Bar & Right Drawer Triggers */}
+            {/* Compact Editorial Section Header (brings first 3 maker cards above the fold!) */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-2">
+              <div className="min-w-0">
+                <h1 className="font-serif text-2xl sm:text-3xl font-semibold leading-tight tracking-tight">
+                  {seoOverride?.h1Uk
+                    ? lang === 'uk'
+                      ? seoOverride.h1Uk
+                      : seoOverride.h1Ru || seoOverride.h1Uk
+                    : lang === 'uk'
+                    ? `${activeVariant.titleUk} — майстерні України`
+                    : `${activeVariant.titleRu} — мастерские Украины`}
+                  {selectedCity !== 'all' && !seoOverride?.h1Uk ? ` (${localizeText(selectedCity, lang)})` : ''}
+                </h1>
+                <p
+                  className={`text-xs sm:text-sm mt-1 line-clamp-2 max-w-3xl ${
+                    isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'
+                  }`}
+                >
+                  {seoOverride?.leadUk
+                    ? lang === 'uk'
+                      ? seoOverride.leadUk
+                      : seoOverride.leadRu || seoOverride.leadUk
+                    : lang === 'uk'
+                    ? activeVariant.shortDescUk
+                    : activeVariant.shortDescRu}
+                </p>
+              </div>
+              {seoOverride?.statsBanner ? (
+                <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold shrink-0">
+                  <span className={`rounded-full border px-2.5 py-1 ${isDark ? 'bg-[#1D1511] border-[#33261F] text-[#FDF8F1]' : 'bg-white border-[#EAE1D5] text-[#1E120D]'}`}>
+                    {seoOverride.statsBanner.makersCount} {lang === 'uk' ? 'майстерень' : 'мастерских'}
+                  </span>
+                  <span className={`rounded-full border px-2.5 py-1 ${isDark ? 'bg-[#2C1F15] border-[#B87A28]/40 text-[#E6BE7A]' : 'bg-[#FDF3E3] border-[#B87A28]/25 text-[#8C5A16]'}`}>
+                    {lang === 'uk'
+                      ? `від ${seoOverride.statsBanner.minPriceUah} грн`
+                      : `от ${seoOverride.statsBanner.minPriceUah} грн`}
+                  </span>
+                </div>
+              ) : (
+                <span className={`text-xs font-semibold shrink-0 ${isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'}`}>
+                  {filteredMakers.length} {lang === 'uk' ? 'майстерень · 0% комісії' : 'мастерских · 0% комиссии'}
+                </span>
+              )}
+            </div>
+
+            {/* Horizontal Subcategory Pills (Airbnb / Etsy style) */}
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap -mx-4 px-4 sm:mx-0 sm:px-0 pb-0.5">
+              {currentVariantsList.map((variant) => {
+                const isActive = variant.id === activeVariant.id;
+                return (
+                  <Link
+                    key={variant.id}
+                    href={getVariantUrl(variant)}
+                    onClick={() => handleSelectVariant(variant)}
+                    className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold border transition-colors ${
+                      isActive
+                        ? 'bg-[#1E120D] border-[#1E120D] text-white'
+                        : isDark
+                        ? 'bg-[#1D1511] border-[#33261F] text-[#C5B9AE] hover:border-[#D9A24A] hover:text-white'
+                        : 'bg-white border-[#EAE1D5] text-[#1E120D] hover:border-[#1E120D]'
+                    }`}
+                  >
+                    {lang === 'uk' ? variant.titleUk : variant.titleRu}
+                  </Link>
+                );
+              })}
+            </div>
+
+            {/* Sticky 1-Row Filter Toolbar */}
             <div
-              className={`rounded-3xl border p-4 sm:p-6 shadow-xs space-y-4 ${
-                isDark ? 'bg-[#261b16] border-white/15' : 'bg-[#fefbf7] border-[#e1d5c8]'
+              className={`sticky top-14 md:top-16 z-30 rounded-2xl border px-3 py-2 backdrop-blur-md flex items-center gap-2 flex-wrap lg:flex-nowrap justify-between shadow-crisp ${
+                isDark
+                  ? 'bg-[#140D0A]/95 border-[#33261F]'
+                  : 'bg-[#FDF8F1]/95 border-[#EAE1D5]'
               }`}
             >
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                {/* Back to Home & Section Switcher */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <Link
-                    href={getLocalizedHref('/')}
-                    onClick={() => setActiveSection('home')}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-extrabold border transition ${
-                      isDark
-                        ? 'bg-[#362820] border-white/15 text-[#eee7dd] hover:bg-[#462b1f]'
-                        : 'bg-[#f1e6da] border-[#d4c3b3] text-[#302016] hover:bg-[#e5d5c3]'
-                    }`}
-                  >
-                    <ArrowLeft className="w-3.5 h-3.5" />
-                    <span>{lang === 'uk' ? 'На головну' : 'На главную'}</span>
-                  </Link>
-
-                  <div className="flex items-center gap-1 rounded-full p-1 bg-[#f1e6da] dark:bg-[#1a120e]">
-                    <Link
-                      href={getSectionHref('chocolate')}
-                      onClick={() => handleSelectSection('chocolate')}
-                      className={`rounded-full px-3 py-1.5 text-xs font-extrabold transition ${
-                        activeSection === 'chocolate'
-                          ? 'bg-[#462b1f] text-white shadow-xs'
-                          : 'text-[#5a4638] hover:text-[#302016]'
-                      }`}
-                    >
-                      🍫 {lang === 'uk' ? 'Шоколад' : 'Шоколад'}
-                    </Link>
-                    <Link
-                      href={getSectionHref('cakes')}
-                      onClick={() => handleSelectSection('cakes')}
-                      className={`rounded-full px-3 py-1.5 text-xs font-extrabold transition ${
-                        activeSection === 'cakes'
-                          ? 'bg-[#c75b7a] text-white shadow-xs'
-                          : 'text-[#5a4638] hover:text-[#302016]'
-                      }`}
-                    >
-                      🎂 {lang === 'uk' ? 'Торти' : 'Торты'}
-                    </Link>
-                    <Link
-                      href={getSectionHref('zefir')}
-                      onClick={() => handleSelectSection('zefir')}
-                      className={`rounded-full px-3 py-1.5 text-xs font-extrabold transition ${
-                        activeSection === 'zefir'
-                          ? 'bg-[#b06a1e] text-white shadow-xs'
-                          : 'text-[#5a4638] hover:text-[#302016]'
-                      }`}
-                    >
-                      🌸 {lang === 'uk' ? 'Зефір' : 'Зефир'}
-                    </Link>
-                  </div>
-                </div>
-
-                {/* Right Slide-Over Drawer Buttons */}
-                <div className="flex flex-wrap items-center gap-2">
-                  <button
-                    onClick={() => {
-                      setDrawerSectionTab(activeSection);
-                      setIsAssortmentDrawerOpen(true);
-                    }}
-                    className={`inline-flex items-center gap-2 rounded-full border-2 px-4 py-2 text-xs font-extrabold transition shadow-xs ${
-                      isDark
-                        ? 'bg-[#362820] border-[#e39851] text-[#f0a556]'
-                        : 'bg-white border-[#462b1f] text-[#302016] hover:bg-[#f1e6da]'
-                    }`}
-                  >
-                    <LayoutList className="w-4 h-4 text-[#b06a1e]" />
-                    <span>
-                      {lang === 'uk'
-                        ? 'Асортимент продукції'
-                        : 'Ассортимент продукции'}
-                    </span>
-                  </button>
-
-                  <button
-                    onClick={() => setIsSommelierDrawerOpen(true)}
-                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#b06a1e] to-[#8c4f12] hover:brightness-110 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition"
-                  >
-                    <Wand2 className="w-4 h-4" />
-                    <span>
-                      {lang === 'uk'
-                        ? 'Підбір з Сомельє'
-                        : 'Подбор с Сомелье'}
-                    </span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Section Title & Step 1 Instruction */}
-              <div className="pt-2 border-t border-[#e1d5c8]/60">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <div>
-                    <div className="text-xs font-extrabold uppercase tracking-wider text-[#b06a1e]">
-                      {activeSection === 'chocolate'
-                        ? lang === 'uk'
-                          ? '🍫 Розділ: Крафтовий шоколад та цукерки'
-                          : '🍫 Раздел: Крафтовый шоколад и конфеты'
-                        : activeSection === 'cakes'
-                        ? lang === 'uk'
-                          ? '🎂 Розділ: Авторські торти та десерти на замовлення'
-                          : '🎂 Раздел: Авторские торты и десерты на заказ'
-                        : lang === 'uk'
-                        ? '🌸 Розділ: Крафтовий зефір, зефірні букети та пастила'
-                        : '🌸 Раздел: Крафтовый зефир, зефирные букеты и пастила'}
-                    </div>
-                    <h1 className="font-serif text-2xl sm:text-3xl font-bold leading-tight mt-1">
-                      {seoOverride?.h1Uk
-                        ? lang === 'uk'
-                          ? seoOverride.h1Uk
-                          : seoOverride.h1Ru || seoOverride.h1Uk
-                        : lang === 'uk'
-                        ? `${activeVariant.titleUk} — кращі крафтові виробники України`
-                        : `${activeVariant.titleRu} — лучшие крафтовые производители Украины`}
-                    </h1>
-                    <p
-                      className={`text-xs sm:text-sm mt-1 max-w-3xl leading-relaxed ${
-                        isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'
-                      }`}
-                    >
-                      {seoOverride?.leadUk
-                        ? lang === 'uk'
-                          ? seoOverride.leadUk
-                          : seoOverride.leadRu || seoOverride.leadUk
-                        : lang === 'uk'
-                        ? activeVariant.shortDescUk
-                        : activeVariant.shortDescRu}
-                    </p>
-                    {seoOverride?.statsBanner && (
-                      <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] sm:text-xs font-bold">
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 ${
-                            isDark
-                              ? 'bg-[#261b16] border-white/15 text-[#eee7dd]'
-                              : 'bg-[#fefbf7] border-[#d9c8b8] text-[#302016]'
-                          }`}
-                        >
-                          ✅{' '}
-                          {seoOverride.statsBanner.cityLabelUk
-                            ? seoOverride.statsBanner.localCount && seoOverride.statsBanner.localCount > 0
-                              ? lang === 'uk'
-                                ? `${seoOverride.statsBanner.localCount} локальних + ${seoOverride.statsBanner.makersCount} у каталозі`
-                                : `${seoOverride.statsBanner.localCount} локальных + ${seoOverride.statsBanner.makersCount} в каталоге`
-                              : lang === 'uk'
-                              ? `${seoOverride.statsBanner.makersCount} майстерень із доставкою у ${seoOverride.statsBanner.cityLabelUk}`
-                              : `${seoOverride.statsBanner.makersCount} мастерских с доставкой в ${seoOverride.statsBanner.cityLabelRu || seoOverride.statsBanner.cityLabelUk}`
-                            : lang === 'uk'
-                            ? `${seoOverride.statsBanner.makersCount} перевірених майстерень`
-                            : `${seoOverride.statsBanner.makersCount} проверенных мастерских`}
-                        </span>
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 ${
-                            isDark
-                              ? 'bg-[#261b16] border-white/15 text-[#e39851]'
-                              : 'bg-[#fff8ef] border-[#e39851]/40 text-[#8b4c10]'
-                          }`}
-                        >
-                          💰{' '}
-                          {lang === 'uk'
-                            ? `Ціни: від ${seoOverride.statsBanner.minPriceUah} до ${seoOverride.statsBanner.maxPriceUah} грн`
-                            : `Цены: от ${seoOverride.statsBanner.minPriceUah} до ${seoOverride.statsBanner.maxPriceUah} грн`}
-                        </span>
-                        <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-3 py-1 ${
-                            isDark
-                              ? 'bg-[#261b16] border-white/15 text-[#9fd8b1]'
-                              : 'bg-[#effaf3] border-[#75be8f]/40 text-[#1d6438]'
-                          }`}
-                        >
-                          🤝 {lang === 'uk' ? '0% комісії • напряму' : '0% комиссии • напрямую'}
-                        </span>
-                      </div>
-                    )}
-                    <p className={`${seoOverride ? 'hidden sm:block' : ''} text-xs sm:text-sm font-bold text-[#b06a1e] mt-1.5`}>
-                      {lang === 'uk'
-                        ? 'Крок 1. Оберіть потрібний варіант продукту:'
-                        : 'Шаг 1. Выберите нужный вариант продукта:'}
-                    </p>
-                  </div>
-
-                  <button
-                    onClick={() => {
-                      setDrawerSectionTab(activeSection);
-                      setIsAssortmentDrawerOpen(true);
-                    }}
-                    className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-[#b06a1e]/40 bg-white dark:bg-[#261b16] px-3.5 py-1.5 text-xs font-bold text-[#b06a1e] hover:bg-[#fff8ef] transition self-start sm:self-center shadow-xs"
-                  >
-                    <LayoutList className="w-3.5 h-3.5 text-[#b06a1e]" />
-                    <span>{lang === 'uk' ? 'Асортимент та склад' : 'Ассортимент и состав'}</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* MOBILE COMPACT FILTER BAR FOR SEO LANDING PAGES (brings #1 maker card above the fold) */}
-              {seoOverride && (
-                <div
-                  className={`sm:hidden flex items-center justify-between gap-2 rounded-2xl border px-3.5 py-2.5 text-xs ${
-                    isDark
-                      ? 'bg-[#1a120e] border-white/15 text-[#eee7dd]'
-                      : 'bg-white border-[#e1d5c8] text-[#302016]'
-                  }`}
-                >
-                  <div className="min-w-0 truncate font-bold">
-                    <span>{activeVariant.emoji} </span>
-                    <span>
-                      {selectedCity !== 'all'
-                        ? localizeText(selectedCity, lang)
-                        : lang === 'uk'
-                        ? 'Вся Україна'
-                        : 'Вся Украина'}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setShowMobileFilters((prev) => !prev)}
-                    className="shrink-0 inline-flex items-center gap-1.5 rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-3 py-1.5 text-[11px] font-extrabold shadow-xs transition"
-                  >
-                    <Filter className="w-3 h-3" />
-                    <span>
-                      {showMobileFilters
-                        ? lang === 'uk'
-                          ? 'Сховати фільтр ▴'
-                          : 'Скрыть фильтр ▴'
-                        : lang === 'uk'
-                        ? 'Змінити фільтр ▾'
-                        : 'Изменить фильтр ▾'}
-                    </span>
-                  </button>
-                </div>
-              )}
-
-              <div className={!seoOverride || showMobileFilters ? 'space-y-3' : 'hidden sm:block space-y-3'}>
-
-              {/* COMPACT PRODUCT VARIANT SELECTOR: ONLY 1 ACTIVE ROW VISIBLE, OTHERS IN DROPDOWN MENU */}
-              <div
-                ref={variantDropdownRef}
-                className="relative"
-                onMouseEnter={() => setIsVariantDropdownOpen(true)}
-                onMouseLeave={() => setIsVariantDropdownOpen(false)}
-              >
-                {/* 1 Selected Active Row */}
+              <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar whitespace-nowrap min-w-0 flex-1">
+                {/* City selector button */}
                 <button
                   type="button"
-                  onClick={() => setIsVariantDropdownOpen((prev) => !prev)}
-                  className="w-full text-left rounded-2xl border-2 p-3 sm:p-3.5 transition-all flex items-center justify-between gap-3 shadow-md bg-gradient-to-br from-[#462b1f] to-[#2e190d] text-white border-[#e39851] ring-2 ring-[#e39851]/30"
-                >
-                  <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                    <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl overflow-hidden shrink-0 border border-white/20 bg-[#3a2113]">
-                      <OptimizedImage
-                        src={activeVariant.imageUrl}
-                        alt={lang === 'uk' ? activeVariant.titleUk : activeVariant.titleRu}
-                        fill
-                        sizes="64px"
-                        fallbackWidth={150}
-                        className="object-cover object-center"
-                      />
-                      <span className="absolute bottom-0.5 right-0.5 text-xs sm:text-sm bg-black/60 backdrop-blur-xs rounded-md px-1 text-white">
-                        {activeVariant.emoji}
-                      </span>
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2">
-                        <span className="font-extrabold text-sm sm:text-base leading-tight">
-                          {lang === 'uk' ? activeVariant.titleUk : activeVariant.titleRu}
-                        </span>
-                        <span className="hidden sm:inline-flex rounded-full bg-[#e39851] text-[#26140b] text-[10px] font-extrabold px-2 py-0.5 shrink-0">
-                          {lang === 'uk' ? 'Обрано' : 'Выбрано'}
-                        </span>
-                      </div>
-                      <p className="text-[11px] sm:text-xs text-[#f5c492] line-clamp-1 sm:line-clamp-2 mt-0.5 leading-snug">
-                        {lang === 'uk' ? activeVariant.shortDescUk : activeVariant.shortDescRu}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="shrink-0 flex items-center gap-1.5 rounded-full bg-[#e39851] hover:bg-[#f0a556] text-[#26140b] px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs font-extrabold shadow-sm transition">
-                    <span>
-                      {lang === 'uk'
-                        ? `Змінити (${currentVariantsList.length - 1})`
-                        : `Изменить (${currentVariantsList.length - 1})`}
-                    </span>
-                    <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-300 ${
-                        isVariantDropdownOpen ? 'rotate-180' : ''
-                      }`}
-                    />
-                  </div>
-                </button>
-
-                {/* Dropdown Menu of Other Variants (6 for choco, 3 for cakes, 2 for zefir) */}
-                {isVariantDropdownOpen && (
-                  <div className="absolute top-full left-0 right-0 z-40 mt-1.5 rounded-2xl border-2 border-[#b06a1e]/40 bg-[#fefbf7] dark:bg-[#1f140e] shadow-2xl p-2 sm:p-2.5 space-y-1.5 max-h-[75vh] overflow-y-auto animate-slide-in-right sm:animate-none">
-                    <div className="px-2 py-1 text-[11px] font-bold text-[#8c5225] dark:text-[#e39851] uppercase tracking-wider flex items-center justify-between border-b border-[#e1d5c8]/60 pb-1.5">
-                      <span>{lang === 'uk' ? 'Оберіть потрібний варіант продукту:' : 'Выберите нужный вариант продукта:'}</span>
-                      <span className="text-[10px] opacity-75">
-                        {currentVariantsList.length - 1} {lang === 'uk' ? 'інших варіантів у меню' : 'других вариантов в меню'}
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-1.5 pt-1">
-                      {currentVariantsList
-                        .filter((v) => v.id !== activeVariant.id)
-                        .map((variant) => (
-                          <Link
-                            key={variant.id}
-                            href={getVariantUrl(variant)}
-                            onClick={() => {
-                              handleSelectVariant(variant);
-                              setIsVariantDropdownOpen(false);
-                            }}
-                            className={`w-full text-left rounded-xl p-2.5 transition-all flex items-center gap-3 ${
-                              isDark
-                                ? 'bg-[#180f0b] text-[#eee7dd] hover:bg-[#2e1d15] hover:border-[#e39851]'
-                                : 'bg-white text-[#302016] hover:bg-[#f6eee3] border border-[#e8dccf] hover:border-[#b06a1e]'
-                            }`}
-                          >
-                            <div className="relative w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-black/10 bg-[#3a2113]">
-                              <OptimizedImage
-                                src={variant.imageUrl}
-                                alt={lang === 'uk' ? variant.titleUk : variant.titleRu}
-                                fill
-                                sizes="48px"
-                                fallbackWidth={120}
-                                className="object-cover object-center"
-                              />
-                              <span className="absolute bottom-0 right-0 text-[10px] bg-black/60 rounded px-1 text-white">
-                                {variant.emoji}
-                              </span>
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <div className="flex items-center justify-between gap-2">
-                                <span className="font-bold text-xs sm:text-sm leading-tight">
-                                  {lang === 'uk' ? variant.titleUk : variant.titleRu}
-                                </span>
-                                <span className="text-[11px] font-bold text-[#b06a1e] opacity-85 shrink-0 flex items-center gap-1">
-                                  <span>{lang === 'uk' ? 'Перейти' : 'Перейти'}</span>
-                                  <ArrowRight className="w-3.5 h-3.5" />
-                                </span>
-                              </div>
-                              <p className="text-[11px] text-[#4a382e] dark:text-[#d4c9be] line-clamp-1 mt-0.5">
-                                {lang === 'uk' ? variant.shortDescUk : variant.shortDescRu}
-                              </p>
-                            </div>
-                          </Link>
-                        ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Quick City Filter Pills on Section Page */}
-              <div className="flex items-center gap-1.5 flex-wrap pt-1">
-                <span className="text-xs font-bold text-[#b06a1e] shrink-0 flex items-center gap-1 mr-1">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>{lang === 'uk' ? 'Місто:' : 'Город:'}</span>
-                </span>
-                {popularCities.slice(0, 6).map((city) => {
-                  const active = selectedCity === city.id;
-                  return (
-                    <button
-                      key={city.id}
-                      onClick={() => setSelectedCity(city.id)}
-                      className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition ${
-                        active
-                          ? 'btn-pill-active'
-                          : isDark
-                          ? 'dark-btn-glass-pill'
-                          : 'btn-glass-pill'
-                      }`}
-                    >
-                      {lang === 'uk' ? city.uk : city.ru}
-                    </button>
-                  );
-                })}
-                <button
                   onClick={() => setIsCitySelectorModalOpen(true)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-bold transition flex items-center gap-1.5 ${
-                    selectedCity !== 'all' && !popularCities.slice(0, 6).some((c) => c.id === selectedCity)
-                      ? 'btn-amber-2027'
+                  className={`shrink-0 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold border transition-colors ${
+                    selectedCity !== 'all'
+                      ? 'btn-pill-active'
                       : isDark
-                      ? 'dark-btn-glass-pill text-[#f0a556]'
-                      : 'btn-glass-pill text-[#b06a1e]'
+                      ? 'bg-[#1D1511] border-[#33261F] text-[#FDF8F1] hover:border-[#D9A24A]'
+                      : 'bg-white border-[#EAE1D5] text-[#1E120D] hover:border-[#1E120D]'
                   }`}
                 >
-                  <Search className="w-3.5 h-3.5" />
+                  <MapPin className="w-3.5 h-3.5 text-[#B87A28]" />
                   <span>
-                    {selectedCity !== 'all' && !popularCities.slice(0, 6).some((c) => c.id === selectedCity)
+                    {selectedCity !== 'all'
                       ? localizeText(selectedCity, lang)
-                      : formatCitiesButtonText(popularCities.filter((c) => c.id !== 'all').length, lang)}
+                      : lang === 'uk'
+                      ? 'Вся Україна'
+                      : 'Вся Украина'}
                   </span>
+                  <ChevronDown className="w-3.5 h-3.5 opacity-60" />
                 </button>
-              </div>
 
-              {/* Inline Filter & Sort Bar */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 pt-2 border-t border-[#e1d5c8]/60 dark:border-white/10">
-                <div className="relative flex-1">
-                  <Search className="w-3.5 h-3.5 text-[#b06a1e] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                  <input
-                    type="search"
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                    placeholder={
-                      lang === 'uk'
-                        ? 'Пошук майстерні або міста...'
-                        : 'Поиск мастерской или города...'
-                    }
-                    aria-label={
-                      lang === 'uk'
-                        ? 'Пошук майстерні або міста'
-                        : 'Поиск мастерской или города'
-                    }
-                    className={`w-full rounded-full border pl-9 pr-8 py-2 text-xs font-medium outline-none transition ${
-                      isDark
-                        ? 'bg-[#1a120e] border-white/15 text-[#eee7dd] placeholder:text-[#8c7a6b] focus:border-[#e39851]'
-                        : 'bg-white border-[#d4c3b3] text-[#302016] placeholder:text-[#8c7a6b] focus:border-[#b06a1e]'
-                    }`}
-                  />
-                  {searchQuery && (
-                    <button
-                      type="button"
-                      onClick={() => setSearchQuery('')}
-                      aria-label={lang === 'uk' ? 'Очистити пошук' : 'Очистить поиск'}
-                      className="absolute right-2.5 top-1/2 -translate-y-1/2 p-1 text-[#7a6858] hover:text-[#b06a1e]"
-                    >
-                      <X className="w-3.5 h-3.5" />
-                    </button>
-                  )}
-                </div>
-
-                <div className="flex items-center gap-2 flex-wrap">
-                  <button
-                    type="button"
-                    onClick={() => setOnlyFavorites((prev) => !prev)}
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold border transition ${
-                      onlyFavorites
-                        ? 'bg-[#c75b7a] border-[#c75b7a] text-white shadow-xs'
-                        : isDark
-                        ? 'bg-[#2a1d17] border-white/15 text-[#eee7dd] hover:border-[#c75b7a]'
-                        : 'bg-white border-[#d4c3b3] text-[#462b1f] hover:border-[#c75b7a]'
-                    }`}
-                  >
-                    <Heart
-                      className={`w-3.5 h-3.5 ${
-                        onlyFavorites || favoriteMakerIds.length > 0 ? 'fill-current' : ''
-                      }`}
-                    />
-                    <span>
-                      {lang === 'uk' ? 'Обрані' : 'Избранное'}
-                      {favoriteMakerIds.length > 0 ? ` (${favoriteMakerIds.length})` : ''}
-                    </span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setSortMode((prev) => (prev === 'recommended' ? 'rating' : 'recommended'))
-                    }
-                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold border transition ${
-                      sortMode === 'rating'
-                        ? 'bg-[#b06a1e] border-[#b06a1e] text-white shadow-xs'
-                        : isDark
-                        ? 'bg-[#2a1d17] border-white/15 text-[#eee7dd] hover:border-[#e39851]'
-                        : 'bg-white border-[#d4c3b3] text-[#462b1f] hover:border-[#b06a1e]'
-                    }`}
-                  >
-                    <SlidersHorizontal className="w-3.5 h-3.5" />
-                    <span>
-                      {sortMode === 'recommended'
-                        ? lang === 'uk'
-                          ? 'Рекомендовані'
-                          : 'Рекомендуемые'
-                        : lang === 'uk'
-                        ? 'За рейтингом ★'
-                        : 'По рейтингу ★'}
-                    </span>
-                  </button>
-                </div>
-              </div>
-
-              {/* Quick Buyer Filters */}
-              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#e1d5c8]/40 dark:border-white/10">
-                <span className="text-[11px] font-bold text-[#7a6858] dark:text-[#d4c9be] mr-1 shrink-0">
-                  {lang === 'uk' ? 'Швидкий вибір:' : 'Быстрый выбор:'}
-                </span>
+                {/* Quick buyer filters */}
                 {(
                   [
-                    {
-                      key: 'sameDay' as const,
-                      uk: '⚡ Терміново / в наявності',
-                      ru: '⚡ Срочно / в наличии',
-                      count: quickFilterCounts.sameDay,
-                    },
-                    {
-                      key: 'novaPoshta' as const,
-                      uk: '📦 Нова Пошта',
-                      ru: '📦 Новая Почта',
-                      count: quickFilterCounts.novaPoshta,
-                    },
-                    {
-                      key: 'under1000' as const,
-                      uk: '💰 До 1000 грн',
-                      ru: '💰 До 1000 грн',
-                      count: quickFilterCounts.under1000,
-                    },
-                    {
-                      key: 'sugarFree' as const,
-                      uk: '🌿 Без цукру / ПП',
-                      ru: '🌿 Без сахара / ПП',
-                      count: quickFilterCounts.sugarFree,
-                    },
+                    { key: 'sameDay' as const, uk: 'Терміново', ru: 'Срочно', count: quickFilterCounts.sameDay },
+                    { key: 'novaPoshta' as const, uk: 'Нова Пошта', ru: 'Новая Почта', count: quickFilterCounts.novaPoshta },
+                    { key: 'under1000' as const, uk: 'До 1000 грн', ru: 'До 1000 грн', count: quickFilterCounts.under1000 },
+                    { key: 'sugarFree' as const, uk: 'Без цукру', ru: 'Без сахара', count: quickFilterCounts.sugarFree },
                   ] as const
                 ).map((qf) => {
                   const isActive = activeQuickFilters.includes(qf.key);
@@ -2700,313 +2529,184 @@ export default function ChocoRadarApp({
                       disabled={isDisabled}
                       onClick={() => toggleQuickFilter(qf.key)}
                       aria-pressed={isActive}
-                      className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-bold border transition ${
+                      className={`shrink-0 inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold border transition-colors ${
                         isActive
-                          ? 'bg-[#462b1f] border-[#462b1f] text-white shadow-xs dark:bg-[#e39851] dark:border-[#e39851] dark:text-[#1a110b]'
+                          ? 'bg-[#1E120D] border-[#1E120D] text-white'
                           : isDisabled
-                          ? 'opacity-45 cursor-not-allowed bg-transparent border-[#d4c3b3]/60 text-[#7a6858] dark:border-white/10 dark:text-[#9c8b7b]'
+                          ? 'opacity-40 cursor-not-allowed bg-transparent border-[#EAE1D5] text-[#574D46] dark:border-[#33261F]'
                           : isDark
-                          ? 'bg-[#2a1d17] border-white/15 text-[#eee7dd] hover:border-[#e39851]'
-                          : 'bg-white border-[#d4c3b3] text-[#462b1f] hover:border-[#b06a1e]'
+                          ? 'bg-[#1D1511] border-[#33261F] text-[#C5B9AE] hover:border-[#D9A24A] hover:text-white'
+                          : 'bg-white border-[#EAE1D5] text-[#1E120D] hover:border-[#1E120D]'
                       }`}
                     >
                       <span>{lang === 'uk' ? qf.uk : qf.ru}</span>
-                      <span className={`text-[10px] ${isActive ? 'opacity-85' : 'opacity-65'}`}>
-                        ({qf.count})
-                      </span>
+                      <span className="text-[10px] opacity-65">{qf.count}</span>
                     </button>
                   );
                 })}
-                {activeQuickFilters.length > 0 && (
+
+                {(selectedCity !== 'all' || activeQuickFilters.length > 0 || onlyFavorites || searchQuery.trim() !== '') && (
                   <button
                     type="button"
-                    onClick={() => setActiveQuickFilters([])}
-                    className="inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold text-[#b06a1e] hover:bg-[#b06a1e]/10 transition"
+                    onClick={() => {
+                      setSelectedCity('all');
+                      setActiveQuickFilters([]);
+                      setOnlyFavorites(false);
+                      setSearchQuery('');
+                    }}
+                    className="shrink-0 inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold text-[#B87A28] hover:underline"
                   >
                     <X className="w-3 h-3" />
                     <span>{lang === 'uk' ? 'Скинути' : 'Сбросить'}</span>
                   </button>
                 )}
               </div>
+
+              {/* Right controls: inline search, sort, gift finder */}
+              <div className="flex items-center gap-1.5 shrink-0 w-full lg:w-auto justify-between lg:justify-end">
+                <div className="relative flex-1 lg:flex-none lg:w-48">
+                  <Search className="w-3.5 h-3.5 text-[#574D46] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
+                  <input
+                    type="search"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
+                    placeholder={lang === 'uk' ? 'Назва або місто...' : 'Название или город...'}
+                    aria-label={lang === 'uk' ? 'Пошук майстерні або міста' : 'Поиск мастерской или города'}
+                    className={`w-full rounded-full border pl-8 pr-3 py-1.5 text-xs font-medium outline-none transition ${
+                      isDark
+                        ? 'bg-[#1D1511] border-[#33261F] text-[#FDF8F1] focus:border-[#D9A24A]'
+                        : 'bg-white border-[#EAE1D5] text-[#1E120D] focus:border-[#B87A28]'
+                    }`}
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setSortMode((prev) => (prev === 'recommended' ? 'rating' : 'recommended'))}
+                  className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold border transition shrink-0 ${
+                    sortMode === 'rating'
+                      ? 'bg-[#1E120D] border-[#1E120D] text-white'
+                      : isDark
+                      ? 'dark-btn-glass-pill'
+                      : 'btn-glass-pill'
+                  }`}
+                >
+                  <SlidersHorizontal className="w-3.5 h-3.5" />
+                  <span className="hidden sm:inline">
+                    {sortMode === 'recommended'
+                      ? lang === 'uk'
+                        ? 'Рекомендовані'
+                        : 'Рекомендуемые'
+                      : lang === 'uk'
+                      ? 'Рейтинг ★'
+                      : 'Рейтинг ★'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setIsSommelierDrawerOpen(true)}
+                  className="inline-flex items-center gap-1.5 rounded-full btn-amber-2027 px-3.5 py-1.5 text-xs font-semibold shrink-0"
+                >
+                  <Gift className="w-3.5 h-3.5 text-[#E6BE7A]" />
+                  <span>{lang === 'uk' ? 'Підбір' : 'Подбор'}</span>
+                </button>
               </div>
             </div>
 
-            {/* ===============================================================
-                STEP 2 OUTPUT: 3 MAIN PRODUCERS + DIRECTORY LIST
-            =============================================================== */}
-            <section id="makers-section" className="space-y-6">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#e1d5c8] pb-4">
-                <div>
-                  <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#b06a1e]">
-                    <Crown className="w-4 h-4" />
-                    <span>
-                      {lang === 'uk'
-                        ? 'Крок 2. 3 основні виробники напрямку'
-                        : 'Шаг 2. 3 основных производителя направления'}
-                    </span>
-                  </span>
-                  <h2 className="mt-1 font-serif text-xl sm:text-3xl font-bold">
-                    {lang === 'uk'
-                      ? `3 основні виробники: «${activeVariant.titleUk}»`
-                      : `3 основных производителя: «${activeVariant.titleRu}»`}
-                    {selectedCity !== 'all' ? ` (${localizeText(selectedCity, lang)})` : ''}
-                  </h2>
-                  <p className="text-xs sm:text-sm opacity-80 mt-1">
-                    {filteredMakers.length > 3
-                      ? lang === 'uk'
-                        ? 'ТОП-3 рекомендовані виробники обраного продукту. Нижче представлені всі інші перевірені майстерні списком.'
-                        : 'ТОП-3 рекомендованных производителя выбранного продукта. Ниже представлены все остальные проверенные мастерские списком.'
-                      : lang === 'uk'
-                      ? 'Перевірені виробники обраного продукту в цьому місті з прямими контактами без комісії.'
-                      : 'Проверенные производители выбранного продукта в этом городе с прямыми контактами без комиссии.'}
-                  </p>
-                </div>
-              </div>
-
+            {/* MAKERS GRID (9 cards by default + Load More 12 + Smart Nova Poshta Fallback) */}
+            <section id="makers-section" className="space-y-6 pt-1">
               {filteredMakers.length === 0 ? (
-                <div
-                  className={`rounded-3xl border p-8 text-center space-y-3 ${
-                    isDark
-                      ? 'border-white/15 bg-[#221711] text-[#eee7dd]'
-                      : 'border-[#e1d5c8] bg-[#fefbf7] text-[#302016]'
-                  }`}
-                >
-                  <p className="text-base font-bold">
-                    {activeQuickFilters.length > 0
-                      ? lang === 'uk'
-                        ? 'За обраними швидкими фільтрами майстерень не знайдено'
-                        : 'По выбранным быстрым фильтрам мастерских не найдено'
-                      : onlyFavorites
-                      ? lang === 'uk'
-                        ? 'У вибраному ще немає майстерень цієї рубрики'
-                        : 'В избранном еще нет мастерских этой рубрики'
-                      : searchQuery.trim() !== ''
-                      ? lang === 'uk'
-                        ? `За запитом «${searchQuery}» майстерень не знайдено`
-                        : `По запросу «${searchQuery}» мастерских не найдено`
-                      : lang === 'uk'
-                      ? 'У вибраному місті майстерень цієї рубрики не знайдено'
-                      : 'В выбранном городе мастерских этой рубрики не найдено'}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSelectedCity('all');
-                      setSearchQuery('');
-                      setOnlyFavorites(false);
-                      setActiveQuickFilters([]);
-                    }}
-                    className="rounded-full bg-[#462b1f] hover:bg-[#b06a1e] px-5 py-2.5 text-xs font-bold text-white transition"
-                  >
-                    {lang === 'uk'
-                      ? 'Скинути фільтри та показати всю Україну'
-                      : 'Сбросить фильтры и показать всю Украину'}
-                  </button>
-                </div>
-              ) : (
-                <>
-                  {/* THE TOP 3 MAIN PRODUCERS (3 CARDS) */}
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-                    {filteredMakers.slice(0, 3).map((maker, idx) => renderMakerCard(maker, idx))}
-                  </div>
-
-                  {/* REMAINING PRODUCERS AS A COLLAPSIBLE DIRECTORY LIST */}
-                  {filteredMakers.length > 3 && (
-                    <div className="space-y-4 pt-6 border-t border-[#e1d5c8]">
-                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#fbf6ee] dark:bg-[#261b16] rounded-2xl p-4 sm:p-5 border border-[#e1d5c8] dark:border-white/10">
-                        <div>
-                          <h3 className="font-serif text-lg sm:text-xl font-bold flex items-center gap-2">
-                            <span>
-                              {lang === 'uk'
-                                ? 'Інші перевірені майстерні рубрики'
-                                : 'Другие проверенные мастерские рубрики'}
-                            </span>
-                            <span className="rounded-full bg-[#f1e6da] dark:bg-[#362820] text-[#462b1f] dark:text-[#f0a556] text-xs font-extrabold px-2.5 py-0.5">
-                              {filteredMakers.length - 3}
-                            </span>
-                          </h3>
-                          <p className="text-xs opacity-75 mt-0.5">
-                            {lang === 'uk'
-                              ? 'Повний список майстерень з прямими переходами до замовлення'
-                              : 'Полный список мастерских с прямыми переходами к заказу'}
-                          </p>
+                (() => {
+                  const npAlternatives = initialMakers
+                    .filter((m) => m.categories.includes(activeVariant.categorySlug) && m.hasNovaPoshta)
+                    .sort((a, b) => b.rating - a.rating)
+                    .slice(0, 3);
+                  return (
+                    <div className="space-y-6">
+                      <div
+                        className={`rounded-2xl border p-6 sm:p-8 text-center space-y-3 ${
+                          isDark
+                            ? 'border-[#33261F] bg-[#1D1511] text-[#FDF8F1]'
+                            : 'border-[#EAE1D5] bg-white text-[#1E120D]'
+                        }`}
+                      >
+                        <p className="font-serif text-lg sm:text-xl font-semibold">
+                          {selectedCity !== 'all'
+                            ? lang === 'uk'
+                              ? `У місті ${selectedCity} за цими фільтрами майстерень не знайдено`
+                              : `В городе ${localizeText(selectedCity, 'ru')} по этим фильтрам мастерских не найдено`
+                            : lang === 'uk'
+                            ? 'За обраними фільтрами майстерень не знайдено'
+                            : 'По выбранным фильтрам мастерских не найдено'}
+                        </p>
+                        <p className={`text-xs sm:text-sm ${isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'}`}>
+                          {lang === 'uk'
+                            ? 'Скиньте фільтри, залиште швидку заявку або подивіться майстерні з доставкою Новою Поштою нижче.'
+                            : 'Сбросьте фильтры, оставьте быструю заявку или посмотрите мастерские с доставкой Новой Почтой ниже.'}
+                        </p>
+                        <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setSelectedCity('all');
+                              setSearchQuery('');
+                              setOnlyFavorites(false);
+                              setActiveQuickFilters([]);
+                            }}
+                            className="rounded-full btn-primary-2027 px-5 py-2.5 text-xs font-semibold"
+                          >
+                            {lang === 'uk' ? 'Показати всю Україну' : 'Показать всю Украину'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setIsTenderModalOpen(true)}
+                            className="rounded-full btn-amber-2027 px-5 py-2.5 text-xs font-semibold"
+                          >
+                            {lang === 'uk' ? 'Залишити заявку майстрам' : 'Оставить заявку мастерам'}
+                          </button>
                         </div>
-
-                        <button
-                          type="button"
-                          onClick={() => setShowAllMakers((prev) => !prev)}
-                          className={`inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-xs sm:text-sm font-extrabold transition shrink-0 ${
-                            showAllMakers
-                              ? 'btn-primary-2027'
-                              : isDark
-                              ? 'dark-btn-glass-pill hover:bg-[#462b1f]'
-                              : 'btn-glass-pill'
-                          }`}
-                        >
-                          <span>
-                            {showAllMakers
-                              ? lang === 'uk'
-                                ? 'Сховати список майстерень'
-                                : 'Скрыть список мастерских'
-                              : lang === 'uk'
-                              ? `Показати список (${filteredMakers.length - 3})`
-                              : `Показать список (${filteredMakers.length - 3})`}
-                          </span>
-                          {showAllMakers ? (
-                            <ChevronUp className="w-4 h-4" />
-                          ) : (
-                            <ChevronDown className="w-4 h-4" />
-                          )}
-                        </button>
                       </div>
 
-                      {showAllMakers && (
-                        <>
-                          <div
-                            className={`rounded-3xl border overflow-hidden divide-y ${
-                              isDark
-                                ? 'bg-[#261b16] border-white/10 divide-white/10'
-                                : 'bg-[#fefbf7] border-[#e1d5c8] divide-[#ebdcd0]'
-                            }`}
-                          >
-                            {filteredMakers.slice(3).map((maker, idx) => {
-                              const globalRank = idx + 4;
-                              const effectiveCategory = activeVariant.categorySlug;
-                              const customVariantUrl = activeVariant.customDirectUrls?.[maker.id];
-                              const categoryDirectUrl =
-                                customVariantUrl || getMakerCategoryUrl(maker, effectiveCategory);
-                              const directDestinationUrl = categoryDirectUrl || maker.websiteUrl;
-                              const cleanDomain = directDestinationUrl
-                                .replace('https://www.', '')
-                                .replace('https://', '')
-                                .replace(/\/$/, '');
-
-                              return (
-                                <div
-                                  key={maker.id}
-                                  className="p-3.5 sm:p-4.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 transition hover:bg-black/5 dark:hover:bg-white/5"
-                                >
-                                  <div className="flex items-center gap-3 sm:gap-4 min-w-0 flex-1">
-                                    <span className="text-xs sm:text-sm font-extrabold text-[#b06a1e] w-7 shrink-0 text-center">
-                                      #{globalRank}
-                                    </span>
-
-                                    {maker.imageUrl ? (
-                                      <div
-                                        onClick={() => openMakerPreview(maker)}
-                                        className="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden shrink-0 border border-black/10 bg-[#3a2113] cursor-pointer group"
-                                      >
-                                        <OptimizedImage
-                                          src={maker.imageUrl}
-                                          alt={maker.name}
-                                          fill
-                                          sizes="56px"
-                                          fallbackWidth={120}
-                                          className="object-cover object-center transition-transform group-hover:scale-110"
-                                        />
-                                      </div>
-                                    ) : (
-                                      <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#f1e6da] dark:bg-[#362820] text-xl flex items-center justify-center shrink-0">
-                                        {effectiveCategory === 'avtorski-torty-ta-deserty'
-                                          ? '🎂'
-                                          : effectiveCategory === 'kraftovyi-zefir-ta-bukety'
-                                          ? '🌸'
-                                          : '🍫'}
-                                      </div>
-                                    )}
-
-                                    <div className="min-w-0 flex-1">
-                                      <div className="flex flex-wrap items-center gap-2">
-                                        <a
-                                          href={directDestinationUrl}
-                                          target="_blank"
-                                          rel="noopener noreferrer"
-                                          className="font-bold text-sm sm:text-base leading-snug hover:underline hover:text-[#b06a1e] transition truncate"
-                                        >
-                                          {cleanDisplayName(getLocalizedMakerField(maker, 'name', lang))}
-                                        </a>
-                                        <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold px-2 py-0.5">
-                                          <CheckCircle2 className="w-3 h-3" />
-                                          <span>{lang === 'uk' ? 'Перевірено' : 'Проверено'}</span>
-                                        </span>
-                                        <span className="text-xs font-bold text-[#b06a1e]">
-                                          ★ {maker.rating}
-                                        </span>
-                                      </div>
-
-                                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-1 text-xs text-[#4a382e] dark:text-[#d4c9be]">
-                                        <span className="flex items-center gap-1 shrink-0 font-medium">
-                                          <MapPin className="w-3 h-3 text-[#b06a1e]" />
-                                          <span>{getLocalizedMakerField(maker, 'city', lang)}</span>
-                                        </span>
-                                        <span className="hidden sm:inline opacity-40">•</span>
-                                        <span className="line-clamp-1 text-xs">
-                                          {getLocalizedMakerField(
-                                            maker,
-                                            maker.specialty ? 'specialty' : 'description',
-                                            lang
-                                          )}
-                                        </span>
-                                      </div>
-                                    </div>
-                                  </div>
-
-                                  <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
-                                    <button
-                                      onClick={() => openMakerPreview(maker)}
-                                      className={`rounded-full px-3 py-1.5 text-xs font-bold border transition ${
-                                        isDark
-                                          ? 'border-white/15 text-[#f0a556] hover:bg-white/10'
-                                          : 'border-[#d4c3b3] text-[#462b1f] hover:bg-[#f1e6da]'
-                                      }`}
-                                    >
-                                      {lang === 'uk' ? 'Детальніше' : 'Подробнее'}
-                                    </button>
-
-                                    <a
-                                      href={appendUtm(directDestinationUrl, maker.id)}
-                                      onClick={() => {
-                                        const clickType = cleanDomain.includes('instagram.com') ? 'instagram' : 'website';
-                                        trackMakerClick(maker.id, clickType, { category: effectiveCategory, city: maker.city });
-                                      }}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-extrabold transition shadow-xs ${
-                                        isDark
-                                          ? 'bg-[#f0a556] text-[#26160e] hover:bg-[#e39851]'
-                                          : 'bg-[#462b1f] text-[#faf4eb] hover:bg-[#b06a1e]'
-                                      }`}
-                                    >
-                                      <span>
-                                        {cleanDomain.includes('instagram.com')
-                                          ? 'Instagram'
-                                          : lang === 'uk'
-                                          ? 'Перейти'
-                                          : 'Перейти'}
-                                      </span>
-                                      <ArrowUpRight className="w-3.5 h-3.5" />
-                                    </a>
-                                  </div>
-                                </div>
-                              );
-                            })}
+                      {npAlternatives.length > 0 && (
+                        <div className="space-y-4">
+                          <h2 className="font-serif text-xl font-semibold">
+                            {lang === 'uk'
+                              ? 'Доставляють Новою Поштою по всій Україні'
+                              : 'Доставляют Новой Почтой по всей Украине'}
+                          </h2>
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                            {npAlternatives.map((maker, idx) => renderMakerCard(maker, idx))}
                           </div>
-
-                          <div className="text-center pt-2">
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setShowAllMakers(false);
-                                const el = document.getElementById('makers-section');
-                                if (el) el.scrollIntoView({ behavior: 'smooth' });
-                              }}
-                              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#b06a1e] hover:underline"
-                            >
-                              <span>{lang === 'uk' ? 'Сховати список майстерень ▴' : 'Скрыть список мастерских ▴'}</span>
-                            </button>
-                          </div>
-                        </>
+                        </div>
                       )}
+                    </div>
+                  );
+                })()
+              ) : (
+                <>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+                    {filteredMakers.slice(0, visibleMakersCount).map((maker, idx) =>
+                      renderMakerCard(maker, idx)
+                    )}
+                  </div>
+
+                  {filteredMakers.length > visibleMakersCount && (
+                    <div className="text-center pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setVisibleMakersCount((prev) => prev + 12)}
+                        className={`inline-flex items-center justify-center gap-2 rounded-full border px-6 py-3 text-sm font-semibold transition ${
+                          isDark ? 'dark-btn-glass-pill' : 'btn-glass-pill'
+                        }`}
+                      >
+                        <span>
+                          {lang === 'uk'
+                            ? `Показати ще (залишилось ${filteredMakers.length - visibleMakersCount})`
+                            : `Показать ещё (осталось ${filteredMakers.length - visibleMakersCount})`}
+                        </span>
+                        <ChevronDown className="w-4 h-4" />
+                      </button>
                     </div>
                   )}
                 </>
@@ -3022,8 +2722,8 @@ export default function ChocoRadarApp({
               aria-label={lang === 'uk' ? 'Експертний гід' : 'Экспертный гид'}
               className={`rounded-3xl border p-6 sm:p-8 space-y-3 shadow-xs ${
                 isDark
-                  ? 'bg-[#261b16] border-white/15 text-[#eee7dd]'
-                  : 'bg-[#fefbf7] border-[#e1d5c8] text-[#302016]'
+                  ? 'bg-[#1D1511] border-white/15 text-[#FDF8F1]'
+                  : 'bg-[#FFFFFF] border-[#EAE1D5] text-[#1E120D]'
               }`}
             >
               {seoOverride.articleTitleUk && (
@@ -3035,7 +2735,7 @@ export default function ChocoRadarApp({
               )}
               <p
                 className={`text-xs sm:text-sm leading-relaxed ${
-                  isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'
+                  isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'
                 }`}
               >
                 {lang === 'uk'
@@ -3049,7 +2749,7 @@ export default function ChocoRadarApp({
             <section
               aria-label={lang === 'uk' ? 'Схожі запити та сусідні категорії' : 'Похожие запросы и соседние категории'}
               className={`rounded-3xl border p-5 sm:p-6 space-y-5 ${
-                isDark ? 'bg-[#211713] border-white/15' : 'bg-[#fefbf7] border-[#e1d5c8]'
+                isDark ? 'bg-[#1D1511] border-white/15' : 'bg-[#FFFFFF] border-[#EAE1D5]'
               }`}
             >
               {seoOverride.relatedLinks.map((group, gIdx) => (
@@ -3069,8 +2769,8 @@ export default function ChocoRadarApp({
                           href={targetHref}
                           className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition ${
                             isDark
-                              ? 'bg-[#261b16] border-white/15 text-[#eee7dd] hover:border-[#e39851]'
-                              : 'bg-[#f8f1e7] border-[#d4c3b3] text-[#302016] hover:border-[#b06a1e]'
+                              ? 'bg-[#1D1511] border-white/15 text-[#FDF8F1] hover:border-[#D9A24A]'
+                              : 'bg-[#FDF8F1] border-[#EAE1D5] text-[#1E120D] hover:border-[#B87A28]'
                           }`}
                         >
                           {lang === 'uk' ? item.labelUk : item.labelRu}
@@ -3088,19 +2788,14 @@ export default function ChocoRadarApp({
             <>
               <section
                 aria-label={lang === 'uk' ? 'Популярні пошукові підбірки та подарунки' : 'Популярные поисковые подборки и подарки'}
-                className={`rounded-3xl border p-5 sm:p-6 space-y-3 ${
-                  isDark ? 'bg-[#211713] border-white/15' : 'bg-[#fefbf7] border-[#e1d5c8]'
-                }`}
+                className="space-y-3 py-2 border-t border-[#EAE1D5] dark:border-[#2E2621] pt-6"
               >
-                <h2 className="font-serif text-base sm:text-lg font-bold flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-[#b06a1e]" />
-                  <span>
-                    {lang === 'uk'
-                      ? 'Популярні пошуки, подарунки та дієтичні підбірки:'
-                      : 'Популярные поиски, подарки и диетические подборки:'}
-                  </span>
+                <h2 className="font-serif text-base sm:text-lg font-semibold">
+                  {lang === 'uk'
+                    ? 'Популярні пошуки та підбірки'
+                    : 'Популярные поиски и подборки'}
                 </h2>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-x-2 gap-y-2">
                   {POPULAR_SEO_SHORTCUTS.map((sc) => {
                     const targetHref =
                       lang === 'ru' && sc.hrefRu ? sc.hrefRu : getLocalizedHref(sc.hrefUk);
@@ -3108,13 +2803,13 @@ export default function ChocoRadarApp({
                       <Link
                         key={sc.hrefUk}
                         href={targetHref}
-                        className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition ${
+                        className={`rounded-md px-2.5 py-1 text-xs font-medium border transition ${
                           isDark
-                            ? 'bg-[#261b16] border-white/15 text-[#eee7dd] hover:border-[#e39851]'
-                            : 'bg-[#fbf6ee] border-[#d4c3b3] text-[#302016] hover:border-[#b06a1e]'
+                            ? 'bg-transparent border-[#2E2621] text-[#C5BEB6] hover:border-[#786A60] hover:text-white'
+                            : 'bg-transparent border-[#DDD9D2] text-[#574D46] hover:border-[#1E120D] hover:text-[#1E120D]'
                         }`}
                       >
-                        {sc.emoji} {lang === 'uk' ? sc.labelUk : sc.labelRu}
+                        {lang === 'uk' ? sc.labelUk : sc.labelRu}
                       </Link>
                     );
                   })}
@@ -3123,30 +2818,25 @@ export default function ChocoRadarApp({
 
               <section
                 aria-label={lang === 'uk' ? 'Популярні міста України' : 'Популярные города Украины'}
-                className={`rounded-3xl border p-5 sm:p-6 space-y-3 ${
-                  isDark ? 'bg-[#211713] border-white/15' : 'bg-[#f1e6da]/50 border-[#e1d5c8]'
-                }`}
+                className="space-y-3 py-2 border-t border-[#EAE1D5] dark:border-[#2E2621] pt-6"
               >
-                <h2 className="font-serif text-base sm:text-lg font-bold flex items-center gap-2">
-                  <MapPin className="w-4 h-4 text-[#b06a1e]" />
-                  <span>
-                    {lang === 'uk'
-                      ? 'Крафтові майстерні у містах України:'
-                      : 'Крафтовые мастерские в городах Украины:'}
-                  </span>
+                <h2 className="font-serif text-base sm:text-lg font-semibold">
+                  {lang === 'uk'
+                    ? 'Крафтові майстерні у містах України'
+                    : 'Крафтовые мастерские в городах Украины'}
                 </h2>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-x-2 gap-y-2">
                   {CITY_HUB_LINKS.map((city) => (
                     <Link
                       key={city.slug}
                       href={getLocalizedHref(`/misto/${city.slug}`)}
-                      className={`rounded-full px-3.5 py-1.5 text-xs font-bold border transition ${
+                      className={`rounded-md px-3 py-1 text-xs font-medium border transition ${
                         isDark
-                          ? 'bg-[#261b16] border-white/15 text-[#eee7dd] hover:border-[#e39851]'
-                          : 'bg-[#fefbf7] border-[#d4c3b3] text-[#302016] hover:border-[#b06a1e]'
+                          ? 'bg-transparent border-[#2E2621] text-[#C5BEB6] hover:border-[#786A60] hover:text-white'
+                          : 'bg-white border-[#EAE1D5] text-[#1E120D] hover:border-[#1E120D]'
                       }`}
                     >
-                      📍 {lang === 'uk' ? city.cityNameUk : city.cityNameRu}
+                      {lang === 'uk' ? city.cityNameUk : city.cityNameRu}
                     </Link>
                   ))}
                 </div>
@@ -3159,12 +2849,12 @@ export default function ChocoRadarApp({
             <div
               className={`rounded-2xl border px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                 isDark
-                  ? 'bg-[#211713] border-white/15 text-[#eee7dd]'
-                  : 'bg-[#fefbf7] border-[#d9c8b8] text-[#302016]'
+                  ? 'bg-[#1D1511] border-white/15 text-[#FDF8F1]'
+                  : 'bg-[#FFFFFF] border-[#EAE1D5] text-[#1E120D]'
               }`}
             >
               <div className="flex items-center gap-2.5 text-xs sm:text-sm font-bold">
-                <BookOpen className="w-4 h-4 text-[#b06a1e] shrink-0" />
+                <BookOpen className="w-4 h-4 text-[#B87A28] shrink-0" />
                 <span>
                   {lang === 'uk'
                     ? 'Корисні гіди CrafoHab: як перевірити склад какао-масла і обрати десерт'
@@ -3173,7 +2863,7 @@ export default function ChocoRadarApp({
               </div>
               <Link
                 href={getLocalizedHref('/blog')}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#462b1f] hover:bg-[#5c3929] px-4 py-2 text-xs font-extrabold text-[#faf4eb] shadow-xs transition shrink-0 self-start sm:self-center"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#1E120D] hover:bg-[#B87A28] px-4 py-2 text-xs font-extrabold text-[#FDF8F1] shadow-xs transition shrink-0 self-start sm:self-center"
               >
                 <span>{lang === 'uk' ? 'Читати блог' : 'Читать блог'}</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -3182,23 +2872,14 @@ export default function ChocoRadarApp({
           ) : (
             <section
               id="blog-seo-section"
-              className={`rounded-3xl border p-5 sm:p-8 shadow-sm ${
-                isDark
-                  ? 'bg-gradient-to-br from-[#261b16] to-[#1a120e] border-white/15'
-                  : 'bg-gradient-to-br from-[#fefbf7] to-[#f1e6da]/60 border-[#d9c8b8]'
-              }`}
+              className="space-y-5 border-t border-[#EAE1D5] dark:border-[#2E2621] pt-8"
             >
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                 <div>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#b06a1e]/15 px-3 py-1 text-[11px] font-extrabold text-[#b06a1e] mb-2">
-                    <BookOpen className="w-3.5 h-3.5" />
-                    <span>
-                      {lang === 'uk'
-                        ? 'Блог CrafoHab • Поради покупцям'
-                        : 'Блог CrafoHab • Советы покупателям'}
-                    </span>
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#B87A28]">
+                    {lang === 'uk' ? 'Блог CrafoHab' : 'Блог CrafoHab'}
                   </span>
-                  <h2 className="font-serif text-xl sm:text-2xl font-bold">
+                  <h2 className="font-serif text-xl sm:text-2xl font-semibold tracking-[-0.015em] mt-0.5">
                     {lang === 'uk'
                       ? 'Як обрати справжній крафтовий шоколад, букет або торт'
                       : 'Как выбрать настоящий крафтовый шоколад, букет или торт'}
@@ -3206,10 +2887,10 @@ export default function ChocoRadarApp({
                 </div>
                 <Link
                   href={getLocalizedHref('/blog')}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#462b1f] hover:bg-[#5c3929] px-5 py-2.5 text-xs font-extrabold text-[#faf4eb] shadow-sm transition shrink-0"
+                  className="inline-flex items-center gap-1.5 rounded-full btn-primary-2027 px-5 py-2.5 text-xs font-semibold transition shrink-0 self-start sm:self-auto"
                 >
                   <span>{lang === 'uk' ? 'Усі статті блогу' : 'Все статьи блога'}</span>
-                  <ArrowUpRight className="w-4 h-4" />
+                  <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
 
@@ -3217,13 +2898,17 @@ export default function ChocoRadarApp({
                 {BLOG_PREVIEW_CARDS.map((article) => (
                   <article
                     key={article.slug}
-                    className={`group rounded-2xl border overflow-hidden flex flex-col transition-all hover:shadow-lg ${
-                      isDark ? 'bg-[#211713] border-white/15' : 'bg-white border-[#e1d5c8]'
+                    className={`group rounded-2xl border overflow-hidden flex flex-col transition-all ${
+                      isDark
+                        ? 'bg-[#1D1714] border-[#2E2621] hover:border-[#52463E]'
+                        : 'bg-white border-[#EAE1D5] hover:border-[#CFCBC2] hover:shadow-[0_8px_24px_rgba(24,19,16,0.06)]'
                     }`}
                   >
                     <Link
                       href={getLocalizedHref(`/blog/${article.slug}`)}
-                      className="relative h-52 sm:h-60 w-full overflow-hidden block bg-[#f3e9dc]"
+                      className={`relative h-52 sm:h-56 w-full overflow-hidden block ${
+                        isDark ? 'bg-[#261F1B]' : 'bg-[#F1EFEA]'
+                      }`}
                     >
                       <OptimizedImage
                         src={article.heroImage}
@@ -3236,11 +2921,11 @@ export default function ChocoRadarApp({
                     </Link>
                     <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-2">
                       <Link href={getLocalizedHref(`/blog/${article.slug}`)}>
-                        <h3 className="font-serif text-base sm:text-lg font-bold leading-snug group-hover:text-[#b06a1e] transition">
+                        <h3 className="font-serif text-base sm:text-lg font-semibold leading-snug group-hover:text-[#B87A28] transition">
                           {lang === 'uk' ? article.titleUk : article.titleRu}
                         </h3>
                       </Link>
-                      <p className="text-xs opacity-80 line-clamp-2">
+                      <p className={`text-xs leading-relaxed line-clamp-2 ${isDark ? 'text-[#C5BEB6]' : 'text-[#574D46]'}`}>
                         {lang === 'uk' ? article.excerptUk : article.excerptRu}
                       </p>
                     </div>
@@ -3251,15 +2936,12 @@ export default function ChocoRadarApp({
           )}
 
           {/* FAQ (Semantic details/summary so 100% of answers match JSON-LD in SSR HTML) */}
-          <section className="space-y-4">
-            <div className="flex items-center gap-2">
-              <HelpCircle className="w-5 h-5 text-[#b06a1e]" />
-              <h2 className="font-serif text-lg sm:text-2xl font-bold">
-                {lang === 'uk' ? 'Часті запитання покупців' : 'Частые вопросы покупателей'}
-              </h2>
-            </div>
+          <section className="space-y-4 border-t border-[#EAE1D5] dark:border-[#2E2621] pt-8">
+            <h2 className="font-serif text-lg sm:text-2xl font-semibold tracking-[-0.015em]">
+              {lang === 'uk' ? 'Часті запитання покупців' : 'Частые вопросы покупателей'}
+            </h2>
 
-            <div className="space-y-2.5">
+            <div className="space-y-2">
               {(seoOverride?.faqUk && seoOverride.faqUk.length > 0
                 ? seoOverride.faqUk.map((item, idx) => ({
                     qUk: item.q,
@@ -3273,14 +2955,14 @@ export default function ChocoRadarApp({
                   key={idx}
                   open={idx === 0}
                   className={`group rounded-2xl border transition ${
-                    isDark ? 'bg-[#261b16] border-white/15' : 'bg-[#fefbf7] border-[#e1d5c8]'
+                    isDark ? 'bg-[#1D1714] border-[#2E2621]' : 'bg-white border-[#EAE1D5]'
                   }`}
                 >
-                  <summary className="cursor-pointer list-none px-5 py-4 text-left flex items-center justify-between gap-4 font-bold text-xs sm:text-sm [&::-webkit-details-marker]:hidden">
+                  <summary className="cursor-pointer list-none px-5 py-4 text-left flex items-center justify-between gap-4 font-semibold text-xs sm:text-sm [&::-webkit-details-marker]:hidden">
                     <span>{lang === 'uk' ? faq.qUk : faq.qRu}</span>
-                    <ChevronDown className="w-4 h-4 text-[#b06a1e] shrink-0 transition-transform duration-200 group-open:rotate-180" />
+                    <ChevronDown className="w-4 h-4 text-[#574D46] shrink-0 transition-transform duration-200 group-open:rotate-180" />
                   </summary>
-                  <div className="px-5 pb-4 text-xs sm:text-sm opacity-85 leading-relaxed border-t border-[#e1d5c8]/50 pt-3">
+                  <div className={`px-5 pb-4 text-xs sm:text-sm leading-relaxed border-t pt-3 ${isDark ? 'border-[#2E2621] text-[#C5BEB6]' : 'border-[#EAE1D5] text-[#574D46]'}`}>
                     {lang === 'uk' ? faq.aUk : faq.aRu}
                   </div>
                 </details>
@@ -3288,32 +2970,21 @@ export default function ChocoRadarApp({
             </div>
           </section>
 
-          {/* BOTTOM CONVERSION CTA CARD (catches deep-scroll visitors) */}
+          {/* COMPACT BOTTOM CTA BAR (doesn't duplicate the full Personal Selection block) */}
           <section
             aria-label={lang === 'uk' ? 'Швидкий підбір майстерні' : 'Быстрый подбор мастерской'}
-            className={`rounded-3xl border-2 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5 shadow-md ${
+            className={`rounded-2xl border px-5 py-4 sm:px-6 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
               isDark
-                ? 'bg-gradient-to-br from-[#2e1e16] to-[#1a110c] border-[#e39851]/50 text-[#eee7dd]'
-                : 'bg-gradient-to-br from-[#fff8ef] to-[#f4e6d4] border-[#e39851] text-[#302016]'
+                ? 'bg-[#1D1714] border-[#2E2621] text-[#FDF8F1]'
+                : 'bg-white border-[#EAE1D5] text-[#1E120D]'
             }`}
           >
-            <div className="space-y-1.5 max-w-2xl">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e39851] px-3 py-1 text-[11px] font-extrabold text-[#26140b]">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{lang === 'uk' ? 'Персональний підбір • 0% комісії' : 'Персональный подбор • 0% комиссии'}</span>
-              </span>
-              <h2 className="font-serif text-xl sm:text-2xl font-bold leading-snug pt-1">
-                {lang === 'uk'
-                  ? 'Не знайшли потрібного майстра чи вільну дату?'
-                  : 'Не нашли нужного мастера или свободную дату?'}
-              </h2>
-              <p className={`text-xs sm:text-sm leading-relaxed ${isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'}`}>
-                {lang === 'uk'
-                  ? 'Залиште 1 коротку заявку — перевірені майстерні вашого міста самі надішлють фото й ціни у Telegram або Viber напряму без націнки платформи.'
-                  : 'Оставьте 1 короткую заявку — проверенные мастерские вашего города сами пришлют фото и цены в Telegram или Viber напрямую без наценки платформы.'}
-              </p>
-            </div>
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+            <p className="text-sm font-semibold">
+              {lang === 'uk'
+                ? 'Не знайшли потрібного майстра чи вільну дату?'
+                : 'Не нашли нужного мастера или свободную дату?'}
+            </p>
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
               <button
                 type="button"
                 onClick={() => {
@@ -3326,23 +2997,21 @@ export default function ChocoRadarApp({
                   );
                   setIsTenderModalOpen(true);
                 }}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#b06a1e] to-[#8c4f12] hover:brightness-110 text-white px-5 py-3 text-xs sm:text-sm font-extrabold shadow-md transition active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full btn-primary-2027 px-5 py-2.5 text-xs font-semibold transition"
               >
-                <span>{lang === 'uk' ? 'Залишити заявку на підбір' : 'Оставить заявку на подбор'}</span>
-                <ArrowUpRight className="w-4 h-4 shrink-0" />
+                <span>{lang === 'uk' ? 'Залишити заявку' : 'Оставить заявку'}</span>
+                <ArrowRight className="w-3.5 h-3.5 shrink-0" />
               </button>
               <Link
-                href="/maysternya"
-                className={`w-full sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-full border px-4 py-3 text-xs font-bold transition ${
-                  isDark
-                    ? 'border-white/20 bg-white/5 hover:border-[#e39851] text-[#eee7dd]'
-                    : 'border-[#d4c3b3] bg-white hover:border-[#b06a1e] text-[#302016]'
+                href={getLocalizedHref('/maysternya')}
+                className={`inline-flex items-center justify-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold transition ${
+                  isDark ? 'dark-btn-glass-pill' : 'btn-glass-pill'
                 }`}
               >
                 <span>
                   {lang === 'uk'
-                    ? `Переглянути всі ${totalMakersCount} майстерень`
-                    : `Смотреть все ${totalMakersCount} мастерских`}
+                    ? `Усі ${totalMakersCount} майстерень`
+                    : `Все ${totalMakersCount} мастерских`}
                 </span>
               </Link>
             </div>
@@ -3354,13 +3023,13 @@ export default function ChocoRadarApp({
       <footer
         className={`border-t py-8 px-4 sm:px-6 ${
           isDark
-            ? 'bg-[#140d0a] border-white/10 text-[#d4c9be]'
-            : 'bg-[#f1e6da] border-[#e1d5c8] text-[#4a382e]'
+            ? 'bg-[#14100E] border-[#2E2621] text-[#C5BEB6]'
+            : 'bg-white border-[#EAE1D5] text-[#574D46]'
         }`}
       >
         <div className="mx-auto max-w-7xl flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-medium">
           <div>
-            <strong className={isDark ? 'text-white' : 'text-[#302016]'}>
+            <strong className={isDark ? 'text-white' : 'text-[#1E120D]'}>
               {lang === 'uk' ? 'CrafoHab Україна' : 'CrafoHab Украина'} (crafohab.com.ua)
             </strong>{' '}
             —{' '}
@@ -3369,22 +3038,22 @@ export default function ChocoRadarApp({
               : 'Шоколад • Авторские торты • Крафтовый зефир'}
           </div>
           <div className="flex flex-wrap justify-center gap-4 font-bold">
-            <Link href={getSectionHref('chocolate')} onClick={() => handleSelectSection('chocolate')} className="hover:text-[#b06a1e]">
+            <Link href={getSectionHref('chocolate')} onClick={() => handleSelectSection('chocolate')} className="hover:text-[#B87A28]">
               🍫 {lang === 'uk' ? 'Шоколад' : 'Шоколад'}
             </Link>
-            <Link href={getSectionHref('cakes')} onClick={() => handleSelectSection('cakes')} className="hover:text-[#b06a1e]">
+            <Link href={getSectionHref('cakes')} onClick={() => handleSelectSection('cakes')} className="hover:text-[#B87A28]">
               🎂 {lang === 'uk' ? 'Торти' : 'Торты'}
             </Link>
-            <Link href={getSectionHref('zefir')} onClick={() => handleSelectSection('zefir')} className="hover:text-[#b06a1e]">
+            <Link href={getSectionHref('zefir')} onClick={() => handleSelectSection('zefir')} className="hover:text-[#B87A28]">
               🌸 {lang === 'uk' ? 'Зефір' : 'Зефир'}
             </Link>
-            <Link href="/maysternya" className="hover:text-[#b06a1e]">
+            <Link href={getLocalizedHref('/maysternya')} className="hover:text-[#B87A28]">
               🏭 {lang === 'uk' ? `Усі ${totalMakersCount} майстерень` : `Все ${totalMakersCount} мастерских`}
             </Link>
             <button
               onClick={() => setIsMethodologyModalOpen(true)}
               aria-label={lang === 'uk' ? 'Методологія відбору' : 'Методология отбора'}
-              className="hover:text-[#b06a1e] flex items-center gap-1"
+              className="hover:text-[#B87A28] flex items-center gap-1"
             >
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
               <span>{lang === 'uk' ? 'Методологія відбору' : 'Методология отбора'}</span>
@@ -3395,37 +3064,66 @@ export default function ChocoRadarApp({
                 setIsAddMakerModalOpen(true);
               }}
               aria-label={lang === 'uk' ? 'Додати майстерню' : 'Добавить мастерскую'}
-              className="hover:text-[#b06a1e]"
+              className="hover:text-[#B87A28]"
             >
               + {lang === 'uk' ? 'Додати майстерню' : 'Добавить мастерскую'}
             </button>
             <Link
-              href="/for-makers"
-              className="hover:text-[#b06a1e] flex items-center gap-1 text-amber-700 dark:text-amber-400 font-bold"
+              href={getLocalizedHref('/for-makers')}
+              className="hover:text-[#B87A28] flex items-center gap-1 text-amber-700 dark:text-amber-400 font-bold"
             >
               <span>✨</span>
               <span>{lang === 'uk' ? 'Виробникам (0% комісія)' : 'Производителям (0% комиссия)'}</span>
             </Link>
             <Link
               href="/partner/stats"
-              className="text-[#4a382e] dark:text-[#d4c9be] hover:text-[#b06a1e] flex items-center gap-1 font-normal"
+              className="text-[#574D46] dark:text-[#C5B9AE] hover:text-[#B87A28] flex items-center gap-1 font-normal"
               title="Закритий кабінет статистики переходів"
             >
               <BarChart2 className="w-3.5 h-3.5 opacity-70" />
               <span>{lang === 'uk' ? 'Кабінет майстра (PIN)' : 'Кабинет мастера (PIN)'}</span>
             </Link>
             <Link
-              href="/privacy"
-              className="text-[#4a382e] dark:text-[#d4c9be] hover:text-[#b06a1e] font-normal"
+              href={getLocalizedHref('/privacy')}
+              className="text-[#574D46] dark:text-[#C5B9AE] hover:text-[#B87A28] font-normal"
             >
               {lang === 'uk' ? 'Політика конфіденційності' : 'Политика конфиденциальности'}
             </Link>
+            <button
+              type="button"
+              onClick={() => setIsDark(!isDark)}
+              aria-label={
+                isDark
+                  ? lang === 'uk'
+                    ? 'Увімкнути світлу тему'
+                    : 'Включить светлую тему'
+                  : lang === 'uk'
+                  ? 'Увімкнути темну тему'
+                  : 'Включить темную тему'
+              }
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition ${
+                isDark
+                  ? 'border-white/20 bg-[#1D1511] text-[#E6BE7A] hover:border-[#E6BE7A]'
+                  : 'border-[#EAE1D5] bg-white/80 text-[#1E120D] hover:border-[#B87A28]'
+              }`}
+            >
+              {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              <span>
+                {isDark
+                  ? lang === 'uk'
+                    ? 'Світла тема'
+                    : 'Светлая тема'
+                  : lang === 'uk'
+                  ? 'Темна тема'
+                  : 'Тёмная тема'}
+              </span>
+            </button>
           </div>
         </div>
 
         {/* Legal Disclaimer / Публічне юридичне роз'яснення */}
         <div className={`mt-6 pt-5 border-t text-[11px] leading-relaxed max-w-4xl mx-auto text-center ${
-          isDark ? 'border-white/10 text-[#a89b8f]' : 'border-[#e1d5c8] text-[#7a6858]'
+          isDark ? 'border-white/10 text-[#a89b8f]' : 'border-[#EAE1D5] text-[#574D46]'
         }`}>
           <p>
             {lang === 'uk'
@@ -3433,7 +3131,7 @@ export default function ChocoRadarApp({
               : "Информация взята из открытых публичных источников для ознакомления потребителей. Если вы являетесь владельцем мастерской и желаете обновить данные или удалить профиль — свяжитесь с нами: "}
             <a
               href="mailto:crafohab@ukr.net"
-              className="font-bold underline hover:text-[#b06a1e] transition ml-1"
+              className="font-bold underline hover:text-[#B87A28] transition ml-1"
             >
               crafohab@ukr.net
             </a>
@@ -3442,75 +3140,216 @@ export default function ChocoRadarApp({
       </footer>
 
       {/* =====================================================================
-          STICKY MOBILE BOTTOM NAVIGATION BAR (2026 5-Button Bar + Safe Area)
+          STICKY MOBILE BOTTOM NAVIGATION BAR (Frosted Glass 5-Button Bar)
       ===================================================================== */}
       <nav
-        aria-label="Мобільна навігація"
+        aria-label={lang === 'uk' ? 'Мобільна навігація' : 'Мобильная навигация'}
         className={`sm:hidden fixed bottom-0 inset-x-0 z-40 border-t backdrop-blur-xl px-1.5 pt-1.5 pb-[max(0.375rem,env(safe-area-inset-bottom))] grid grid-cols-5 gap-1 ${
           isDark
-            ? 'bg-[#1a120e]/95 border-white/15 text-[#eee7dd]'
-            : 'bg-[#fefbf7]/95 border-[#d9c8b8] text-[#302016]'
+            ? 'bg-[#14100E]/90 border-[#2E2621] text-[#FDF8F1]'
+            : 'bg-white/90 border-[#EAE1D5] text-[#1E120D]'
         }`}
       >
         <Link
           href={getLocalizedHref('/')}
           onClick={() => setActiveSection('home')}
-          aria-label={lang === 'uk' ? 'Розділи' : 'Разделы'}
-          className={`flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold ${
-            activeSection === 'home' ? 'text-[#b06a1e] bg-[#b06a1e]/10' : ''
+          aria-label={lang === 'uk' ? 'Каталог' : 'Каталог'}
+          className={`flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold transition ${
+            activeSection === 'home' ? 'text-[#B87A28] bg-[#FDF3E3] dark:bg-[#2C1F15]' : ''
           }`}
         >
-          <Sparkles className="w-4 h-4 text-[#b06a1e]" />
-          <span className="mt-0.5">{lang === 'uk' ? 'Розділи' : 'Разделы'}</span>
+          <Sparkles className="w-4 h-4" />
+          <span className="mt-0.5">{lang === 'uk' ? 'Каталог' : 'Каталог'}</span>
+        </Link>
+
+        <Link
+          href={getLocalizedHref('/tovary')}
+          aria-label={lang === 'uk' ? 'Товари' : 'Товары'}
+          className="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold"
+        >
+          <LayoutList className="w-4 h-4" />
+          <span className="mt-0.5">{lang === 'uk' ? 'Товари' : 'Товары'}</span>
         </Link>
 
         <button
           type="button"
-          onClick={() => setIsSearchOpen(true)}
-          aria-label={lang === 'uk' ? 'Пошук' : 'Поиск'}
-          className="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold"
-        >
-          <Search className="w-4 h-4 text-[#b06a1e]" />
-          <span className="mt-0.5">{lang === 'uk' ? 'Пошук' : 'Поиск'}</span>
-        </button>
-
-        <button
-          onClick={() => {
-            if (activeSection !== 'home') setDrawerSectionTab(activeSection);
-            setIsAssortmentDrawerOpen(true);
-          }}
-          aria-label={lang === 'uk' ? 'Асортимент' : 'Ассортимент'}
-          className="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold"
-        >
-          <LayoutList className="w-4 h-4 text-[#b06a1e]" />
-          <span className="mt-0.5">{lang === 'uk' ? 'Асортимент' : 'Ассортимент'}</span>
-        </button>
-
-        <button
           onClick={() => setIsSommelierDrawerOpen(true)}
-          aria-label={lang === 'uk' ? 'Сомельє' : 'Сомелье'}
-          className="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-extrabold"
+          aria-label={lang === 'uk' ? 'Підбір' : 'Подбор'}
+          className="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold"
         >
-          <Wand2 className="w-4 h-4 text-[#b06a1e]" />
-          <span className="mt-0.5">{lang === 'uk' ? 'Сомельє' : 'Сомелье'}</span>
+          <Wand2 className="w-4 h-4" />
+          <span className="mt-0.5">{lang === 'uk' ? 'Підбір' : 'Подбор'}</span>
         </button>
 
         <button
+          type="button"
           onClick={() => setIsTenderModalOpen(true)}
-          aria-label={lang === 'uk' ? 'Замовити індивідуально' : 'Заказать индивидуально'}
-          className="flex flex-col items-center justify-center py-1 rounded-xl bg-[#b06a1e] text-white text-[10px] font-extrabold"
+          aria-label={lang === 'uk' ? 'Заявка' : 'Заявка'}
+          className="flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold"
         >
           <Gift className="w-4 h-4" />
-          <span className="mt-0.5">{lang === 'uk' ? 'Замовити' : 'Заказать'}</span>
+          <span className="mt-0.5">{lang === 'uk' ? 'Заявка' : 'Заявка'}</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setIsFavoritesDrawerOpen(true)}
+          aria-label={lang === 'uk' ? 'Обране' : 'Избранное'}
+          className="relative flex flex-col items-center justify-center py-1 rounded-xl text-[10px] font-semibold"
+        >
+          <Heart
+            className={`w-4 h-4 ${
+              favoriteMakerIds.length > 0 ? 'text-[#B87A28] fill-[#B87A28]' : ''
+            }`}
+          />
+          <span className="mt-0.5">{lang === 'uk' ? 'Обране' : 'Избранное'}</span>
+          {favoriteMakerIds.length > 0 && (
+            <span className="absolute top-0.5 right-2 rounded-full bg-[#B87A28] text-white px-1 text-[9px] leading-tight font-bold">
+              {favoriteMakerIds.length}
+            </span>
+          )}
         </button>
       </nav>
+
+      {/* Mobile / Tablet Slide-Over Menu Drawer */}
+      {isMobileMenuOpen && (
+        <div className="fixed inset-0 z-50 lg:hidden">
+          <div
+            onClick={() => setIsMobileMenuOpen(false)}
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+          />
+          <div
+            className={`fixed inset-y-0 right-0 z-50 w-72 max-w-[85vw] flex flex-col shadow-2xl border-l animate-slide-in-right ${
+              isDark
+                ? 'bg-[#140D0A] border-white/15 text-[#FDF8F1]'
+                : 'bg-[#FFFFFF] border-[#EAE1D5] text-[#1E120D]'
+            }`}
+          >
+            <div className="flex items-center justify-between px-4 h-14 border-b border-[#EAE1D5] dark:border-white/10">
+              <span className="font-serif text-lg font-bold">
+                Crafo<span className="text-[#B87A28]">Hab</span>
+              </span>
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen(false)}
+                aria-label={lang === 'uk' ? 'Закрити меню' : 'Закрыть меню'}
+                className={`w-8 h-8 rounded-full flex items-center justify-center ${
+                  isDark ? 'bg-[#261B15] text-[#FDF8F1]' : 'bg-[#FDF3E3] text-[#1E120D]'
+                }`}
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <div className="flex-1 overflow-y-auto p-4 space-y-5 text-sm font-bold">
+              <div className="space-y-1">
+                <div className={`text-[11px] font-extrabold uppercase tracking-wider px-2 pb-1 ${isDark ? 'text-[#a89b8f]' : 'text-[#574D46]'}`}>
+                  {lang === 'uk' ? 'Категорії' : 'Категории'}
+                </div>
+                <Link
+                  href={getSectionHref('chocolate')}
+                  onClick={() => {
+                    handleSelectSection('chocolate');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-[#B87A28]/10 transition"
+                >
+                  <span>🍫 {lang === 'uk' ? 'Шоколад та цукерки' : 'Шоколад и конфеты'}</span>
+                  <ArrowRight className="w-4 h-4 opacity-50" />
+                </Link>
+                <Link
+                  href={getSectionHref('cakes')}
+                  onClick={() => {
+                    handleSelectSection('cakes');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-[#B87A28]/10 transition"
+                >
+                  <span>🎂 {lang === 'uk' ? 'Авторські торти' : 'Авторские торты'}</span>
+                  <ArrowRight className="w-4 h-4 opacity-50" />
+                </Link>
+                <Link
+                  href={getSectionHref('zefir')}
+                  onClick={() => {
+                    handleSelectSection('zefir');
+                    setIsMobileMenuOpen(false);
+                  }}
+                  className="flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-[#B87A28]/10 transition"
+                >
+                  <span>🌸 {lang === 'uk' ? 'Зефір та букети' : 'Зефир и букеты'}</span>
+                  <ArrowRight className="w-4 h-4 opacity-50" />
+                </Link>
+              </div>
+
+              <div className="space-y-1 pt-3 border-t border-[#EAE1D5] dark:border-white/10">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsMobileMenuOpen(false);
+                    setIsFavoritesDrawerOpen(true);
+                  }}
+                  className="w-full flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-[#B87A28]/10 transition"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Heart className="w-4 h-4 text-[#B87A28]" />
+                    <span>{lang === 'uk' ? 'Обране' : 'Избранное'}</span>
+                  </span>
+                  {favoriteMakerIds.length > 0 && (
+                    <span className="rounded-full bg-[#B87A28] text-white px-2 py-0.5 text-[11px] font-extrabold">
+                      {favoriteMakerIds.length}
+                    </span>
+                  )}
+                </button>
+                <Link
+                  href={getLocalizedHref('/for-makers')}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-2 rounded-xl px-3 py-2.5 hover:bg-[#B87A28]/10 transition"
+                >
+                  <Sparkles className="w-4 h-4 text-[#B87A28]" />
+                  <span>{lang === 'uk' ? 'Майстрам' : 'Мастерам'}</span>
+                </Link>
+                <Link
+                  href={getLocalizedHref('/blog')}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-2 rounded-xl px-3 py-2.5 hover:bg-[#B87A28]/10 transition"
+                >
+                  <BookOpen className="w-4 h-4 text-[#B87A28]" />
+                  <span>{lang === 'uk' ? 'Блог' : 'Блог'}</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => setIsDark(!isDark)}
+                  className="w-full flex items-center justify-between rounded-xl px-3 py-2.5 hover:bg-[#B87A28]/10 transition"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    {isDark ? (
+                      <Sun className="w-4 h-4 text-[#E6BE7A]" />
+                    ) : (
+                      <Moon className="w-4 h-4 text-[#1E120D]" />
+                    )}
+                    <span>
+                      {isDark
+                        ? lang === 'uk'
+                          ? 'Світла тема'
+                          : 'Светлая тема'
+                        : lang === 'uk'
+                        ? 'Темна тема'
+                        : 'Тёмная тема'}
+                    </span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Toast Micro-Feedback */}
       {toastMessage && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-20 sm:bottom-6 left-1/2 z-50 rounded-full bg-[#302016] text-white border border-[#e39851]/60 px-4 py-2 text-xs font-extrabold shadow-2xl animate-toast-in whitespace-nowrap"
+          className="fixed bottom-20 sm:bottom-6 left-1/2 z-50 rounded-full bg-[#1E120D] text-white border border-[#D9A24A]/60 px-4 py-2 text-xs font-extrabold shadow-2xl animate-toast-in whitespace-nowrap"
         >
           {toastMessage}
         </div>

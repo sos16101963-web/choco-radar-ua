@@ -1,6 +1,9 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
+import SubpageHeader from '@/components/SubpageHeader';
+import SubpageFooter from '@/components/SubpageFooter';
+import BackToTopButton from '@/components/BackToTopButton';
 import { BLOG_ARTICLES, CITY_SEO_HUBS } from '@/data/blogData';
 import { CATEGORIES, MAKERS } from '@/data/chocolateData';
 import { ArrowUpRight, BookOpen, Clock, Sparkles, MapPin } from 'lucide-react';
@@ -56,7 +59,7 @@ export default function BlogIndexPage() {
   ]);
 
   return (
-    <div className="min-h-screen bg-[#fbf6ee] text-[#302016]">
+    <div className="min-h-screen bg-[#FDF8F1] text-[#1E120D]">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -67,34 +70,7 @@ export default function BlogIndexPage() {
       />
 
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-[#e1d5c8] bg-[#fbf6ee]/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-          <Link href="/" className="flex items-center gap-2.5">
-            <span className="grid w-10 h-10 place-items-center rounded-xl bg-gradient-to-br from-[#7a4a2b] to-[#3a2113] text-white shadow-md text-lg">
-              🍫
-            </span>
-            <span className="flex flex-col items-start leading-tight">
-              <span className="font-serif text-base sm:text-lg font-bold tracking-tight inline-flex items-baseline gap-1.5 whitespace-nowrap">
-                <span>Crafo<span className="text-[#b06a1e]">Hab</span></span>
-                <span className="text-[11px] sm:text-xs font-semibold text-[#b06a1e]">
-                  в Україні
-                </span>
-                <span className="text-xs sm:text-sm font-normal text-stone-500">• Блог</span>
-              </span>
-              <span className="text-[10px] sm:text-[11px] font-medium text-[#4a382e]">
-                crafohab.com.ua
-              </span>
-            </span>
-          </Link>
-
-          <Link
-            href="/"
-            className="rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-4 py-2 text-xs font-bold transition"
-          >
-            ← До каталогу {MAKERS.length} майстерень
-          </Link>
-        </div>
-      </header>
+      <SubpageHeader lang="uk" activeNav="blog" ukHref="/blog" ruHref="/ru/blog" />
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:py-10 sm:px-6 lg:px-8 space-y-10">
         <Breadcrumbs
@@ -105,14 +81,14 @@ export default function BlogIndexPage() {
         />
 
         <div className="max-w-3xl space-y-3">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e39851]/20 border border-[#b06a1e]/40 px-3.5 py-1 text-xs font-bold text-[#8c4f12]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D9A24A]/20 border border-[#B87A28]/40 px-3.5 py-1 text-xs font-bold text-[#8C5A16]">
             <BookOpen className="w-3.5 h-3.5" />
             <span>Журнал CrafoHab • Нотатки про крафтові солодощі</span>
           </span>
           <h1 className="font-serif text-3xl sm:text-5xl font-bold tracking-tight">
             Блог про крафтовий шоколад, солодощі без цукру, торти та букети
           </h1>
-          <p className="text-sm sm:text-base text-[#5a4638] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#574D46] leading-relaxed">
             Чесні розбори складу, рейтинги українських виробників, секрети вибору шоколадних квітів Callebaut, безпечних дитячих ласощів на керобі та авторських тортів.
           </p>
         </div>
@@ -122,9 +98,9 @@ export default function BlogIndexPage() {
           {BLOG_ARTICLES.map((article, idx) => (
             <article
               key={article.slug}
-              className="group rounded-3xl border border-[#e1d5c8] bg-[#fefbf7] overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col"
+              className="group rounded-3xl border border-[#EAE1D5] bg-[#FFFFFF] overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col"
             >
-              <Link href={`/blog/${article.slug}`} className="relative h-72 sm:h-80 overflow-hidden bg-[#f1e6da] block">
+              <Link href={`/blog/${article.slug}`} className="relative h-72 sm:h-80 overflow-hidden bg-[#FDF3E3] block">
                 <OptimizedImage
                   src={article.heroImage}
                   alt={article.titleUk}
@@ -135,7 +111,7 @@ export default function BlogIndexPage() {
                   className="object-cover object-center transition-transform duration-300 group-hover:scale-105"
                 />
                 <div className="absolute top-4 left-4">
-                  <span className="rounded-full bg-[#462b1f]/90 backdrop-blur-md px-3.5 py-1.5 text-xs font-bold text-white shadow-sm">
+                  <span className="rounded-full bg-[#1E120D]/90 backdrop-blur-md px-3.5 py-1.5 text-xs font-bold text-white shadow-sm">
                     {article.categoryLabelUk}
                   </span>
                 </div>
@@ -145,7 +121,7 @@ export default function BlogIndexPage() {
                 <div className="space-y-3">
                   <div className="flex items-center gap-3 text-xs text-[#715f53] font-medium">
                     <span className="flex items-center gap-1">
-                      <Clock className="w-3.5 h-3.5 text-[#b06a1e]" />
+                      <Clock className="w-3.5 h-3.5 text-[#B87A28]" />
                       {article.readTimeMinutes} хв читання
                     </span>
                     <span>•</span>
@@ -153,25 +129,25 @@ export default function BlogIndexPage() {
                   </div>
 
                   <Link href={`/blog/${article.slug}`}>
-                    <h2 className="font-serif text-xl sm:text-2xl font-bold leading-snug group-hover:text-[#b06a1e] transition">
+                    <h2 className="font-serif text-xl sm:text-2xl font-bold leading-snug group-hover:text-[#B87A28] transition">
                       {article.titleUk}
                     </h2>
                   </Link>
 
-                  <p className="text-sm text-[#5a4638] leading-relaxed">{article.excerptUk}</p>
+                  <p className="text-sm text-[#574D46] leading-relaxed">{article.excerptUk}</p>
                 </div>
 
-                <div className="pt-3 border-t border-[#e1d5c8] flex items-center justify-between">
+                <div className="pt-3 border-t border-[#EAE1D5] flex items-center justify-between">
                   <Link
                     href={`/blog/${article.slug}`}
-                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#b06a1e] hover:underline"
+                    className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#B87A28] hover:underline"
                   >
                     <span>Читати статтю повністю</span>
                     <ArrowUpRight className="w-4 h-4" />
                   </Link>
                   <Link
                     href={`/katalog/${article.categorySlug}`}
-                    className="text-xs font-semibold text-[#715f53] hover:text-[#302016]"
+                    className="text-xs font-semibold text-[#715f53] hover:text-[#1E120D]"
                   >
                     Перейти в рубрику →
                   </Link>
@@ -182,19 +158,19 @@ export default function BlogIndexPage() {
         </div>
 
         {/* SEO Navigation Hub: Categories & Cities */}
-        <section className="rounded-3xl border border-[#e1d5c8] bg-[#f1e6da]/60 p-6 sm:p-8 space-y-6">
+        <section className="rounded-3xl border border-[#EAE1D5] bg-[#FDF3E3]/60 p-6 sm:p-8 space-y-6">
           <div className="space-y-2">
             <h2 className="font-serif text-2xl font-bold flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#b06a1e]" />
+              <Sparkles className="w-5 h-5 text-[#B87A28]" />
               <span>Розділи каталогу та міста України</span>
             </h2>
-            <p className="text-xs sm:text-sm text-[#5a4638]">
+            <p className="text-xs sm:text-sm text-[#574D46]">
               Швидкий перехід до майстерень за видом солодощів або вашим містом:
             </p>
           </div>
 
           <div className="space-y-3">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#b06a1e]">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#B87A28]">
               Всі рубрики виробів:
             </h3>
             <div className="flex flex-wrap gap-2">
@@ -202,7 +178,7 @@ export default function BlogIndexPage() {
                 <Link
                   key={cat.slug}
                   href={`/katalog/${cat.slug}`}
-                  className="rounded-full bg-[#fefbf7] border border-[#d4c3b3] hover:border-[#b06a1e] px-3.5 py-1.5 text-xs font-bold transition"
+                  className="rounded-full bg-[#FFFFFF] border border-[#EAE1D5] hover:border-[#B87A28] px-3.5 py-1.5 text-xs font-bold transition"
                 >
                   {cat.emoji} {cat.shortTitle}
                 </Link>
@@ -211,7 +187,7 @@ export default function BlogIndexPage() {
           </div>
 
           <div className="space-y-3 pt-2">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#b06a1e] flex items-center gap-1">
+            <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#B87A28] flex items-center gap-1">
               <MapPin className="w-3.5 h-3.5" />
               <span>Крафтові майстерні за містами:</span>
             </h3>
@@ -220,7 +196,7 @@ export default function BlogIndexPage() {
                 <Link
                   key={city.slug}
                   href={`/misto/${city.slug}`}
-                  className="rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-4 py-1.5 text-xs font-bold transition"
+                  className="rounded-full bg-[#1E120D] hover:bg-[#B87A28] text-white px-4 py-1.5 text-xs font-bold transition"
                 >
                   📍 {city.cityNameUk}
                 </Link>
@@ -229,6 +205,8 @@ export default function BlogIndexPage() {
           </div>
         </section>
       </main>
+          <BackToTopButton lang="uk" />
+      <SubpageFooter lang="uk" maxWidthClass="max-w-7xl" />
     </div>
   );
 }

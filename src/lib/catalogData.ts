@@ -1,15 +1,22 @@
-import { CraftMaker, MAKERS, PRODUCTS } from '@/data/chocolateData';
+import { CraftMaker, MAKERS, PRODUCTS, getPricePer100g } from '@/data/chocolateData';
 import { MAKERS_RU } from '@/data/makersRu';
 import type { MacroSectionId } from '@/data/sectionVariants';
-import type { CatalogCityCount, CatalogMaker, CatalogSummary } from './homePreviewData';
+import {
+  cleanDisplayName,
+  localizeText,
+  type CatalogCityCount,
+  type CatalogMaker,
+  type CatalogSummary,
+} from './homePreviewData';
+import type { CatalogProductItem } from '@/components/ProductsCatalogClient';
 
 const RAW_CITIES: { id: string; uk: string; ru: string }[] = [
   { id: 'all', uk: 'Вся Україна', ru: 'Вся Украина' },
   { id: 'Київ', uk: 'Київ', ru: 'Киев' },
-  { id: 'Харків', uk: 'Харків', ru: 'Харьков' },
   { id: 'Львів', uk: 'Львів', ru: 'Львов' },
-  { id: 'Дніпро', uk: 'Дніпро', ru: 'Днепр' },
   { id: 'Одеса', uk: 'Одеса', ru: 'Одесса' },
+  { id: 'Дніпро', uk: 'Дніпро', ru: 'Днепр' },
+  { id: 'Харків', uk: 'Харків', ru: 'Харьков' },
   { id: 'Запоріжжя', uk: 'Запоріжжя', ru: 'Запорожье' },
   { id: 'Івано-Франківськ', uk: 'Івано-Франківськ', ru: 'Ивано-Франковск' },
   { id: 'Чернівці', uk: 'Чернівці', ru: 'Черновцы' },
@@ -106,6 +113,7 @@ export function toCatalogMaker(m: CraftMaker): CatalogMaker {
     categories: m.categories,
     mainCategory: m.mainCategory,
     rating: m.rating,
+    reviewsCount: m.reviewsCount,
     description: m.description,
     websiteUrl: m.websiteUrl,
     ...(m.categoryUrls ? { categoryUrls: m.categoryUrls } : {}),
@@ -189,4 +197,35 @@ export function getMakersForSection(section: MacroSectionId): CatalogMaker[] {
     ).map(toCatalogMaker);
   }
   return MAKERS.map(toCatalogMaker);
+}
+
+export function getMappedProducts(): CatalogProductItem[] {
+  const makerSlugById = new Map(MAKERS.map((m) => [m.id, m.slug]));
+  return PRODUCTS.map((p) => {
+    const section: 'chocolate' | 'cakes' | 'zefir' =
+      p.category === 'avtorski-torty-ta-deserty'
+        ? 'cakes'
+        : p.category === 'kraftovyi-zefir-ta-bukety'
+        ? 'zefir'
+        : 'chocolate';
+    const cleanTitle = p.title.replace(/^🏆\s*/, '').trim();
+    return {
+      id: p.id,
+      titleUk: cleanTitle,
+      titleRu: localizeText(cleanTitle, 'ru'),
+      makerName: cleanDisplayName(p.makerName),
+      makerSlug: makerSlugById.get(p.makerId) || p.makerId,
+      cityUk: p.makerCity,
+      cityRu: localizeText(p.makerCity, 'ru'),
+      section,
+      priceUah: p.priceUah,
+      weightGrams: p.weightGrams,
+      pricePer100g: getPricePer100g(p.priceUah, p.weightGrams),
+      rating: p.rating,
+      isSugarFree: Boolean(p.isSugarFree),
+      isVegan: Boolean(p.isVegan),
+      imageUrl: p.imageUrl,
+      cacaoType: p.cacaoType,
+    };
+  });
 }

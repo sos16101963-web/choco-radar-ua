@@ -268,7 +268,7 @@ export default function CommandPaletteModal({
       <div className="space-y-1">
         <div
           className={`px-3 pt-2 pb-1 text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1.5 ${
-            isDark ? 'text-[#e39851]' : 'text-[#8c4f12]'
+            isDark ? 'text-[#D9A24A]' : 'text-[#8C5A16]'
           }`}
         >
           {icon}
@@ -287,10 +287,10 @@ export default function CommandPaletteModal({
                 active
                   ? isDark
                     ? 'bg-[#3d281c] text-white'
-                    : 'bg-[#f1e6da] text-[#302016]'
+                    : 'bg-[#FDF3E3] text-[#1E120D]'
                   : isDark
-                  ? 'text-[#eee7dd] hover:bg-white/5'
-                  : 'text-[#302016] hover:bg-[#faf2e6]'
+                  ? 'text-[#FDF8F1] hover:bg-white/5'
+                  : 'text-[#1E120D] hover:bg-[#faf2e6]'
               }`}
             >
               <div className="min-w-0 flex-1 flex items-center gap-2.5">
@@ -299,7 +299,7 @@ export default function CommandPaletteModal({
                   <div className="font-bold text-xs sm:text-sm truncate">{hit.title}</div>
                   <div
                     className={`text-[11px] truncate ${
-                      isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'
+                      isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'
                     }`}
                   >
                     {hit.subtitle}
@@ -308,13 +308,13 @@ export default function CommandPaletteModal({
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 {hit.badge && (
-                  <span className="rounded-full bg-[#e39851]/20 px-2 py-0.5 text-[11px] font-bold text-[#b06a1e]">
+                  <span className="rounded-full bg-[#D9A24A]/20 px-2 py-0.5 text-[11px] font-bold text-[#B87A28]">
                     {hit.badge}
                   </span>
                 )}
                 <ArrowRight
                   className={`w-3.5 h-3.5 transition-opacity ${
-                    active ? 'opacity-100 text-[#b06a1e]' : 'opacity-40'
+                    active ? 'opacity-100 text-[#B87A28]' : 'opacity-40'
                   }`}
                 />
               </div>
@@ -338,17 +338,17 @@ export default function CommandPaletteModal({
         onClick={(e) => e.stopPropagation()}
         className={`w-full max-w-2xl rounded-3xl border shadow-2xl overflow-hidden flex flex-col max-h-[82vh] ${
           isDark
-            ? 'bg-[#1f140e] border-white/15 text-[#eee7dd]'
-            : 'bg-[#fefbf7] border-[#d9c8b8] text-[#302016]'
+            ? 'bg-[#1f140e] border-white/15 text-[#FDF8F1]'
+            : 'bg-[#FFFFFF] border-[#EAE1D5] text-[#1E120D]'
         }`}
       >
         {/* Search Bar */}
         <div
           className={`flex items-center gap-3 px-4 py-3.5 border-b ${
-            isDark ? 'border-white/10' : 'border-[#e1d5c8]'
+            isDark ? 'border-white/10' : 'border-[#EAE1D5]'
           }`}
         >
-          <Search className="w-5 h-5 text-[#b06a1e] shrink-0" />
+          <Search className="w-5 h-5 text-[#B87A28] shrink-0" />
           <input
             ref={inputRef}
             type="search"
@@ -362,7 +362,7 @@ export default function CommandPaletteModal({
             className={`w-full bg-transparent text-sm sm:text-base outline-none ${
               isDark
                 ? 'text-white placeholder:text-[#8c7a6b]'
-                : 'text-[#302016] placeholder:text-[#8c7a6b]'
+                : 'text-[#1E120D] placeholder:text-[#8c7a6b]'
             }`}
           />
           {hasQuery && (
@@ -383,8 +383,8 @@ export default function CommandPaletteModal({
             onClick={onClose}
             className={`rounded-lg border px-2 py-0.5 text-[10px] font-bold shrink-0 ${
               isDark
-                ? 'border-white/20 bg-white/5 text-[#d4c9be]'
-                : 'border-[#d4c3b3] bg-white text-[#5a4638]'
+                ? 'border-white/20 bg-white/5 text-[#C5B9AE]'
+                : 'border-[#EAE1D5] bg-white text-[#574D46]'
             }`}
           >
             ESC
@@ -405,7 +405,7 @@ export default function CommandPaletteModal({
               <div className="space-y-2 px-1">
                 <div
                   className={`px-2 text-[11px] font-extrabold uppercase tracking-wider flex items-center gap-1.5 ${
-                    isDark ? 'text-[#e39851]' : 'text-[#8c4f12]'
+                    isDark ? 'text-[#D9A24A]' : 'text-[#8C5A16]'
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
@@ -424,8 +424,8 @@ export default function CommandPaletteModal({
                         }}
                         className={`rounded-full px-3 py-1.5 text-xs font-bold border transition ${
                           isDark
-                            ? 'bg-[#2a1b13] border-white/15 text-[#eee7dd] hover:border-[#e39851]'
-                            : 'bg-white border-[#e1d5c8] text-[#302016] hover:border-[#b06a1e] hover:bg-[#fff8ef]'
+                            ? 'bg-[#2a1b13] border-white/15 text-[#FDF8F1] hover:border-[#D9A24A]'
+                            : 'bg-white border-[#EAE1D5] text-[#1E120D] hover:border-[#B87A28] hover:bg-[#FDF3E3]'
                         }`}
                       >
                         {label}
@@ -487,7 +487,7 @@ export default function CommandPaletteModal({
           className={`hidden sm:flex items-center justify-between px-4 py-2.5 border-t text-[11px] font-medium ${
             isDark
               ? 'border-white/10 bg-[#170f0b] text-[#a89b8f]'
-              : 'border-[#e1d5c8] bg-[#f7efe4] text-[#6e5d50]'
+              : 'border-[#EAE1D5] bg-[#f7efe4] text-[#574D46]'
           }`}
         >
           <div className="flex items-center gap-3">

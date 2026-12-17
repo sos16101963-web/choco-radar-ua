@@ -42,10 +42,10 @@ interface MakersDirectoryFilterProps {
 const FEATURED_CITIES_UK = [
   'all',
   'Київ',
-  'Харків',
   'Львів',
-  'Дніпро',
   'Одеса',
+  'Дніпро',
+  'Харків',
   'Запоріжжя',
   'Івано-Франківськ',
   'Полтава',
@@ -57,10 +57,10 @@ const FEATURED_CITIES_UK = [
 const FEATURED_CITIES_RU = [
   'all',
   'Киев',
-  'Харьков',
   'Львов',
-  'Днепр',
   'Одесса',
+  'Днепр',
+  'Харьков',
   'Запорожье',
   'Ивано-Франковск',
   'Полтава',
@@ -90,6 +90,11 @@ export default function MakersDirectoryFilter({
   const [selectedSegment, setSelectedSegment] = useState<'all' | MakerSegment>('all');
   const [selectedCity, setSelectedCity] = useState<string>('all');
   const [sortBy, setSortBy] = useState<'rating' | 'name'>('rating');
+  const [visibleLimit, setVisibleLimit] = useState<number>(24);
+
+  React.useEffect(() => {
+    setVisibleLimit(24);
+  }, [query, selectedSegment, selectedCity, sortBy]);
 
   const allCities = useMemo(() => {
     const citySet = new Set<string>();
@@ -158,11 +163,11 @@ export default function MakersDirectoryFilter({
       {/* Interactive Filter & Search Controls */}
       <section
         aria-label={isRu ? 'Поиск и фильтры каталога мастерских' : 'Пошук та фільтри каталогу майстерень'}
-        className="rounded-3xl border border-[#e1d5c8] bg-[#fefbf7] p-4 sm:p-6 shadow-xs space-y-4"
+        className="rounded-3xl border border-[#EAE1D5] bg-[#FFFFFF] p-4 sm:p-6 shadow-xs space-y-4"
       >
         <div className="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
           <div className="relative flex-1">
-            <Search className="w-4 h-4 text-[#b06a1e] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#B87A28] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={query}
@@ -177,14 +182,14 @@ export default function MakersDirectoryFilter({
                   ? 'Найти мастерскую, город или изделие'
                   : 'Знайти майстерню, місто або виріб'
               }
-              className="w-full rounded-full border border-[#d4c3b3] bg-white pl-10 pr-10 py-2.5 text-sm text-[#302016] placeholder:text-[#8c7a6b] focus:border-[#b06a1e] focus:outline-none"
+              className="w-full rounded-full border border-[#EAE1D5] bg-white pl-10 pr-10 py-2.5 text-sm text-[#1E120D] placeholder:text-[#8c7a6b] focus:border-[#B87A28] focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label={isRu ? 'Очистить поиск' : 'Очистити пошук'}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7a6858] hover:text-[#302016] p-1"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#574D46] hover:text-[#1E120D] p-1"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -199,7 +204,7 @@ export default function MakersDirectoryFilter({
               id="directory-city-select"
               value={selectedCity}
               onChange={(e) => setSelectedCity(e.target.value)}
-              className="rounded-full border border-[#d4c3b3] bg-white px-3.5 py-2.5 text-xs font-bold text-[#302016] focus:border-[#b06a1e] focus:outline-none"
+              className="rounded-full border border-[#EAE1D5] bg-white px-3.5 py-2.5 text-xs font-bold text-[#1E120D] focus:border-[#B87A28] focus:outline-none"
             >
               <option value="all">{isRu ? 'Все города Украины' : 'Усі міста України'}</option>
               {allCities.map((city) => (
@@ -212,10 +217,10 @@ export default function MakersDirectoryFilter({
             <button
               type="button"
               onClick={() => setSortBy((prev) => (prev === 'rating' ? 'name' : 'rating'))}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#d4c3b3] bg-white hover:border-[#b06a1e] px-3.5 py-2.5 text-xs font-bold text-[#302016] transition active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE1D5] bg-white hover:border-[#B87A28] px-3.5 py-2.5 text-xs font-bold text-[#1E120D] transition active:scale-95"
               title={isRu ? 'Изменить порядок сортировки' : 'Змінити порядок сортування'}
             >
-              <SlidersHorizontal className="w-3.5 h-3.5 text-[#b06a1e]" />
+              <SlidersHorizontal className="w-3.5 h-3.5 text-[#B87A28]" />
               <span>
                 {sortBy === 'rating'
                   ? isRu
@@ -230,14 +235,14 @@ export default function MakersDirectoryFilter({
         </div>
 
         {/* Segment Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+        <div className="flex items-center gap-1.5 overflow-x-auto md:flex-wrap md:overflow-visible no-scrollbar pb-0.5">
           <button
             type="button"
             onClick={() => setSelectedSegment('all')}
             className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
               selectedSegment === 'all'
-                ? 'bg-[#462b1f] text-white shadow-xs'
-                : 'bg-[#f1e6da] text-[#4a382e] hover:bg-[#e5d5c3]'
+                ? 'bg-[#1E120D] text-white shadow-xs'
+                : 'bg-[#FDF3E3] text-[#574D46] hover:bg-[#e5d5c3]'
             }`}
           >
             {isRu ? `Все (${makers.length})` : `Усі (${makers.length})`}
@@ -253,8 +258,8 @@ export default function MakersDirectoryFilter({
                 onClick={() => setSelectedSegment(active ? 'all' : group.id)}
                 className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition inline-flex items-center gap-1.5 ${
                   active
-                    ? 'bg-[#b06a1e] text-white shadow-xs'
-                    : 'bg-white border border-[#e1d5c8] text-[#4a382e] hover:border-[#b06a1e]'
+                    ? 'bg-[#B87A28] text-white shadow-xs'
+                    : 'bg-white border border-[#EAE1D5] text-[#574D46] hover:border-[#B87A28]'
                 }`}
               >
                 <span>{group.emoji}</span>
@@ -266,7 +271,7 @@ export default function MakersDirectoryFilter({
         </div>
 
         {/* Quick City Pills + Result Counter */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-[#e1d5c8]/60">
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-1 border-t border-[#EAE1D5]/60">
           <div className="flex flex-wrap items-center gap-1.5">
             {featuredCities.map((cityId) => {
               const active = selectedCity === cityId;
@@ -277,8 +282,8 @@ export default function MakersDirectoryFilter({
                   onClick={() => setSelectedCity(cityId)}
                   className={`rounded-full px-3 py-1 text-xs font-bold transition ${
                     active
-                      ? 'bg-[#b06a1e] text-white'
-                      : 'bg-[#fbf6ee] border border-[#e1d5c8] text-[#5a4638] hover:border-[#b06a1e]'
+                      ? 'bg-[#B87A28] text-white'
+                      : 'bg-[#FDF8F1] border border-[#EAE1D5] text-[#574D46] hover:border-[#B87A28]'
                   }`}
                 >
                   {cityId === 'all' ? (isRu ? 'Вся Украина' : 'Вся Україна') : cityId}
@@ -287,17 +292,17 @@ export default function MakersDirectoryFilter({
             })}
           </div>
 
-          <div className="flex items-center gap-3 text-xs font-bold text-[#5a4638]">
+          <div className="flex items-center gap-3 text-xs font-bold text-[#574D46]">
             <span>
               {isRu ? 'Показано' : 'Показано'}{' '}
-              <strong className="text-[#302016]">{filteredMakers.length}</strong>{' '}
-              {isRu ? `из ${makers.length} мастерских` : `з ${makers.length} майстерень`}
+              <strong className="text-[#1E120D]">{Math.min(visibleLimit, filteredMakers.length)}</strong>{' '}
+              {isRu ? `из ${filteredMakers.length} мастерских` : `з ${filteredMakers.length} майстерень`}
             </span>
             {hasActiveFilters && (
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1 text-[#b06a1e] hover:underline"
+                className="inline-flex items-center gap-1 text-[#B87A28] hover:underline"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>{isRu ? 'Сбросить фильтры' : 'Скинути фільтри'}</span>
@@ -309,11 +314,11 @@ export default function MakersDirectoryFilter({
 
       {/* Filtered Results or Grouped Sections */}
       {filteredMakers.length === 0 ? (
-        <div className="rounded-3xl border border-[#e1d5c8] bg-[#fefbf7] p-8 sm:p-10 text-center space-y-3">
-          <p className="font-serif text-lg font-bold text-[#302016]">
+        <div className="rounded-3xl border border-[#EAE1D5] bg-[#FFFFFF] p-8 sm:p-10 text-center space-y-3">
+          <p className="font-serif text-lg font-bold text-[#1E120D]">
             {isRu ? 'По вашему запросу мастерских не найдено' : 'За вашим запитом майстерень не знайдено'}
           </p>
-          <p className="text-xs sm:text-sm text-[#5a4638]">
+          <p className="text-xs sm:text-sm text-[#574D46]">
             {isRu
               ? `Попробуйте изменить город или сбросить фильтры, чтобы увидеть все ${makers.length} проверенных производителей.`
               : `Спробуйте змінити місто або скинути фільтри, щоб побачити всі ${makers.length} перевірених виробників.`}
@@ -321,27 +326,28 @@ export default function MakersDirectoryFilter({
           <button
             type="button"
             onClick={resetFilters}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-5 py-2.5 text-xs font-bold transition"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[#1E120D] hover:bg-[#B87A28] text-white px-5 py-2.5 text-xs font-bold transition"
           >
             <RotateCcw className="w-3.5 h-3.5" />
             <span>{isRu ? 'Сбросить фильтры' : 'Скинути фільтри'}</span>
           </button>
         </div>
       ) : (
-        <div className="space-y-12">
+        <div className="space-y-10">
           {visibleGroups.map((group) => {
-            const makersInGroup = filteredMakers.filter((m) => m.segment === group.id);
+            const pagedMakers = filteredMakers.slice(0, visibleLimit);
+            const makersInGroup = pagedMakers.filter((m) => m.segment === group.id);
+            const totalInGroup = filteredMakers.filter((m) => m.segment === group.id).length;
             if (makersInGroup.length === 0) return null;
 
             return (
               <section key={group.id} className="space-y-4 cv-auto">
-                <div className="flex items-center justify-between border-b border-[#e1d5c8] pb-3">
-                  <h2 className="font-serif text-xl sm:text-2xl font-bold flex items-center gap-2">
-                    <span>{group.emoji}</span>
+                <div className="flex items-center justify-between border-b border-[#EAE1D5] pb-3">
+                  <h2 className="font-serif text-xl sm:text-2xl font-semibold flex items-center gap-2">
                     <span>{group.title}</span>
                   </h2>
-                  <span className="rounded-full bg-[#f1e6da] px-3 py-1 text-xs font-extrabold text-[#462b1f] shrink-0">
-                    {makersInGroup.length}
+                  <span className="rounded-full bg-[#FDF3E3] px-3 py-1 text-xs font-semibold text-[#8C5A16] shrink-0">
+                    {totalInGroup}
                   </span>
                 </div>
 
@@ -350,9 +356,9 @@ export default function MakersDirectoryFilter({
                     <Link
                       key={maker.id}
                       href={`${prefix}/maysternya/${maker.slug}`}
-                      className="group rounded-2xl border border-[#e1d5c8] bg-[#fefbf7] hover:border-[#b06a1e] hover:shadow-lg transition p-4 flex items-start gap-3.5"
+                      className="group rounded-2xl border border-[#EAE1D5] bg-[#FFFFFF] hover:border-[#B87A28] hover:shadow-lg transition p-4 flex items-start gap-3.5"
                     >
-                      <div className="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-[#f1e6da] border border-[#e1d5c8]">
+                      <div className="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-[#FDF3E3] border border-[#EAE1D5]">
                         <OptimizedImage
                           src={maker.imageUrl}
                           alt={maker.name}
@@ -365,27 +371,27 @@ export default function MakersDirectoryFilter({
 
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-serif text-sm sm:text-base font-bold leading-snug group-hover:text-[#b06a1e] transition line-clamp-1">
+                          <h3 className="font-serif text-sm sm:text-base font-bold leading-snug group-hover:text-[#B87A28] transition line-clamp-1">
                             {maker.name}
                           </h3>
-                          <span className="shrink-0 text-[11px] font-bold text-[#8c4f12]">
+                          <span className="shrink-0 text-[11px] font-bold text-[#8C5A16]">
                             ★ {maker.rating}
                           </span>
                         </div>
 
-                        <p className="flex items-center gap-1 text-xs font-medium text-[#4a382e]">
-                          <MapPin className="w-3 h-3 text-[#b06a1e] shrink-0" />
+                        <p className="flex items-center gap-1 text-xs font-medium text-[#574D46]">
+                          <MapPin className="w-3 h-3 text-[#B87A28] shrink-0" />
                           <span className="truncate">{maker.city}</span>
                           {maker.isVerified && (
-                            <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0 ml-1" />
+                            <CheckCircle2 className="w-3 h-3 text-[#B87A28] shrink-0 ml-1" />
                           )}
                         </p>
 
-                        <p className="text-xs text-[#5a4638] line-clamp-2 leading-relaxed">
+                        <p className="text-xs text-[#574D46] line-clamp-2 leading-relaxed">
                           {maker.specialty}
                         </p>
 
-                        <div className="pt-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#b06a1e]">
+                        <div className="pt-1 inline-flex items-center gap-1 text-[11px] font-bold text-[#B87A28]">
                           <span>{isRu ? 'Профиль и контакты' : 'Профіль та контакти'}</span>
                           <ArrowUpRight className="w-3 h-3" />
                         </div>
@@ -396,6 +402,19 @@ export default function MakersDirectoryFilter({
               </section>
             );
           })}
+          {filteredMakers.length > visibleLimit && (
+            <div className="text-center pt-2">
+              <button
+                type="button"
+                onClick={() => setVisibleLimit((prev) => prev + 24)}
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-[#EAE1D5] bg-white hover:border-[#1E120D] text-[#1E120D] px-6 py-3 text-sm font-semibold transition-colors shadow-crisp"
+              >
+                {isRu
+                  ? `Показать ещё 24 (осталось ${filteredMakers.length - visibleLimit})`
+                  : `Показати ще 24 (залишилось ${filteredMakers.length - visibleLimit})`}
+              </button>
+            </div>
+          )}
         </div>
       )}
     </div>

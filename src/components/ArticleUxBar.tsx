@@ -35,7 +35,7 @@ export default function ArticleUxBar() {
       className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none"
     >
       <div
-        className="h-full bg-gradient-to-r from-[#b06a1e] via-[#e39851] to-[#c75b7a] transition-[width] duration-75"
+        className="h-full bg-[#B87A28] transition-[width] duration-75"
         style={{ width: `${progress}%` }}
       />
     </div>
@@ -67,16 +67,16 @@ export function ArticleShareButton({
     <button
       type="button"
       onClick={handleShare}
-      className="inline-flex items-center gap-1.5 rounded-full border border-[#d4c3b3] bg-white hover:border-[#b06a1e] hover:bg-[#fff8ef] text-[#462b1f] px-3.5 py-1 text-xs font-bold transition active:scale-95"
+      className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE1D5] bg-white hover:border-[#1E120D] text-[#1E120D] px-3.5 py-1 text-xs font-semibold transition active:scale-95"
     >
       {status === 'done' ? (
         <>
-          <Check className="w-3.5 h-3.5 text-emerald-600" />
+          <Check className="w-3.5 h-3.5 text-[#B87A28]" />
           <span>{lang === 'ru' ? 'Скопировано ✓' : 'Скопійовано ✓'}</span>
         </>
       ) : (
         <>
-          <Share2 className="w-3.5 h-3.5 text-[#b06a1e]" />
+          <Share2 className="w-3.5 h-3.5 text-[#B87A28]" />
           <span>{lang === 'ru' ? 'Поделиться' : 'Поділитися'}</span>
         </>
       )}

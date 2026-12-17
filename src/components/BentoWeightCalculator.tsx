@@ -100,28 +100,28 @@ export default function BentoWeightCalculator({ lang }: { lang: 'uk' | 'ru' }) {
   return (
     <section
       aria-label={isRu ? 'Калькулятор веса и цены бенто-торта' : 'Калькулятор ваги та ціни бенто-торта'}
-      className="rounded-3xl border-2 border-[#e39851] bg-gradient-to-br from-[#fffaf2] via-[#fefbf7] to-[#f4e6d4] p-5 sm:p-7 space-y-5 shadow-sm overflow-x-clip"
+      className="rounded-3xl border-2 border-[#D9A24A] bg-gradient-to-br from-[#fffaf2] via-[#FFFFFF] to-[#f4e6d4] p-5 sm:p-7 space-y-5 shadow-sm overflow-x-clip"
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-1">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#e39851]/25 border border-[#b06a1e]/35 px-3 py-0.5 text-[11px] font-extrabold text-[#8c4f12]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#D9A24A]/25 border border-[#B87A28]/35 px-3 py-0.5 text-[11px] font-extrabold text-[#8C5A16]">
             <Calculator className="w-3.5 h-3.5" />
             <span>{isRu ? 'Онлайн-расчет по гостям' : 'Онлайн-розрахунок за гостями'}</span>
           </span>
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#302016]">
+          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[#1E120D]">
             {isRu
               ? 'Калькулятор веса, диаметра и цены бенто-торта'
               : 'Калькулятор ваги, діаметра та ціни бенто-торта'}
           </h2>
         </div>
-        <span className="text-xs font-bold text-[#7a6858]">
+        <span className="text-xs font-bold text-[#574D46]">
           {isRu ? 'Норма: ~160–200 г на человека' : 'Норма: ~160–200 г на людину'}
         </span>
       </div>
 
       {/* Guest Presets */}
       <div className="space-y-2">
-        <div className="text-xs font-extrabold uppercase tracking-wider text-[#8c4f12]">
+        <div className="text-xs font-extrabold uppercase tracking-wider text-[#8C5A16]">
           {isRu ? 'Сколько человек будет за столом?' : 'Скільки людей буде за столом?'}
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -135,14 +135,14 @@ export default function BentoWeightCalculator({ lang }: { lang: 'uk' | 'ru' }) {
                 aria-pressed={isActive}
                 className={`rounded-2xl border px-3.5 py-2.5 text-left transition cursor-pointer ${
                   isActive
-                    ? 'bg-[#462b1f] border-[#462b1f] text-white shadow-md'
-                    : 'bg-white border-[#d4c3b3] text-[#302016] hover:border-[#b06a1e]'
+                    ? 'bg-[#1E120D] border-[#1E120D] text-white shadow-md'
+                    : 'bg-white border-[#EAE1D5] text-[#1E120D] hover:border-[#B87A28]'
                 }`}
               >
                 <div className="text-xs sm:text-sm font-extrabold">
                   {preset.guestsLabel} {isRu ? 'чел.' : 'ос.'}
                 </div>
-                <div className={`text-[11px] font-semibold ${isActive ? 'text-[#f5c492]' : 'text-[#7a6858]'}`}>
+                <div className={`text-[11px] font-semibold ${isActive ? 'text-[#E6BE7A]' : 'text-[#574D46]'}`}>
                   {preset.shortWeight}
                 </div>
               </button>
@@ -152,35 +152,35 @@ export default function BentoWeightCalculator({ lang }: { lang: 'uk' | 'ru' }) {
       </div>
 
       {/* Live Highlighted Output */}
-      <div className="rounded-2xl border border-[#e1d5c8] bg-white p-4 sm:p-5 space-y-3">
+      <div className="rounded-2xl border border-[#EAE1D5] bg-white p-4 sm:p-5 space-y-3">
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div className="rounded-xl bg-[#fbf6ee] p-3 border border-[#e1d5c8]/70">
-            <div className="text-[11px] font-bold text-[#7a6858]">
+          <div className="rounded-xl bg-[#FDF8F1] p-3 border border-[#EAE1D5]/70">
+            <div className="text-[11px] font-bold text-[#574D46]">
               {isRu ? 'Рекомендуемый вес' : 'Рекомендована вага'}
             </div>
-            <div className="text-lg sm:text-xl font-extrabold text-[#462b1f] mt-0.5">
+            <div className="text-lg sm:text-xl font-extrabold text-[#1E120D] mt-0.5">
               {isRu ? active.weightRu : active.weightUk}
             </div>
           </div>
-          <div className="rounded-xl bg-[#fbf6ee] p-3 border border-[#e1d5c8]/70">
-            <div className="text-[11px] font-bold text-[#7a6858]">
+          <div className="rounded-xl bg-[#FDF8F1] p-3 border border-[#EAE1D5]/70">
+            <div className="text-[11px] font-bold text-[#574D46]">
               {isRu ? 'Диаметр коржа' : 'Діаметр торта'}
             </div>
-            <div className="text-lg sm:text-xl font-extrabold text-[#462b1f] mt-0.5">
+            <div className="text-lg sm:text-xl font-extrabold text-[#1E120D] mt-0.5">
               {isRu ? active.diameterRu : active.diameterUk}
             </div>
           </div>
-          <div className="rounded-xl bg-[#fff4e6] p-3 border border-[#e39851]/50">
-            <div className="text-[11px] font-bold text-[#8c4f12]">
+          <div className="rounded-xl bg-[#fff4e6] p-3 border border-[#D9A24A]/50">
+            <div className="text-[11px] font-bold text-[#8C5A16]">
               {isRu ? 'Средняя цена в Украине' : 'Середня ціна в Україні'}
             </div>
-            <div className="text-lg sm:text-xl font-extrabold text-[#b06a1e] mt-0.5">
+            <div className="text-lg sm:text-xl font-extrabold text-[#B87A28] mt-0.5">
               {active.priceRange}
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#5a4638] pt-1">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#574D46] pt-1">
           <p>{isRu ? active.formatNoteRu : active.formatNoteUk}</p>
           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/10 text-emerald-800 px-3 py-1 font-bold shrink-0">
             <Sparkles className="w-3.5 h-3.5 text-emerald-700" />
@@ -190,9 +190,9 @@ export default function BentoWeightCalculator({ lang }: { lang: 'uk' | 'ru' }) {
       </div>
 
       {/* Reference Table (Featured Snippet friendly) */}
-      <div className="overflow-x-auto rounded-2xl border border-[#e1d5c8] bg-white">
+      <div className="overflow-x-auto rounded-2xl border border-[#EAE1D5] bg-white">
         <table className="w-full text-left text-xs border-collapse">
-          <thead className="bg-[#f1e6da] text-[#302016]">
+          <thead className="bg-[#FDF3E3] text-[#1E120D]">
             <tr>
               <th className="py-2.5 px-3 font-extrabold">{isRu ? 'Гости' : 'Гості'}</th>
               <th className="py-2.5 px-3 font-extrabold">{isRu ? 'Вес (г / кг)' : 'Вага (г / кг)'}</th>
@@ -200,18 +200,18 @@ export default function BentoWeightCalculator({ lang }: { lang: 'uk' | 'ru' }) {
               <th className="py-2.5 px-3 font-extrabold">{isRu ? 'Цена' : 'Ціна'}</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#e1d5c8]/80 text-[#4a382e]">
+          <tbody className="divide-y divide-[#EAE1D5]/80 text-[#574D46]">
             {BENTO_PRESETS.map((row) => (
               <tr
                 key={row.id}
-                className={row.id === active.id ? 'bg-[#fff8ef] font-bold text-[#302016]' : ''}
+                className={row.id === active.id ? 'bg-[#FDF3E3] font-bold text-[#1E120D]' : ''}
               >
                 <td className="py-2 px-3">
                   {row.guestsLabel} {isRu ? 'чел.' : 'ос.'}
                 </td>
                 <td className="py-2 px-3">{isRu ? row.weightRu : row.weightUk}</td>
                 <td className="py-2 px-3">{isRu ? row.diameterRu : row.diameterUk}</td>
-                <td className="py-2 px-3 font-bold text-[#8c4f12]">{row.priceRange}</td>
+                <td className="py-2 px-3 font-bold text-[#8C5A16]">{row.priceRange}</td>
               </tr>
             ))}
           </tbody>
@@ -220,7 +220,7 @@ export default function BentoWeightCalculator({ lang }: { lang: 'uk' | 'ru' }) {
 
       {/* Direct City CTAs */}
       <div className="space-y-2">
-        <div className="text-xs font-extrabold text-[#462b1f]">
+        <div className="text-xs font-extrabold text-[#1E120D]">
           {isRu
             ? 'Заказать бенто-торт напрямую у кондитера в вашем городе (0% комиссии):'
             : 'Замовити бенто-торт напряму у кондитера вашого міста (0% комісії):'}
@@ -230,7 +230,7 @@ export default function BentoWeightCalculator({ lang }: { lang: 'uk' | 'ru' }) {
             <Link
               key={city.slug}
               href={isRu ? `/ru/misto/${city.slug}/bento-torty` : `/misto/${city.slug}/bento-torty`}
-              className="inline-flex items-center gap-1 rounded-full bg-white border border-[#d4c3b3] hover:border-[#b06a1e] hover:bg-[#462b1f] hover:text-white px-3 py-1.5 text-[11px] font-bold text-[#302016] transition"
+              className="inline-flex items-center gap-1 rounded-full bg-white border border-[#EAE1D5] hover:border-[#B87A28] hover:bg-[#1E120D] hover:text-white px-3 py-1.5 text-[11px] font-bold text-[#1E120D] transition"
             >
               <span>{isRu ? city.ru : city.uk}</span>
               <ArrowUpRight className="w-3 h-3" />

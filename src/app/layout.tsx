@@ -14,6 +14,8 @@ const inter = Inter({
 
 const playfair = Playfair_Display({
   subsets: ['latin', 'cyrillic'],
+  style: ['normal', 'italic'],
+  weight: ['500', '600', '700'],
   variable: '--font-playfair',
   display: 'swap',
 });
@@ -22,7 +24,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#462b1f',
+  themeColor: '#1E120D',
 };
 
 const makersCount = MAKERS.length;
@@ -101,10 +103,10 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(globalGraph) }}
         />
       </head>
-      <body className="min-h-screen bg-[#fbf6ee] text-[#302016] antialiased selection:bg-[#b06a1e] selection:text-white font-sans">
+      <body className="min-h-screen bg-[#FDF8F1] text-[#1E120D] antialiased selection:bg-[#B87A28]/20 selection:text-[#1E120D] font-sans">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#462b1f] focus:px-4 focus:py-2 focus:text-xs focus:font-extrabold focus:text-white focus:shadow-xl"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-full focus:bg-[#1E120D] focus:px-4 focus:py-2 focus:text-xs focus:font-extrabold focus:text-white focus:shadow-xl"
         >
           Перейти до основного змісту
         </a>

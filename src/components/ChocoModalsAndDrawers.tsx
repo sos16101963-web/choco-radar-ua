@@ -326,14 +326,14 @@ export default function ChocoModalsAndDrawers({
             <div
               className={`w-screen max-w-md sm:max-w-lg flex flex-col shadow-2xl border-l animate-slide-in-right ${
                 isDark
-                  ? 'bg-[#1e1510] border-white/15 text-[#eee7dd]'
-                  : 'bg-[#fefbf7] border-[#d9c8b8] text-[#302016]'
+                  ? 'bg-[#1e1510] border-white/15 text-[#FDF8F1]'
+                  : 'bg-[#FFFFFF] border-[#EAE1D5] text-[#1E120D]'
               }`}
             >
               {/* Drawer Header */}
-              <div className="p-4 sm:p-5 border-b border-[#e1d5c8] flex items-center justify-between gap-3">
+              <div className="p-4 sm:p-5 border-b border-[#EAE1D5] flex items-center justify-between gap-3">
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#b06a1e]">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#B87A28]">
                     {lang === 'uk' ? 'Гід по продукції CrafoHab' : 'Гид по продукции CrafoHab'}
                   </span>
                   <h2 className="font-serif text-lg sm:text-xl font-bold">
@@ -345,14 +345,14 @@ export default function ChocoModalsAndDrawers({
                 <button
                   onClick={() => setIsAssortmentDrawerOpen(false)}
                   aria-label={lang === 'uk' ? 'Закрити меню асортименту' : 'Закрыть меню ассортимента'}
-                  className="w-9 h-9 rounded-full bg-[#f1e6da] text-[#302016] flex items-center justify-center hover:bg-[#e39851] transition shrink-0"
+                  className="w-9 h-9 rounded-full bg-[#FDF3E3] text-[#1E120D] flex items-center justify-center hover:bg-[#D9A24A] transition shrink-0"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Section Tabs inside Drawer */}
-              <div className="px-4 pt-3 pb-2 border-b border-[#e1d5c8] flex gap-1.5">
+              <div className="px-4 pt-3 pb-2 border-b border-[#EAE1D5] flex gap-1.5">
                 {[
                   { id: 'chocolate', uk: '🍫 Шоколад (7)', ru: '🍫 Шоколад (7)' },
                   { id: 'cakes', uk: '🎂 Торти (4)', ru: '🎂 Торты (4)' },
@@ -363,10 +363,10 @@ export default function ChocoModalsAndDrawers({
                     onClick={() => setDrawerSectionTab(tab.id as Exclude<MacroSectionId, 'home'>)}
                     className={`flex-1 rounded-xl py-2 px-2 text-xs font-extrabold transition ${
                       drawerSectionTab === tab.id
-                        ? 'bg-[#462b1f] text-white shadow-xs'
+                        ? 'bg-[#1E120D] text-white shadow-xs'
                         : isDark
-                        ? 'bg-[#261b16] text-[#eee7dd]'
-                        : 'bg-[#f1e6da] text-[#3e281b]'
+                        ? 'bg-[#1D1511] text-[#FDF8F1]'
+                        : 'bg-[#FDF3E3] text-[#3e281b]'
                     }`}
                   >
                     {lang === 'uk' ? tab.uk : tab.ru}
@@ -381,14 +381,14 @@ export default function ChocoModalsAndDrawers({
                     key={item.id}
                     className={`rounded-2xl border p-4 space-y-3 transition ${
                       activeVariant.id === item.id && activeSection !== 'home'
-                        ? 'border-2 border-[#e39851] bg-[#e39851]/10'
+                        ? 'border-2 border-[#D9A24A] bg-[#D9A24A]/10'
                         : isDark
-                        ? 'bg-[#261b16] border-white/15'
-                        : 'bg-white border-[#e1d5c8] shadow-xs'
+                        ? 'bg-[#1D1511] border-white/15'
+                        : 'bg-white border-[#EAE1D5] shadow-xs'
                     }`}
                   >
                     <div className="flex items-start gap-3">
-                      <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 border border-[#e1d5c8] bg-[#f1e6da]">
+                      <div className="relative w-20 h-20 rounded-xl overflow-hidden shrink-0 border border-[#EAE1D5] bg-[#FDF3E3]">
                         <OptimizedImage
                           src={item.imageUrl}
                           alt={lang === 'uk' ? item.titleUk : item.titleRu}
@@ -411,17 +411,17 @@ export default function ChocoModalsAndDrawers({
 
                     <div
                       className={`rounded-xl p-3 text-xs space-y-1.5 ${
-                        isDark ? 'bg-[#1a120e]' : 'bg-[#f1e6da]/60'
+                        isDark ? 'bg-[#140D0A]' : 'bg-[#FDF3E3]/60'
                       }`}
                     >
                       <div>
-                        <strong className="text-[#b06a1e]">
+                        <strong className="text-[#B87A28]">
                           {lang === 'uk' ? 'Склад та сировина:' : 'Состав и сырье:'}
                         </strong>{' '}
                         {lang === 'uk' ? item.ingredientsUk : item.ingredientsRu}
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Clock className="w-3.5 h-3.5 text-[#b06a1e] shrink-0" />
+                        <Clock className="w-3.5 h-3.5 text-[#B87A28] shrink-0" />
                         <span>
                           <strong>{lang === 'uk' ? 'Термін зберігання:' : 'Срок хранения:'}</strong>{' '}
                           {lang === 'uk' ? item.shelfLifeUk : item.shelfLifeRu}
@@ -432,7 +432,7 @@ export default function ChocoModalsAndDrawers({
                     <Link
                       href={getVariantUrl(item)}
                       onClick={() => handleSelectVariant(item)}
-                      className="w-full rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white font-extrabold py-2.5 px-4 text-xs flex items-center justify-center gap-1.5 transition shadow-xs"
+                      className="w-full rounded-full bg-[#1E120D] hover:bg-[#B87A28] text-white font-extrabold py-2.5 px-4 text-xs flex items-center justify-center gap-1.5 transition shadow-xs"
                     >
                       <span>
                         {lang === 'uk'
@@ -459,14 +459,14 @@ export default function ChocoModalsAndDrawers({
             <div
               className={`w-screen max-w-md sm:max-w-lg flex flex-col shadow-2xl border-l animate-slide-in-right ${
                 isDark
-                  ? 'bg-[#1e1510] border-white/15 text-[#eee7dd]'
-                  : 'bg-[#fefbf7] border-[#d9c8b8] text-[#302016]'
+                  ? 'bg-[#1e1510] border-white/15 text-[#FDF8F1]'
+                  : 'bg-[#FFFFFF] border-[#EAE1D5] text-[#1E120D]'
               }`}
             >
               {/* Drawer Header */}
-              <div className="p-4 sm:p-5 border-b border-[#e1d5c8] flex items-center justify-between gap-3">
+              <div className="p-4 sm:p-5 border-b border-[#EAE1D5] flex items-center justify-between gap-3">
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#b06a1e]">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#B87A28]">
                     {lang === 'uk'
                       ? 'Помічник підбору CrafoHab'
                       : 'Помощник подбора CrafoHab'}
@@ -480,20 +480,20 @@ export default function ChocoModalsAndDrawers({
                 <button
                   onClick={() => setIsSommelierDrawerOpen(false)}
                   aria-label={lang === 'uk' ? 'Закрити помічник сомельє' : 'Закрыть помощник сомелье'}
-                  className="w-9 h-9 rounded-full bg-[#f1e6da] text-[#302016] flex items-center justify-center hover:bg-[#e39851] transition shrink-0"
+                  className="w-9 h-9 rounded-full bg-[#FDF3E3] text-[#1E120D] flex items-center justify-center hover:bg-[#D9A24A] transition shrink-0"
                 >
                   <X className="w-5 h-5" />
                 </button>
               </div>
 
               {/* Switcher inside Drawer */}
-              <div className="px-4 pt-3 pb-2 border-b border-[#e1d5c8] flex gap-2">
+              <div className="px-4 pt-3 pb-2 border-b border-[#EAE1D5] flex gap-2">
                 <button
                   onClick={() => setActiveEngagementTab('quiz')}
                   className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-extrabold transition ${
                     activeEngagementTab === 'quiz'
-                      ? 'bg-[#462b1f] text-white'
-                      : 'bg-[#f1e6da] text-[#302016]'
+                      ? 'bg-[#1E120D] text-white'
+                      : 'bg-[#FDF3E3] text-[#1E120D]'
                   }`}
                 >
                   <Sparkles className="w-3.5 h-3.5" />
@@ -503,8 +503,8 @@ export default function ChocoModalsAndDrawers({
                   onClick={() => setActiveEngagementTab('calculator')}
                   className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2 text-xs font-extrabold transition ${
                     activeEngagementTab === 'calculator'
-                      ? 'bg-[#462b1f] text-white'
-                      : 'bg-[#f1e6da] text-[#302016]'
+                      ? 'bg-[#1E120D] text-white'
+                      : 'bg-[#FDF3E3] text-[#1E120D]'
                   }`}
                 >
                   <Calculator className="w-3.5 h-3.5" />
@@ -518,7 +518,7 @@ export default function ChocoModalsAndDrawers({
                   <>
                     {/* Step 1 */}
                     <div className="space-y-1.5">
-                      <div className="text-xs font-extrabold text-[#b06a1e]">
+                      <div className="text-xs font-extrabold text-[#B87A28]">
                         {lang === 'uk' ? '1. Для кого обираємо?' : '1. Для кого выбираем?'}
                       </div>
                       <div className="grid grid-cols-2 gap-2">
@@ -536,10 +536,10 @@ export default function ChocoModalsAndDrawers({
                             }}
                             className={`rounded-xl border px-3 py-2 text-xs font-bold text-left transition ${
                               quizRecipient === opt.id
-                                ? 'bg-[#462b1f] text-white border-[#462b1f]'
+                                ? 'bg-[#1E120D] text-white border-[#1E120D]'
                                 : isDark
-                                ? 'bg-[#261b16] border-white/15'
-                                : 'bg-white border-[#e1d5c8]'
+                                ? 'bg-[#1D1511] border-white/15'
+                                : 'bg-white border-[#EAE1D5]'
                             }`}
                           >
                             {lang === 'uk' ? opt.uk : opt.ru}
@@ -550,7 +550,7 @@ export default function ChocoModalsAndDrawers({
 
                     {/* Step 2 */}
                     <div className="space-y-1.5">
-                      <div className="text-xs font-extrabold text-[#b06a1e]">
+                      <div className="text-xs font-extrabold text-[#B87A28]">
                         {lang === 'uk' ? '2. Побажання до складу:' : '2. Пожелания к составу:'}
                       </div>
                       <div className="grid grid-cols-1 gap-1.5">
@@ -576,10 +576,10 @@ export default function ChocoModalsAndDrawers({
                             onClick={() => setQuizDiet(opt.id as typeof quizDiet)}
                             className={`rounded-xl border px-3 py-2 text-xs font-bold text-left transition ${
                               quizDiet === opt.id
-                                ? 'bg-[#462b1f] text-white border-[#462b1f]'
+                                ? 'bg-[#1E120D] text-white border-[#1E120D]'
                                 : isDark
-                                ? 'bg-[#261b16] border-white/15'
-                                : 'bg-white border-[#e1d5c8]'
+                                ? 'bg-[#1D1511] border-white/15'
+                                : 'bg-white border-[#EAE1D5]'
                             }`}
                           >
                             {lang === 'uk' ? opt.uk : opt.ru}
@@ -590,7 +590,7 @@ export default function ChocoModalsAndDrawers({
 
                     {/* Step 3 */}
                     <div className="space-y-1.5">
-                      <div className="text-xs font-extrabold text-[#b06a1e]">
+                      <div className="text-xs font-extrabold text-[#B87A28]">
                         {lang === 'uk' ? '3. Який формат виробу?' : '3. Какой формат изделия?'}
                       </div>
                       <div className="grid grid-cols-2 gap-2">
@@ -621,10 +621,10 @@ export default function ChocoModalsAndDrawers({
                             onClick={() => setQuizFormat(opt.id as typeof quizFormat)}
                             className={`rounded-xl border px-3 py-2 text-xs font-bold text-left transition ${
                               quizFormat === opt.id
-                                ? 'bg-[#462b1f] text-white border-[#462b1f]'
+                                ? 'bg-[#1E120D] text-white border-[#1E120D]'
                                 : isDark
-                                ? 'bg-[#261b16] border-white/15'
-                                : 'bg-white border-[#e1d5c8]'
+                                ? 'bg-[#1D1511] border-white/15'
+                                : 'bg-white border-[#EAE1D5]'
                             }`}
                           >
                             {lang === 'uk' ? opt.uk : opt.ru}
@@ -636,10 +636,10 @@ export default function ChocoModalsAndDrawers({
                     {/* TOP-3 RECOMMENDED PRODUCERS IN DRAWER */}
                     <div
                       className={`rounded-2xl p-4 border space-y-3 ${
-                        isDark ? 'bg-[#261b16] border-white/15' : 'bg-white border-[#e1d5c8]'
+                        isDark ? 'bg-[#1D1511] border-white/15' : 'bg-white border-[#EAE1D5]'
                       }`}
                     >
-                      <div className="text-xs font-extrabold uppercase text-[#b06a1e]">
+                      <div className="text-xs font-extrabold uppercase text-[#B87A28]">
                         {lang === 'uk'
                           ? '🎯 Ваші 3 основні виробники:'
                           : '🎯 Ваши 3 основных производителя:'}
@@ -663,14 +663,14 @@ export default function ChocoModalsAndDrawers({
                               key={m.id}
                               className={`flex items-center justify-between gap-2.5 rounded-xl p-2.5 border ${
                                 idx === 0
-                                  ? 'border-[#e39851] bg-[#e39851]/10'
+                                  ? 'border-[#D9A24A] bg-[#D9A24A]/10'
                                   : isDark
-                                  ? 'border-white/10 bg-[#1a120e]'
-                                  : 'border-[#e1d5c8] bg-[#fbf6ee]'
+                                  ? 'border-white/10 bg-[#140D0A]'
+                                  : 'border-[#EAE1D5] bg-[#FDF8F1]'
                               }`}
                             >
                               {m.imageUrl && (
-                                <div className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-[#e1d5c8] bg-[#3a2113]">
+                                <div className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-[#EAE1D5] bg-[#1E120D]">
                                   <OptimizedImage
                                     src={m.imageUrl}
                                     alt={m.name}
@@ -685,7 +685,7 @@ export default function ChocoModalsAndDrawers({
                                 <Link
                                   href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${m.slug}`}
                                   onClick={() => setIsSommelierDrawerOpen(false)}
-                                  className="font-bold text-xs truncate block hover:text-[#b06a1e]"
+                                  className="font-bold text-xs truncate block hover:text-[#B87A28]"
                                 >
                                   #{idx + 1} {getLocalizedMakerField(m, 'name', lang)}
                                 </Link>
@@ -697,7 +697,7 @@ export default function ChocoModalsAndDrawers({
                                 href={directUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="shrink-0 rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-3 py-1.5 text-[11px] font-bold flex items-center gap-1"
+                                className="shrink-0 rounded-full bg-[#1E120D] hover:bg-[#B87A28] text-white px-3 py-1.5 text-[11px] font-bold flex items-center gap-1"
                               >
                                 <span>{lang === 'uk' ? 'На сайт' : 'На сайт'}</span>
                                 <ArrowUpRight className="w-3 h-3" />
@@ -712,7 +712,7 @@ export default function ChocoModalsAndDrawers({
                   /* Calculator inside Drawer */
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-xs font-extrabold text-[#b06a1e] mb-2">
+                      <label className="block text-xs font-extrabold text-[#B87A28] mb-2">
                         {lang === 'uk'
                           ? `Кількість гостей: ${guestsCount} осіб`
                           : `Количество гостей: ${guestsCount} чел.`}
@@ -723,23 +723,23 @@ export default function ChocoModalsAndDrawers({
                         max={100}
                         value={guestsCount}
                         onChange={(e) => setGuestsCount(Number(e.target.value))}
-                        className="w-full accent-[#b06a1e]"
+                        className="w-full accent-[#B87A28]"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
-                      <div className="rounded-xl bg-[#f1e6da] p-3 text-[#302016]">
+                      <div className="rounded-xl bg-[#FDF3E3] p-3 text-[#1E120D]">
                         <div className="text-[11px] opacity-75">
                           {lang === 'uk' ? 'Вага торта:' : 'Вес торта:'}
                         </div>
-                        <div className="text-xl font-extrabold text-[#462b1f]">
+                        <div className="text-xl font-extrabold text-[#1E120D]">
                           {calculatedWeightKg} кг
                         </div>
                       </div>
-                      <div className="rounded-xl bg-[#f1e6da] p-3 text-[#302016]">
+                      <div className="rounded-xl bg-[#FDF3E3] p-3 text-[#1E120D]">
                         <div className="text-[11px] opacity-75">
                           {lang === 'uk' ? 'Подарункових боксів:' : 'Подарочных боксов:'}
                         </div>
-                        <div className="text-xl font-extrabold text-[#b06a1e]">
+                        <div className="text-xl font-extrabold text-[#B87A28]">
                           {guestsCount} шт
                         </div>
                       </div>
@@ -749,7 +749,7 @@ export default function ChocoModalsAndDrawers({
                         setIsSommelierDrawerOpen(false);
                         setIsTenderModalOpen(true);
                       }}
-                      className="w-full rounded-full bg-[#b06a1e] text-white font-extrabold py-3 text-xs"
+                      className="w-full rounded-full bg-[#B87A28] text-white font-extrabold py-3 text-xs"
                     >
                       {lang === 'uk'
                         ? 'Залишити заявку майстрам під цей розрахунок →'
@@ -766,26 +766,26 @@ export default function ChocoModalsAndDrawers({
       {/* MODAL 1: Maker Details */}
       {activeMakerModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#fefbf7] text-[#302016] border border-[#e1d5c8] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+          <div className="bg-[#FFFFFF] text-[#1E120D] border border-[#EAE1D5] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h2 className="font-serif text-xl font-bold">
                   {getLocalizedMakerField(activeMakerModal, 'name', lang)}
                 </h2>
-                <p className="text-xs text-[#4a382e]">
+                <p className="text-xs text-[#574D46]">
                   {getLocalizedMakerField(activeMakerModal, 'city', lang)} • ★ {activeMakerModal.rating}
                 </p>
               </div>
               <button
                 onClick={() => setActiveMakerModal(null)}
                 aria-label={lang === 'uk' ? 'Закрити деталі майстерні' : 'Закрыть детали мастерской'}
-                className="p-2 rounded-full bg-[#f1e6da] hover:bg-[#e5d5c3] transition shrink-0"
+                className="p-2 rounded-full bg-[#FDF3E3] hover:bg-[#e5d5c3] transition shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             {activeMakerModal.imageUrl && (
-              <div className="relative rounded-2xl overflow-hidden h-64 border border-[#e1d5c8] bg-[#f1e6da]">
+              <div className="relative rounded-2xl overflow-hidden h-64 border border-[#EAE1D5] bg-[#FDF3E3]">
                 <OptimizedImage
                   src={activeMakerModal.imageUrl}
                   alt={activeMakerModal.name}
@@ -800,7 +800,7 @@ export default function ChocoModalsAndDrawers({
             <p className="text-xs sm:text-sm leading-relaxed">
               {getLocalizedMakerField(activeMakerModal, 'description', lang)}
             </p>
-            <div className="bg-[#f1e6da] rounded-2xl p-3.5 text-xs space-y-1">
+            <div className="bg-[#FDF3E3] rounded-2xl p-3.5 text-xs space-y-1">
               <div>
                 <strong>{lang === 'uk' ? 'Телефон:' : 'Телефон:'}</strong> {activeMakerModal.phone}
               </div>
@@ -827,7 +827,7 @@ export default function ChocoModalsAndDrawers({
                 }}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 bg-[#462b1f] hover:bg-[#b06a1e] text-white font-bold py-3 px-4 rounded-full text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition"
+                className="flex-1 bg-[#1E120D] hover:bg-[#B87A28] text-white font-bold py-3 px-4 rounded-full text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-sm transition"
               >
                 <span>{lang === 'uk' ? 'Перейти на сайт виробника' : 'Перейти на сайт производителя'}</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -843,7 +843,7 @@ export default function ChocoModalsAndDrawers({
                   setIsMakerStatsModalOpen(true);
                 }}
                 aria-label={lang === 'uk' ? 'Статистика переходів для майстерні' : 'Статистика переходов для мастерской'}
-                className="p-3 rounded-full border border-[#d4c3b3] bg-white text-[#4a382e] hover:text-[#b06a1e] hover:border-[#b06a1e] transition shrink-0"
+                className="p-3 rounded-full border border-[#EAE1D5] bg-white text-[#574D46] hover:text-[#B87A28] hover:border-[#B87A28] transition shrink-0"
                 title={lang === 'uk' ? 'Статистика переходів для майстерні' : 'Статистика переходов для мастерской'}
               >
                 <BarChart2 className="w-4 h-4" />
@@ -854,7 +854,7 @@ export default function ChocoModalsAndDrawers({
               <Link
                 href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${activeMakerModal.slug}`}
                 onClick={() => setActiveMakerModal(null)}
-                className="inline-flex items-center gap-1 text-xs font-bold text-[#b06a1e] hover:underline"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#B87A28] hover:underline"
               >
                 <span>{lang === 'uk' ? 'Відкрити повний профіль майстерні →' : 'Открыть полный профиль мастерской →'}</span>
               </Link>
@@ -864,7 +864,7 @@ export default function ChocoModalsAndDrawers({
             {(() => {
               const modalPhone = extractPhoneDigits(activeMakerModal.phone);
               return modalPhone ? (
-                <div className="flex items-center gap-2 pt-1 text-xs text-[#6e5d50]">
+                <div className="flex items-center gap-2 pt-1 text-xs text-[#574D46]">
                   <span className="text-[11px] font-medium shrink-0">
                     {lang === 'uk' ? 'Швидке замовлення:' : 'Быстрый заказ:'}
                   </span>
@@ -903,11 +903,11 @@ export default function ChocoModalsAndDrawers({
             })()}
 
             {/* Legal note in modal */}
-            <p className="text-[10px] leading-relaxed italic text-[#7a6858] pt-2 border-t border-[#e1d5c8]/60">
+            <p className="text-[10px] leading-relaxed italic text-[#574D46] pt-2 border-t border-[#EAE1D5]/60">
               {lang === 'uk'
                 ? "Інформація взята з відкритих публічних джерел для ознайомлення споживачів. Якщо ви є власником майстерні та бажаєте оновити дані або видалити профіль — зв'яжіться з нами: "
                 : 'Информация взята из открытых публичных источников для ознакомления потребителей. Если вы являетесь владельцем мастерской и желаете обновить данные или удалить профиль — свяжитесь с нами: '}
-              <a href="mailto:crafohab@ukr.net" className="font-bold underline hover:text-[#b06a1e]">
+              <a href="mailto:crafohab@ukr.net" className="font-bold underline hover:text-[#B87A28]">
                 crafohab@ukr.net
               </a>
             </p>
@@ -918,10 +918,10 @@ export default function ChocoModalsAndDrawers({
       {/* MODAL 2: Upgraded Tender Request */}
       {isTenderModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-[#fefbf7] text-[#302016] border border-[#e1d5c8] rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-4 shadow-2xl my-auto">
-            <div className="flex items-start justify-between border-b border-[#e1d5c8] pb-3">
+          <div className="bg-[#FFFFFF] text-[#1E120D] border border-[#EAE1D5] rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-4 shadow-2xl my-auto">
+            <div className="flex items-start justify-between border-b border-[#EAE1D5] pb-3">
               <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#b06a1e]">
+                <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#B87A28]">
                   {lang === 'uk' ? 'Індивідуальні заявки • CrafoHab' : 'Индивидуальные заявки • CrafoHab'}
                 </span>
                 <h2 className="font-serif text-xl sm:text-2xl font-bold mt-0.5">
@@ -937,19 +937,19 @@ export default function ChocoModalsAndDrawers({
                   setTenderError(null);
                 }}
                 aria-label={lang === 'uk' ? 'Закрити форму замовлення' : 'Закрыть форму заказа'}
-                className="p-2 rounded-full bg-[#f1e6da] hover:bg-[#e5d5c3] transition shrink-0"
+                className="p-2 rounded-full bg-[#FDF3E3] hover:bg-[#e5d5c3] transition shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {tenderSubmitted ? (
-              <div className="bg-[#f1e6da] rounded-2xl p-6 text-center space-y-3">
+              <div className="bg-[#FDF3E3] rounded-2xl p-6 text-center space-y-3">
                 <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
                 <div className="font-serif text-lg font-bold">
                   {lang === 'uk' ? 'Ваш запит успішно зареєстровано!' : 'Ваш запрос успешно зарегистрирован!'}
                 </div>
-                <p className="text-xs sm:text-sm text-[#5a4638] leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#574D46] leading-relaxed">
                   {lang === 'uk'
                     ? 'Ми надіслали бриф вільним перевіреним майстерням вашого міста. Очікуйте 3–5 персональних пропозицій з фото та цінами у Telegram/Viber протягом 1 години.'
                     : 'Мы отправили бриф свободным проверенным мастерским вашего города. Ожидайте 3–5 персональных предложений с фото и ценами в Telegram/Viber в течение 1 часа.'}
@@ -960,7 +960,7 @@ export default function ChocoModalsAndDrawers({
                     setTenderSubmitted(false);
                     setTenderError(null);
                   }}
-                  className="rounded-full bg-[#462b1f] text-white px-5 py-2 text-xs font-bold"
+                  className="rounded-full bg-[#1E120D] text-white px-5 py-2 text-xs font-bold"
                 >
                   {lang === 'uk' ? 'Зрозуміло, дякую!' : 'Понятно, спасибо!'}
                 </button>
@@ -980,7 +980,7 @@ export default function ChocoModalsAndDrawers({
 
                 {/* Category selector */}
                 <div>
-                  <label className="block text-[11px] font-bold text-[#4a382e] mb-1.5">
+                  <label className="block text-[11px] font-bold text-[#574D46] mb-1.5">
                     {lang === 'uk' ? 'Що потрібно виготовити?' : 'Что необходимо изготовить?'}
                   </label>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -1000,8 +1000,8 @@ export default function ChocoModalsAndDrawers({
                         }
                         className={`py-2 px-3 rounded-xl text-xs font-bold transition border ${
                           tenderCategory === tab.id
-                            ? 'bg-[#462b1f] text-white border-[#462b1f]'
-                            : 'bg-white border-[#d4c3b3] text-[#302016] hover:bg-[#fff8ef]'
+                            ? 'bg-[#1E120D] text-white border-[#1E120D]'
+                            : 'bg-white border-[#EAE1D5] text-[#1E120D] hover:bg-[#FDF3E3]'
                         }`}
                       >
                         {lang === 'uk' ? tab.uk : tab.ru}
@@ -1012,7 +1012,7 @@ export default function ChocoModalsAndDrawers({
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <div>
-                    <label className="block text-[11px] font-bold text-[#4a382e] mb-1">
+                    <label className="block text-[11px] font-bold text-[#574D46] mb-1">
                       {lang === 'uk' ? 'Місто доставки/самовивозу' : 'Город доставки/самовывоза'}
                     </label>
                     <input
@@ -1021,11 +1021,11 @@ export default function ChocoModalsAndDrawers({
                       value={tenderCity}
                       onChange={(e) => setTenderCity(e.target.value)}
                       placeholder={lang === 'uk' ? 'Наприклад: Харків' : 'Например: Харьков'}
-                      className="w-full bg-white border border-[#d4c3b3] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#b06a1e]"
+                      className="w-full bg-white border border-[#EAE1D5] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#B87A28]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[11px] font-bold text-[#4a382e] mb-1">
+                    <label className="block text-[11px] font-bold text-[#574D46] mb-1">
                       {lang === 'uk' ? 'Дата події / дедлайн' : 'Дата события / дедлайн'}
                     </label>
                     <input
@@ -1034,13 +1034,13 @@ export default function ChocoModalsAndDrawers({
                       value={tenderDate}
                       onChange={(e) => setTenderDate(e.target.value)}
                       placeholder={lang === 'uk' ? 'Наприклад: 20 травня' : 'Например: 20 мая'}
-                      className="w-full bg-white border border-[#d4c3b3] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#b06a1e]"
+                      className="w-full bg-white border border-[#EAE1D5] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#B87A28]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#4a382e] mb-1">
+                  <label className="block text-[11px] font-bold text-[#574D46] mb-1">
                     {lang === 'uk' ? 'Опис замовлення (вага, кількість гостей, ідея)' : 'Описание заказа (вес, число гостей, идея)'}
                   </label>
                   <textarea
@@ -1053,12 +1053,12 @@ export default function ChocoModalsAndDrawers({
                         ? 'Наприклад: торт на 15 людей, начинка манго-маракуйя або шоколадний велюр...'
                         : 'Например: торт на 15 человек, начинка манго-маракуйя или шоколадный велюр...'
                     }
-                    className="w-full bg-white border border-[#d4c3b3] rounded-xl px-3.5 py-2 outline-none focus:border-[#b06a1e]"
+                    className="w-full bg-white border border-[#EAE1D5] rounded-xl px-3.5 py-2 outline-none focus:border-[#B87A28]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-[11px] font-bold text-[#4a382e] mb-1">
+                  <label className="block text-[11px] font-bold text-[#574D46] mb-1">
                     {lang === 'uk' ? 'Куди надіслати пропозиції (Телефон / Telegram / Viber)' : 'Куда прислать предложения (Телефон / Telegram / Viber)'}
                   </label>
                   <input
@@ -1067,7 +1067,7 @@ export default function ChocoModalsAndDrawers({
                     value={tenderContact}
                     onChange={(e) => setTenderContact(e.target.value)}
                     placeholder="+38 (0XX) XXX-XX-XX або @username"
-                    className="w-full bg-white border border-[#d4c3b3] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#b06a1e]"
+                    className="w-full bg-white border border-[#EAE1D5] rounded-xl px-3.5 py-2.5 outline-none focus:border-[#B87A28]"
                   />
                 </div>
 
@@ -1089,7 +1089,7 @@ export default function ChocoModalsAndDrawers({
                 <button
                   type="submit"
                   disabled={tenderLoading}
-                  className="w-full bg-gradient-to-r from-[#b06a1e] to-[#8c4f12] hover:brightness-110 text-white font-extrabold py-3.5 rounded-full shadow-md transition disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full bg-[#B87A28] hover:bg-[#9A631D] hover:brightness-110 text-white font-extrabold py-3.5 rounded-full shadow-md transition disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {tenderLoading
                     ? lang === 'uk'
@@ -1100,9 +1100,9 @@ export default function ChocoModalsAndDrawers({
                     : '🎯 Получить 3–5 расчетов бесплатно'}
                 </button>
 
-                <p className="text-[11px] text-center text-[#7a6858]">
+                <p className="text-[11px] text-center text-[#574D46]">
                   {lang === 'uk' ? 'Надсилаючи заявку, ви погоджуєтесь з ' : 'Отправляя заявку, вы соглашаетесь с '}
-                  <Link href="/privacy" className="underline hover:text-[#b06a1e]">
+                  <Link href="/privacy" className="underline hover:text-[#B87A28]">
                     {lang === 'uk' ? 'Політикою конфіденційності' : 'Политикой конфиденциальности'}
                   </Link>
                   .
@@ -1116,8 +1116,8 @@ export default function ChocoModalsAndDrawers({
       {/* MODAL: Methodology & Trust Standard 2027 */}
       {isMethodologyModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-[#fefbf7] text-[#302016] border border-[#e1d5c8] rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl max-h-[90vh] overflow-y-auto my-auto">
-            <div className="flex items-start justify-between border-b border-[#e1d5c8] pb-4">
+          <div className="bg-[#FFFFFF] text-[#1E120D] border border-[#EAE1D5] rounded-3xl max-w-2xl w-full p-6 sm:p-8 space-y-6 shadow-2xl max-h-[90vh] overflow-y-auto my-auto">
+            <div className="flex items-start justify-between border-b border-[#EAE1D5] pb-4">
               <div>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-600/15 px-3 py-1 text-xs font-extrabold text-emerald-700">
                   <ShieldCheck className="w-3.5 h-3.5" />
@@ -1132,7 +1132,7 @@ export default function ChocoModalsAndDrawers({
               <button
                 onClick={() => setIsMethodologyModalOpen(false)}
                 aria-label={lang === 'uk' ? 'Закрити вікно методології' : 'Закрыть окно методологии'}
-                className="p-2 rounded-full bg-[#f1e6da] hover:bg-[#e5d5c3] transition shrink-0"
+                className="p-2 rounded-full bg-[#FDF3E3] hover:bg-[#e5d5c3] transition shrink-0"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -1146,13 +1146,13 @@ export default function ChocoModalsAndDrawers({
               </p>
 
               <div className="space-y-3 pt-2">
-                <h3 className="font-serif text-base font-bold text-[#302016]">
+                <h3 className="font-serif text-base font-bold text-[#1E120D]">
                   {lang === 'uk' ? '5 обов’язкових критеріїв перевірки кожної майстерні:' : '5 обязательных критериев проверки каждой мастерской:'}
                 </h3>
 
                 <div className="space-y-3">
-                  <div className="p-3.5 rounded-2xl bg-[#fff8ef] border border-[#e8d5c4] space-y-1">
-                    <div className="font-bold text-[#b06a1e] flex items-center gap-1.5">
+                  <div className="p-3.5 rounded-2xl bg-[#FDF3E3] border border-[#e8d5c4] space-y-1">
+                    <div className="font-bold text-[#B87A28] flex items-center gap-1.5">
                       <span>{lang === 'uk' ? '1. Натуральний склад без замінників' : '1. Натуральный состав без заменителей'}</span>
                     </div>
                     <p className="text-[12px] sm:text-xs">
@@ -1162,8 +1162,8 @@ export default function ChocoModalsAndDrawers({
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-[#fff8ef] border border-[#e8d5c4] space-y-1">
-                    <div className="font-bold text-[#b06a1e] flex items-center gap-1.5">
+                  <div className="p-3.5 rounded-2xl bg-[#FDF3E3] border border-[#e8d5c4] space-y-1">
+                    <div className="font-bold text-[#B87A28] flex items-center gap-1.5">
                       <span>2. Свіжість партій та контроль логістики</span>
                     </div>
                     <p className="text-[12px] sm:text-xs">
@@ -1173,8 +1173,8 @@ export default function ChocoModalsAndDrawers({
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-[#fff8ef] border border-[#e8d5c4] space-y-1">
-                    <div className="font-bold text-[#b06a1e] flex items-center gap-1.5">
+                  <div className="p-3.5 rounded-2xl bg-[#FDF3E3] border border-[#e8d5c4] space-y-1">
+                    <div className="font-bold text-[#B87A28] flex items-center gap-1.5">
                       <span>3. Прозоре порівняння ціни за 100 грамів</span>
                     </div>
                     <p className="text-[12px] sm:text-xs">
@@ -1184,8 +1184,8 @@ export default function ChocoModalsAndDrawers({
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-[#fff8ef] border border-[#e8d5c4] space-y-1">
-                    <div className="font-bold text-[#b06a1e] flex items-center gap-1.5">
+                  <div className="p-3.5 rounded-2xl bg-[#FDF3E3] border border-[#e8d5c4] space-y-1">
+                    <div className="font-bold text-[#B87A28] flex items-center gap-1.5">
                       <span>4. Репутаційний аудит та реальні відгуки</span>
                     </div>
                     <p className="text-[12px] sm:text-xs">
@@ -1195,8 +1195,8 @@ export default function ChocoModalsAndDrawers({
                     </p>
                   </div>
 
-                  <div className="p-3.5 rounded-2xl bg-[#fff8ef] border border-[#e8d5c4] space-y-1">
-                    <div className="font-bold text-[#b06a1e] flex items-center gap-1.5">
+                  <div className="p-3.5 rounded-2xl bg-[#FDF3E3] border border-[#e8d5c4] space-y-1">
+                    <div className="font-bold text-[#B87A28] flex items-center gap-1.5">
                       <span>5. Чесна реклама та відкритість партнерств</span>
                     </div>
                     <p className="text-[12px] sm:text-xs">
@@ -1208,10 +1208,10 @@ export default function ChocoModalsAndDrawers({
                 </div>
               </div>
 
-              <div className="border-t border-[#e1d5c8] pt-4 space-y-1">
-                <div className="font-bold text-[#302016]">Контакти редакції та служби верифікації:</div>
-                <div className="text-xs text-[#4a382e]">
-                  Електронна пошта: <a href="mailto:crafohab@ukr.net" className="underline text-[#b06a1e]">crafohab@ukr.net</a> | Підтримка: <a href="https://t.me/crafohab_ua" target="_blank" rel="noopener noreferrer" className="underline text-[#b06a1e]">Telegram @crafohab_ua</a>
+              <div className="border-t border-[#EAE1D5] pt-4 space-y-1">
+                <div className="font-bold text-[#1E120D]">Контакти редакції та служби верифікації:</div>
+                <div className="text-xs text-[#574D46]">
+                  Електронна пошта: <a href="mailto:crafohab@ukr.net" className="underline text-[#B87A28]">crafohab@ukr.net</a> | Підтримка: <a href="https://t.me/crafohab_ua" target="_blank" rel="noopener noreferrer" className="underline text-[#B87A28]">Telegram @crafohab_ua</a>
                 </div>
               </div>
             </div>
@@ -1222,10 +1222,10 @@ export default function ChocoModalsAndDrawers({
       {/* MODAL: City Selector with Search */}
       {isCitySelectorModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-[#fefbf7] text-[#302016] border border-[#e1d5c8] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
-            <div className="flex items-center justify-between border-b border-[#e1d5c8] pb-3">
+          <div className="bg-[#FFFFFF] text-[#1E120D] border border-[#EAE1D5] rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[85vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-[#EAE1D5] pb-3">
               <div className="flex items-center gap-2">
-                <MapPin className="w-5 h-5 text-[#b06a1e]" />
+                <MapPin className="w-5 h-5 text-[#B87A28]" />
                 <h2 className="font-serif text-xl font-bold">
                   {lang === 'uk' ? 'Оберіть місто' : 'Выберите город'}
                 </h2>
@@ -1236,7 +1236,7 @@ export default function ChocoModalsAndDrawers({
                   setCityFilterSearch('');
                 }}
                 aria-label={lang === 'uk' ? 'Закрити вибір міста' : 'Закрыть выбор города'}
-                className="p-1.5 rounded-full bg-[#f1e6da] hover:bg-[#e5d5c3] transition"
+                className="p-1.5 rounded-full bg-[#FDF3E3] hover:bg-[#e5d5c3] transition"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1250,7 +1250,7 @@ export default function ChocoModalsAndDrawers({
                 value={cityFilterSearch}
                 onChange={(e) => setCityFilterSearch(e.target.value)}
                 placeholder={lang === 'uk' ? 'Швидкий пошук міста...' : 'Быстрый поиск города...'}
-                className="w-full bg-white border border-[#d4c3b3] rounded-full pl-9 pr-4 py-2 text-xs sm:text-sm outline-none focus:border-[#b06a1e]"
+                className="w-full bg-white border border-[#EAE1D5] rounded-full pl-9 pr-4 py-2 text-xs sm:text-sm outline-none focus:border-[#B87A28]"
               />
             </div>
 
@@ -1264,8 +1264,8 @@ export default function ChocoModalsAndDrawers({
                 }}
                 className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold transition ${
                   selectedCity === 'all'
-                    ? 'bg-[#462b1f] text-white'
-                    : 'bg-[#fff8ef] hover:bg-[#f1e6da] text-[#302016]'
+                    ? 'bg-[#1E120D] text-white'
+                    : 'bg-[#FDF3E3] hover:bg-[#FDF3E3] text-[#1E120D]'
                 }`}
               >
                 <span>🇺🇦 {lang === 'uk' ? 'Вся Україна (Всі міста)' : 'Вся Украина (Все города)'}</span>
@@ -1305,10 +1305,10 @@ export default function ChocoModalsAndDrawers({
                       }}
                       className={`w-full flex items-center justify-between px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition ${
                         active
-                          ? 'bg-[#b06a1e] text-white'
+                          ? 'bg-[#B87A28] text-white'
                           : city.displayCount === 0
-                          ? 'bg-[#fff8ef] hover:bg-[#f1e6da] text-[#302016] opacity-55'
-                          : 'bg-[#fff8ef] hover:bg-[#f1e6da] text-[#302016]'
+                          ? 'bg-[#FDF3E3] hover:bg-[#FDF3E3] text-[#1E120D] opacity-55'
+                          : 'bg-[#FDF3E3] hover:bg-[#FDF3E3] text-[#1E120D]'
                       }`}
                     >
                       <span>📍 {lang === 'uk' ? city.uk : city.ru}</span>
@@ -1326,10 +1326,10 @@ export default function ChocoModalsAndDrawers({
       {/* MODAL 3: Add Maker */}
       {isAddMakerModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-[#fefbf7] text-[#302016] border border-[#e1d5c8] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+          <div className="bg-[#FFFFFF] text-[#1E120D] border border-[#EAE1D5] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-start justify-between">
               <div>
-                <span className="text-[11px] font-bold text-[#b06a1e]">
+                <span className="text-[11px] font-bold text-[#B87A28]">
                   {selectedPlanForModal}
                 </span>
                 <h2 className="font-serif text-xl font-bold">
@@ -1343,13 +1343,13 @@ export default function ChocoModalsAndDrawers({
                   setMakerError(null);
                 }}
                 aria-label={lang === 'uk' ? 'Закрити форму додавання майстерні' : 'Закрыть форму добавления мастерской'}
-                className="p-2 rounded-full bg-[#f1e6da] hover:bg-[#e5d5c3] transition shrink-0"
+                className="p-2 rounded-full bg-[#FDF3E3] hover:bg-[#e5d5c3] transition shrink-0"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             {makerSubmitted ? (
-              <div className="bg-[#f1e6da] rounded-2xl p-6 text-center space-y-2">
+              <div className="bg-[#FDF3E3] rounded-2xl p-6 text-center space-y-2">
                 <CheckCircle2 className="w-8 h-8 text-emerald-600 mx-auto" />
                 <div className="font-bold">
                   {lang === 'uk' ? 'Заявку прийнято!' : 'Заявка принята!'}
@@ -1373,7 +1373,7 @@ export default function ChocoModalsAndDrawers({
                   value={makerBrandName}
                   onChange={(e) => setMakerBrandName(e.target.value)}
                   placeholder={lang === 'uk' ? 'Назва майстерні' : 'Название мастерской'}
-                  className="w-full bg-white border border-[#d4c3b3] rounded-2xl px-4 py-3"
+                  className="w-full bg-white border border-[#EAE1D5] rounded-2xl px-4 py-3"
                 />
                 <input
                   type="text"
@@ -1381,7 +1381,7 @@ export default function ChocoModalsAndDrawers({
                   value={makerLink}
                   onChange={(e) => setMakerLink(e.target.value)}
                   placeholder={lang === 'uk' ? 'Посилання на сайт або Instagram' : 'Ссылка на сайт или Instagram'}
-                  className="w-full bg-white border border-[#d4c3b3] rounded-2xl px-4 py-3"
+                  className="w-full bg-white border border-[#EAE1D5] rounded-2xl px-4 py-3"
                 />
                 <input
                   type="text"
@@ -1389,7 +1389,7 @@ export default function ChocoModalsAndDrawers({
                   value={makerContact}
                   onChange={(e) => setMakerContact(e.target.value)}
                   placeholder={lang === 'uk' ? 'Телефон або Telegram для зв’язку' : 'Телефон или Telegram для связи'}
-                  className="w-full bg-white border border-[#d4c3b3] rounded-2xl px-4 py-3"
+                  className="w-full bg-white border border-[#EAE1D5] rounded-2xl px-4 py-3"
                 />
                 {makerError && (
                   <div
@@ -1408,7 +1408,7 @@ export default function ChocoModalsAndDrawers({
                 <button
                   type="submit"
                   disabled={makerLoading}
-                  className="w-full bg-[#462b1f] hover:bg-[#b06a1e] text-white font-bold py-3 rounded-full transition disabled:opacity-60 disabled:cursor-not-allowed"
+                  className="w-full bg-[#1E120D] hover:bg-[#B87A28] text-white font-bold py-3 rounded-full transition disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   {makerLoading
                     ? lang === 'uk'
@@ -1418,9 +1418,9 @@ export default function ChocoModalsAndDrawers({
                     ? 'Відправити'
                     : 'Отправить'}
                 </button>
-                <p className="text-[11px] text-center text-[#7a6858]">
+                <p className="text-[11px] text-center text-[#574D46]">
                   {lang === 'uk' ? 'Надсилаючи заявку, ви погоджуєтесь з ' : 'Отправляя заявку, вы соглашаетесь с '}
-                  <Link href="/privacy" className="underline hover:text-[#b06a1e]">
+                  <Link href="/privacy" className="underline hover:text-[#B87A28]">
                     {lang === 'uk' ? 'Політикою конфіденційності' : 'Политикой конфиденциальности'}
                   </Link>
                   .
@@ -1434,15 +1434,15 @@ export default function ChocoModalsAndDrawers({
       {/* MODAL 4: Discreet Maker Statistics Modal */}
       {isMakerStatsModalOpen && statsModalMaker && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
-          <div className="bg-[#261b16] text-[#eee7dd] border border-white/20 rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-5 shadow-2xl my-auto animate-in fade-in zoom-in-95 duration-200">
+          <div className="bg-[#1D1511] text-[#FDF8F1] border border-white/20 rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-5 shadow-2xl my-auto animate-in fade-in zoom-in-95 duration-200">
             {/* Header */}
             <div className="flex items-start justify-between border-b border-white/10 pb-4">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#e39851] to-[#b06a1e] text-[#26140b] flex items-center justify-center font-bold shadow">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#D9A24A] to-[#B87A28] text-[#1E120D] flex items-center justify-center font-bold shadow">
                   📊
                 </div>
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#f0a556]">
+                  <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#E6BE7A]">
                     CrafoHab Partner Analytics
                   </span>
                   <h3 className="font-serif text-lg sm:text-xl font-bold text-white">
@@ -1460,9 +1460,9 @@ export default function ChocoModalsAndDrawers({
             </div>
 
             {/* Maker info header */}
-            <div className="flex items-center gap-3 p-3 rounded-2xl bg-[#1a120e] border border-white/10">
+            <div className="flex items-center gap-3 p-3 rounded-2xl bg-[#140D0A] border border-white/10">
               {statsModalMaker.imageUrl ? (
-                <div className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-white/10 bg-[#3a2113]">
+                <div className="relative w-12 h-12 rounded-xl overflow-hidden shrink-0 border border-white/10 bg-[#1E120D]">
                   <OptimizedImage
                     src={statsModalMaker.imageUrl}
                     alt={statsModalMaker.name}
@@ -1473,7 +1473,7 @@ export default function ChocoModalsAndDrawers({
                   />
                 </div>
               ) : (
-                <div className="w-12 h-12 rounded-xl bg-[#3a2113] flex items-center justify-center text-xl">
+                <div className="w-12 h-12 rounded-xl bg-[#1E120D] flex items-center justify-center text-xl">
                   🍫
                 </div>
               )}
@@ -1481,7 +1481,7 @@ export default function ChocoModalsAndDrawers({
                 <div className="font-bold text-white text-sm truncate">
                   {statsModalMaker.name}
                 </div>
-                <div className="text-[11px] text-[#d4c9be]">
+                <div className="text-[11px] text-[#C5B9AE]">
                   {statsModalMaker.city} • Рейтинг: ★ {statsModalMaker.rating}
                 </div>
               </div>
@@ -1490,7 +1490,7 @@ export default function ChocoModalsAndDrawers({
             {!statsUnlocked ? (
               <div className="space-y-4 py-2">
                 <div className="text-center space-y-1">
-                  <p className="text-xs text-[#c2b6a9] leading-relaxed">
+                  <p className="text-xs text-[#C5B9AE] leading-relaxed">
                     Статистика є конфіденційною інформацією виробника. Введіть персональний PIN або пароль адміністратора для перегляду.
                   </p>
                 </div>
@@ -1515,7 +1515,7 @@ export default function ChocoModalsAndDrawers({
                   className="space-y-3"
                 >
                   <div className="relative">
-                    <KeyRound className="w-4 h-4 text-[#d4c9be] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <KeyRound className="w-4 h-4 text-[#C5B9AE] absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="password"
                       value={statsPinInput}
@@ -1523,7 +1523,7 @@ export default function ChocoModalsAndDrawers({
                       placeholder="Введіть PIN майстерні..."
                       autoFocus
                       required
-                      className="w-full bg-[#1a120e] border border-white/20 focus:border-[#f0a556] rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white outline-none"
+                      className="w-full bg-[#140D0A] border border-white/20 focus:border-[#E6BE7A] rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white outline-none"
                     />
                   </div>
                   {statsError && (
@@ -1534,20 +1534,20 @@ export default function ChocoModalsAndDrawers({
 
                   <button
                     type="submit"
-                    className="w-full bg-[#f0a556] hover:bg-[#e39851] text-[#26140b] font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-1.5"
+                    className="w-full bg-[#E6BE7A] hover:bg-[#D9A24A] text-[#1E120D] font-extrabold py-2.5 rounded-xl text-xs sm:text-sm transition shadow-sm flex items-center justify-center gap-1.5"
                   >
                     <ShieldCheck className="w-4 h-4" />
                     <span>Відкрити показники</span>
                   </button>
                 </form>
 
-                <p className="text-[11px] text-center text-[#d4c9be] pt-1">
+                <p className="text-[11px] text-center text-[#C5B9AE] pt-1">
                   Майстерня ще не підключила особистий кабінет?{' '}
                   <a
                     href="https://t.me/crafohab_ua"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#f0a556] underline"
+                    className="text-[#E6BE7A] underline"
                   >
                     Отримати PIN у Telegram
                   </a>
@@ -1559,55 +1559,55 @@ export default function ChocoModalsAndDrawers({
                 return (
                   <div className="space-y-4">
                     <div className="grid grid-cols-2 gap-2.5">
-                      <div className="bg-[#1a120e] p-3 rounded-xl border border-white/10 space-y-0.5">
-                        <div className="text-[10px] uppercase font-bold text-[#f0a556]">
+                      <div className="bg-[#140D0A] p-3 rounded-xl border border-white/10 space-y-0.5">
+                        <div className="text-[10px] uppercase font-bold text-[#E6BE7A]">
                           Всього лідів
                         </div>
                         <div className="text-2xl font-serif font-extrabold text-white">
                           {s.totalLeads}
                         </div>
-                        <p className="text-[10px] text-[#d4c9be]">Звернень з хабу</p>
+                        <p className="text-[10px] text-[#C5B9AE]">Звернень з хабу</p>
                       </div>
 
-                      <div className="bg-[#1a120e] p-3 rounded-xl border border-white/10 space-y-0.5">
+                      <div className="bg-[#140D0A] p-3 rounded-xl border border-white/10 space-y-0.5">
                         <div className="text-[10px] uppercase font-bold text-emerald-400">
                           На сайт / магазин
                         </div>
                         <div className="text-2xl font-serif font-extrabold text-white">
                           {s.websiteClicks}
                         </div>
-                        <p className="text-[10px] text-[#d4c9be]">З UTM-міткою crafohab</p>
+                        <p className="text-[10px] text-[#C5B9AE]">З UTM-міткою crafohab</p>
                       </div>
 
-                      <div className="bg-[#1a120e] p-3 rounded-xl border border-white/10 space-y-0.5">
+                      <div className="bg-[#140D0A] p-3 rounded-xl border border-white/10 space-y-0.5">
                         <div className="text-[10px] uppercase font-bold text-pink-400">
                           В Instagram
                         </div>
                         <div className="text-2xl font-serif font-extrabold text-white">
                           {s.instagramClicks}
                         </div>
-                        <p className="text-[10px] text-[#d4c9be]">Кліків у Direct / сторінку</p>
+                        <p className="text-[10px] text-[#C5B9AE]">Кліків у Direct / сторінку</p>
                       </div>
 
-                      <div className="bg-[#1a120e] p-3 rounded-xl border border-white/10 space-y-0.5">
+                      <div className="bg-[#140D0A] p-3 rounded-xl border border-white/10 space-y-0.5">
                         <div className="text-[10px] uppercase font-bold text-amber-400">
                           Дзвінки / Контакти
                         </div>
                         <div className="text-2xl font-serif font-extrabold text-white">
                           {s.phoneClicks}
                         </div>
-                        <p className="text-[10px] text-[#d4c9be]">Прямих наборів номера</p>
+                        <p className="text-[10px] text-[#C5B9AE]">Прямих наборів номера</p>
                       </div>
                     </div>
 
-                    <div className="p-3.5 rounded-xl bg-gradient-to-br from-[#302016] to-[#1f140e] border border-[#e39851]/40 text-xs text-[#c2b6a9] space-y-1.5 leading-relaxed">
-                      <div className="font-bold text-[#f0a556] flex items-center gap-1.5">
+                    <div className="p-3.5 rounded-xl bg-gradient-to-br from-[#1E120D] to-[#1f140e] border border-[#D9A24A]/40 text-xs text-[#C5B9AE] space-y-1.5 leading-relaxed">
+                      <div className="font-bold text-[#E6BE7A] flex items-center gap-1.5">
                         <span>💡 Для виробника:</span>
                       </div>
                       <p>
                         Всі клієнти переходять безпосередньо у ваш кошик або Instagram-діалог за вашими роздрібними цінами без комісії платформи.
                       </p>
-                      <div className="text-[10px] text-[#d4c9be] pt-0.5">
+                      <div className="text-[10px] text-[#C5B9AE] pt-0.5">
                         Останній зафіксований перехід: <strong className="text-white">{s.lastClickDate}</strong>
                       </div>
                     </div>
@@ -1621,7 +1621,7 @@ export default function ChocoModalsAndDrawers({
                       </Link>
                       <button
                         onClick={() => setIsMakerStatsModalOpen(false)}
-                        className="py-2 px-4 rounded-xl bg-[#f0a556] text-[#26140b] text-xs font-extrabold hover:brightness-110 transition"
+                        className="py-2 px-4 rounded-xl bg-[#E6BE7A] text-[#1E120D] text-xs font-extrabold hover:brightness-110 transition"
                       >
                         Закрити
                       </button>
@@ -1645,22 +1645,22 @@ export default function ChocoModalsAndDrawers({
             <div
               className={`w-screen max-w-md sm:max-w-xl flex flex-col shadow-2xl border-l animate-slide-in-right ${
                 isDark
-                  ? 'bg-[#1e1510] border-white/15 text-[#eee7dd]'
-                  : 'bg-[#fefbf7] border-[#d9c8b8] text-[#302016]'
+                  ? 'bg-[#1e1510] border-white/15 text-[#FDF8F1]'
+                  : 'bg-[#FFFFFF] border-[#EAE1D5] text-[#1E120D]'
               }`}
             >
               {/* Drawer Header */}
               <div
                 className={`p-4 sm:p-5 border-b flex items-center justify-between gap-3 ${
-                  isDark ? 'border-white/10' : 'border-[#e1d5c8]'
+                  isDark ? 'border-white/10' : 'border-[#EAE1D5]'
                 }`}
               >
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#b06a1e]">
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#B87A28]">
                     {lang === 'uk' ? 'Ваш вибір CrafoHab' : 'Ваш выбор CrafoHab'}
                   </span>
                   <h2 className="font-serif text-lg sm:text-xl font-bold flex items-center gap-2">
-                    <Heart className="w-4 h-4 text-[#c75b7a] fill-[#c75b7a]" />
+                    <Heart className="w-4 h-4 text-[#B87A28] fill-[#B87A28]" />
                     <span>
                       {lang === 'uk' ? 'Обрані майстерні' : 'Избранные мастерские'} ({favoriteMakerIds.length})
                     </span>
@@ -1671,7 +1671,7 @@ export default function ChocoModalsAndDrawers({
                   onClick={() => setIsFavoritesDrawerOpen(false)}
                   aria-label={lang === 'uk' ? 'Закрити обрані майстерні' : 'Закрыть избранные мастерские'}
                   className={`w-9 h-9 rounded-full flex items-center justify-center transition ${
-                    isDark ? 'bg-[#2a1d17] text-[#eee7dd] hover:bg-[#3a2820]' : 'bg-[#f1e6da] text-[#302016] hover:bg-[#e5d5c3]'
+                    isDark ? 'bg-[#261B15] text-[#FDF8F1] hover:bg-[#3a2820]' : 'bg-[#FDF3E3] text-[#1E120D] hover:bg-[#e5d5c3]'
                   }`}
                 >
                   <X className="w-4 h-4" />
@@ -1686,13 +1686,13 @@ export default function ChocoModalsAndDrawers({
                 if (savedMakers.length === 0) {
                   return (
                     <div className="flex-1 flex flex-col items-center justify-center p-8 text-center space-y-3">
-                      <span className="w-14 h-14 rounded-2xl bg-[#c75b7a]/15 text-[#c75b7a] flex items-center justify-center">
+                      <span className="w-14 h-14 rounded-2xl bg-[#B87A28]/15 text-[#B87A28] flex items-center justify-center">
                         <Heart className="w-7 h-7" />
                       </span>
                       <h3 className="font-serif text-lg font-bold">
                         {lang === 'uk' ? 'Список обраного порожній' : 'Список избранного пуст'}
                       </h3>
-                      <p className={`text-xs sm:text-sm max-w-xs leading-relaxed ${isDark ? 'text-[#c2b6a9]' : 'text-[#5a4638]'}`}>
+                      <p className={`text-xs sm:text-sm max-w-xs leading-relaxed ${isDark ? 'text-[#C5B9AE]' : 'text-[#574D46]'}`}>
                         {lang === 'uk'
                           ? 'Натискайте сердечко ❤️ на картках майстерень, щоб зберегти улюблених виробників і порівняти їх поруч.'
                           : 'Нажимайте сердечко ❤️ на карточках мастерских, чтобы сохранить понравившихся производителей и сравнить их рядом.'}
@@ -1700,7 +1700,7 @@ export default function ChocoModalsAndDrawers({
                       <button
                         type="button"
                         onClick={() => setIsFavoritesDrawerOpen(false)}
-                        className="rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-5 py-2.5 text-xs font-extrabold transition"
+                        className="rounded-full bg-[#1E120D] hover:bg-[#B87A28] text-white px-5 py-2.5 text-xs font-extrabold transition"
                       >
                         {lang === 'uk' ? 'Перейти до каталогу' : 'Перейти в каталог'}
                       </button>
@@ -1716,7 +1716,7 @@ export default function ChocoModalsAndDrawers({
                     {savedMakers.length >= 2 && (
                       <div
                         className={`px-4 py-2.5 border-b flex items-center gap-2 ${
-                          isDark ? 'border-white/10 bg-[#170f0b]' : 'border-[#e1d5c8] bg-[#f7efe4]'
+                          isDark ? 'border-white/10 bg-[#170f0b]' : 'border-[#EAE1D5] bg-[#f7efe4]'
                         }`}
                       >
                         <button
@@ -1724,10 +1724,10 @@ export default function ChocoModalsAndDrawers({
                           onClick={() => setFavTab('list')}
                           className={`flex-1 rounded-full py-2 px-3 text-xs font-extrabold transition ${
                             !showCompare
-                              ? 'bg-[#462b1f] text-white shadow-xs'
+                              ? 'bg-[#1E120D] text-white shadow-xs'
                               : isDark
-                              ? 'text-[#d4c9be] hover:bg-white/5'
-                              : 'text-[#4a382e] hover:bg-white/70'
+                              ? 'text-[#C5B9AE] hover:bg-white/5'
+                              : 'text-[#574D46] hover:bg-white/70'
                           }`}
                         >
                           {lang === 'uk' ? `Список (${savedMakers.length})` : `Список (${savedMakers.length})`}
@@ -1737,10 +1737,10 @@ export default function ChocoModalsAndDrawers({
                           onClick={() => setFavTab('compare')}
                           className={`flex-1 rounded-full py-2 px-3 text-xs font-extrabold inline-flex items-center justify-center gap-1.5 transition ${
                             showCompare
-                              ? 'bg-[#b06a1e] text-white shadow-xs'
+                              ? 'bg-[#B87A28] text-white shadow-xs'
                               : isDark
-                              ? 'text-[#d4c9be] hover:bg-white/5'
-                              : 'text-[#4a382e] hover:bg-white/70'
+                              ? 'text-[#C5B9AE] hover:bg-white/5'
+                              : 'text-[#574D46] hover:bg-white/70'
                           }`}
                         >
                           <Columns3 className="w-3.5 h-3.5" />
@@ -1758,11 +1758,11 @@ export default function ChocoModalsAndDrawers({
                             <div
                               key={maker.id}
                               className={`rounded-2xl border p-3.5 space-y-3 ${
-                                isDark ? 'bg-[#261b16] border-white/15' : 'bg-white border-[#e1d5c8] shadow-xs'
+                                isDark ? 'bg-[#1D1511] border-white/15' : 'bg-white border-[#EAE1D5] shadow-xs'
                               }`}
                             >
                               <div className="flex items-start gap-3">
-                                <div className="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-[#e1d5c8]/60 bg-[#3a2113]">
+                                <div className="relative w-16 h-16 rounded-xl overflow-hidden shrink-0 border border-[#EAE1D5]/60 bg-[#1E120D]">
                                   <OptimizedImage
                                     src={maker.imageUrl}
                                     alt={maker.name}
@@ -1777,7 +1777,7 @@ export default function ChocoModalsAndDrawers({
                                     <Link
                                       href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${maker.slug}`}
                                       onClick={() => setIsFavoritesDrawerOpen(false)}
-                                      className="font-serif font-bold text-sm leading-snug hover:text-[#b06a1e] hover:underline"
+                                      className="font-serif font-bold text-sm leading-snug hover:text-[#B87A28] hover:underline"
                                     >
                                       {cleanDisplayName(getLocalizedMakerField(maker, 'name', lang))}
                                     </Link>
@@ -1785,17 +1785,17 @@ export default function ChocoModalsAndDrawers({
                                       type="button"
                                       onClick={() => toggleFavoriteMaker(maker.id)}
                                       aria-label={lang === 'uk' ? 'Видалити з обраного' : 'Удалить из избранного'}
-                                      className="rounded-full p-1 text-[#7a6858] hover:text-[#c75b7a] hover:bg-black/5 shrink-0"
+                                      className="rounded-full p-1 text-[#574D46] hover:text-[#B87A28] hover:bg-black/5 shrink-0"
                                     >
                                       <X className="w-3.5 h-3.5" />
                                     </button>
                                   </div>
                                   <div className="flex items-center gap-2 text-[11px] font-bold">
                                     <span className="inline-flex items-center gap-1 opacity-80">
-                                      <MapPin className="w-3 h-3 text-[#b06a1e]" />
+                                      <MapPin className="w-3 h-3 text-[#B87A28]" />
                                       {getLocalizedMakerField(maker, 'city', lang)}
                                     </span>
-                                    <span className="text-[#b06a1e]">★ {maker.rating}</span>
+                                    <span className="text-[#B87A28]">★ {maker.rating}</span>
                                   </div>
                                   <p className="text-[11px] opacity-80 line-clamp-2">
                                     {getLocalizedMakerField(
@@ -1819,7 +1819,7 @@ export default function ChocoModalsAndDrawers({
                                   }
                                   target="_blank"
                                   rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-1 rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-3.5 py-1.5 text-[11px] font-extrabold transition"
+                                  className="inline-flex items-center gap-1 rounded-full bg-[#1E120D] hover:bg-[#B87A28] text-white px-3.5 py-1.5 text-[11px] font-extrabold transition"
                                 >
                                   <span>{lang === 'uk' ? 'Сайт / каталог' : 'Сайт / каталог'}</span>
                                   <ArrowUpRight className="w-3 h-3" />
@@ -1871,8 +1871,8 @@ export default function ChocoModalsAndDrawers({
                           <div className="overflow-x-auto pb-2">
                             <table className="w-full min-w-[460px] text-left border-collapse text-xs">
                               <thead>
-                                <tr className={`border-b ${isDark ? 'border-white/15' : 'border-[#e1d5c8]'}`}>
-                                  <th className="py-2 pr-3 font-extrabold text-[#b06a1e] w-24 align-top">
+                                <tr className={`border-b ${isDark ? 'border-white/15' : 'border-[#EAE1D5]'}`}>
+                                  <th className="py-2 pr-3 font-extrabold text-[#B87A28] w-24 align-top">
                                     {lang === 'uk' ? 'Параметр' : 'Параметр'}
                                   </th>
                                   {compareSlice.map((maker) => (
@@ -1880,7 +1880,7 @@ export default function ChocoModalsAndDrawers({
                                       <Link
                                         href={`${lang === 'ru' ? '/ru' : ''}/maysternya/${maker.slug}`}
                                         onClick={() => setIsFavoritesDrawerOpen(false)}
-                                        className="font-serif font-bold text-xs hover:text-[#b06a1e] hover:underline block"
+                                        className="font-serif font-bold text-xs hover:text-[#B87A28] hover:underline block"
                                       >
                                         {cleanDisplayName(getLocalizedMakerField(maker, 'name', lang))}
                                       </Link>
@@ -1888,7 +1888,7 @@ export default function ChocoModalsAndDrawers({
                                   ))}
                                 </tr>
                               </thead>
-                              <tbody className={`divide-y ${isDark ? 'divide-white/10' : 'divide-[#e1d5c8]/70'}`}>
+                              <tbody className={`divide-y ${isDark ? 'divide-white/10' : 'divide-[#EAE1D5]/70'}`}>
                                 <tr>
                                   <td className="py-2.5 pr-3 font-bold opacity-75">
                                     {lang === 'uk' ? 'Місто' : 'Город'}
@@ -1904,7 +1904,7 @@ export default function ChocoModalsAndDrawers({
                                     {lang === 'uk' ? 'Рейтинг' : 'Рейтинг'}
                                   </td>
                                   {compareSlice.map((m) => (
-                                    <td key={m.id} className="py-2.5 px-2.5 font-extrabold text-[#b06a1e]">
+                                    <td key={m.id} className="py-2.5 px-2.5 font-extrabold text-[#B87A28]">
                                       ★ {m.rating}
                                     </td>
                                   ))}
@@ -1940,9 +1940,9 @@ export default function ChocoModalsAndDrawers({
                                         {pDigits && !m.phone.startsWith('Замовлення') ? (
                                           <a
                                             href={`tel:+${pDigits}`}
-                                            className="inline-flex items-center gap-1 font-bold hover:text-[#b06a1e]"
+                                            className="inline-flex items-center gap-1 font-bold hover:text-[#B87A28]"
                                           >
-                                            <Phone className="w-3 h-3 text-[#b06a1e]" />
+                                            <Phone className="w-3 h-3 text-[#B87A28]" />
                                             <span>+{pDigits}</span>
                                           </a>
                                         ) : (
@@ -1971,7 +1971,7 @@ export default function ChocoModalsAndDrawers({
                                           }
                                           target="_blank"
                                           rel="noopener noreferrer"
-                                          className="inline-flex items-center gap-1 rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-2.5 py-1 text-[10px] font-extrabold transition"
+                                          className="inline-flex items-center gap-1 rounded-full bg-[#1E120D] hover:bg-[#B87A28] text-white px-2.5 py-1 text-[10px] font-extrabold transition"
                                         >
                                           <span>{lang === 'uk' ? 'Сайт' : 'Сайт'}</span>
                                           <ArrowUpRight className="w-3 h-3" />
@@ -2019,13 +2019,13 @@ export default function ChocoModalsAndDrawers({
 
                     <div
                       className={`p-4 border-t flex items-center justify-between gap-3 ${
-                        isDark ? 'border-white/10 bg-[#170f0b]' : 'border-[#e1d5c8] bg-[#f7efe4]'
+                        isDark ? 'border-white/10 bg-[#170f0b]' : 'border-[#EAE1D5] bg-[#f7efe4]'
                       }`}
                     >
                       <button
                         type="button"
                         onClick={clearFavorites}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#c75b7a] hover:underline"
+                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#B87A28] hover:underline"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                         <span>{lang === 'uk' ? 'Очистити список' : 'Очистить список'}</span>
@@ -2033,7 +2033,7 @@ export default function ChocoModalsAndDrawers({
                       <button
                         type="button"
                         onClick={() => setIsFavoritesDrawerOpen(false)}
-                        className="rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white px-4 py-2 text-xs font-extrabold transition"
+                        className="rounded-full bg-[#1E120D] hover:bg-[#B87A28] text-white px-4 py-2 text-xs font-extrabold transition"
                       >
                         {lang === 'uk' ? 'Продовжити вибір' : 'Продолжить выбор'}
                       </button>

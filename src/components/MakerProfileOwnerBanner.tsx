@@ -55,21 +55,21 @@ export default function MakerProfileOwnerBanner({
   return (
     <section
       id="owner-update"
-      className="rounded-3xl border border-[#e39851]/45 bg-gradient-to-br from-[#fff9f0] via-[#fefbf7] to-[#f7ecdc] p-5 sm:p-7 space-y-4 shadow-xs"
+      className="rounded-3xl border border-[#D9A24A]/45 bg-gradient-to-br from-[#fff9f0] via-[#FFFFFF] to-[#f7ecdc] p-5 sm:p-7 space-y-4 shadow-xs"
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-2 max-w-2xl">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#b06a1e]/15 border border-[#b06a1e]/30 px-3 py-1 text-[11px] font-extrabold text-[#8c4f12]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#B87A28]/15 border border-[#B87A28]/30 px-3 py-1 text-[11px] font-extrabold text-[#8C5A16]">
             <span>
               {isRu ? 'Для владельцев мастерских • 0% комиссии' : 'Для власників майстерень • 0% комісії'}
             </span>
           </span>
-          <h2 className="font-serif text-lg sm:text-2xl font-bold text-[#302016]">
+          <h2 className="font-serif text-lg sm:text-2xl font-bold text-[#1E120D]">
             {isRu
               ? `Вы владелец мастерской «${makerName}»?`
               : `Ви власник майстерні «${makerName}»?`}
           </h2>
-          <p className="text-xs sm:text-sm text-[#5a4638] leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#574D46] leading-relaxed">
             {isRu
               ? 'Обновите актуальные цены, добавьте свежие фото работ, график или условия доставки — мы бесплатно обновим ваш профиль и отметим данные как подтвержденные.'
               : 'Оновіть актуальні ціни, додайте свіжі фото робіт, графік або умови доставки — ми безкоштовно оновимо ваш профіль та позначимо дані як підтверджені.'}
@@ -84,7 +84,7 @@ export default function MakerProfileOwnerBanner({
             onClick={() =>
               trackMakerClaimClick(makerId, 'form', { city, category: mainCategory })
             }
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#462b1f] hover:bg-[#b06a1e] text-white font-extrabold px-5 py-3 text-xs sm:text-sm shadow-sm transition active:scale-[0.98]"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1E120D] hover:bg-[#B87A28] text-white font-extrabold px-5 py-3 text-xs sm:text-sm shadow-sm transition active:scale-[0.98]"
           >
             <Pencil className="w-3.5 h-3.5" />
             <span>
@@ -99,9 +99,9 @@ export default function MakerProfileOwnerBanner({
             onClick={() =>
               trackMakerClaimClick(makerId, 'email', { city, category: mainCategory })
             }
-            className="inline-flex items-center gap-1.5 rounded-full border border-[#d4c3b3] bg-white hover:border-[#b06a1e] text-[#302016] font-bold px-4 py-3 text-xs transition"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#EAE1D5] bg-white hover:border-[#B87A28] text-[#1E120D] font-bold px-4 py-3 text-xs transition"
           >
-            <Mail className="w-3.5 h-3.5 text-[#b06a1e]" />
+            <Mail className="w-3.5 h-3.5 text-[#B87A28]" />
             <span>{isRu ? 'Написать на почту' : 'Написати на пошту'}</span>
           </a>
 
@@ -120,13 +120,13 @@ export default function MakerProfileOwnerBanner({
         </div>
       </div>
 
-      <div className="pt-3 border-t border-[#e1d5c8]/80 flex items-start gap-2.5 text-[11px] leading-relaxed text-[#6e5d50]">
+      <div className="pt-3 border-t border-[#EAE1D5]/80 flex items-start gap-2.5 text-[11px] leading-relaxed text-[#574D46]">
         <ShieldCheck className="w-4 h-4 text-emerald-700 shrink-0 mt-0.5" />
         <p>
           {isRu
             ? 'Информация собрана из открытых публичных источников для ознакомления покупателей. Если вы являетесь владельцем мастерской и хотите обновить данные или удалить профиль — воспользуйтесь кнопкой выше или напишите на '
             : 'Інформація зібрана з відкритих публічних джерел для ознайомлення споживачів. Якщо ви є власником майстерні та бажаєте оновити дані або видалити профіль — скористайтеся кнопкою вище або напишіть на '}
-          <a href={`mailto:${SITE_EMAIL}`} className="font-bold underline hover:text-[#b06a1e]">
+          <a href={`mailto:${SITE_EMAIL}`} className="font-bold underline hover:text-[#B87A28]">
             {SITE_EMAIL}
           </a>
           .

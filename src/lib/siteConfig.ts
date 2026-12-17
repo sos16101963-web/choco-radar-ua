@@ -17,6 +17,10 @@ export const RU_SUPPORTED_PREFIXES = [
   '/podarunky',
   '/blog',
   '/maysternya',
+  '/for-makers',
+  '/privacy',
+  '/katalog',
+  '/tovary',
 ] as const;
 
 export function hasRuRoute(ukPath: string): boolean {
@@ -46,7 +50,7 @@ export function extractPhoneDigits(phone?: string | null): string | null {
 }
 
 export function toAbsoluteUrl(pathOrUrl?: string | null): string {
-  if (!pathOrUrl) return `${SITE_URL}/images/crafo-collage.jpg`;
+  if (!pathOrUrl) return `${SITE_URL}/images/catalog/crafo-single-photo.jpg`;
   if (pathOrUrl.startsWith('http://') || pathOrUrl.startsWith('https://')) {
     return pathOrUrl;
   }
