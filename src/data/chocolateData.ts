@@ -242,12 +242,14 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "plytky-shokoladu",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 110,
+    "priceMax": 620,
     "rating": 5,
     "reviewsCount": 540,
     "cacaoOrigin": [
       "Бельгія (Barry Callebaut)"
     ],
-    "description": "Харківська майстерня крафтового шоколаду: авторські плитки, корпусні й трюфельні цукерки, букети з шоколадних квітів та подарункові бокси зі 100% бельгійського шоколаду Barry Callebaut.",
+    "description": "Харківська майстерня крафтового шоколаду: авторські плитки, корпусні й трюфельні цукерки, букети з шоколадних квітів та подарункові бокси зі 100% бельгійського кувертюру Barry Callebaut. Плитки стартують від 110 грн за 100 г, подарункові букети — від 620 грн. Замовлення відправляють Новою Поштою по всій Україні.",
     "websiteUrl": "https://crafo.com.ua/katalog",
     "categoryUrls": {
       "plytky-shokoladu": "https://crafo.com.ua/podarunky/mystetstvo-u-ploti",
@@ -287,6 +289,8 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "plytky-shokoladu",
     "isBeanToBar": true,
     "isVerified": true,
+    "priceMin": 150,
+    "priceMax": 1600,
     "rating": 4.99,
     "reviewsCount": 342,
     "cacaoOrigin": [
@@ -295,7 +299,7 @@ export const MAKERS: CraftMaker[] = [
       "Перу",
       "Мадагаскар"
     ],
-    "description": "Призери Academy of Chocolate Awards у Лондоні (засновниці — сестри Олена та Олександра). Перетирають ароматичні какао-боби Fino de Aroma у кам’яних меланжерах до 72 годин без лецитину й білого цукру.",
+    "description": "Луцька bean-to-bar мануфактура, призери Academy of Chocolate Awards у Лондоні (засновниці — сестри Олена та Олександра). Перетирають ароматичні какао-боби Fino de Aroma у кам’яних меланжерах до 72 годин. Міні-плитки стартують від 150 грн, моносортові плитки й дегустаційні набори — 245–1 600 грн. Доставка по Україні.",
     "websiteUrl": "https://sisterschocolate.com",
     "instagramHandle": "@sisters.a.choco",
     "instagramUrl": "https://www.instagram.com/sisters.a.choco/",
@@ -326,13 +330,15 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "kraftovyi-zefir-ta-bukety",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 425,
+    "priceMax": 3500,
     "rating": 4.99,
     "reviewsCount": 275,
     "cacaoOrigin": [
       "Яблучне та ягідне пюре власного виробництва",
       "Агар-агар"
     ],
-    "description": "Спеціалізована студія зефірної флористики в центрі Києва. Кожна квітка створюється вручну з натурального ягідно-фруктового зефіру з пониженим вмістом цукру.",
+    "description": "Київська студія зефірної флористики: кожну квітку (півонії, троянди, тюльпани, еустоми) відсаджують вручну з натурального ягідно-фруктового зефіру зі зниженим вмістом цукру. Коробочки з квітами коштують від 425 грн, пишні букети — від 1 000 грн. Доступний самовивіз і кур’єрська доставка по Києву (букети Новою Поштою не пересилають).",
     "websiteUrl": "https://piolli.com.ua/shop/cat/zefirni-buketi-ta-koshiki",
     "categoryUrls": {
       "kraftovyi-zefir-ta-bukety": "https://piolli.com.ua/shop/cat/zefirni-buketi-ta-koshiki"
@@ -364,6 +370,8 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "avtorski-torty-ta-deserty",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 990,
+    "priceMax": 1500,
     "rating": 4.99,
     "reviewsCount": 430,
     "cacaoOrigin": [
@@ -371,7 +379,7 @@ export const MAKERS: CraftMaker[] = [
       "Французький Cacao Barry",
       "Натуральні вершки 33%"
     ],
-    "description": "Провідна авторська кондитерська Харкова Олени Чечендаєвої: дизайнерські святкові, дитячі та весільні торти, бенто-торти, макарони та корпусні десерти з топових європейських інгредієнтів.",
+    "description": "Харківська кондитерська Олени Чечендаєвої: бісквітні, шоколадні та мусові торти на замовлення для днів народження, весіль і сімейних свят. Міні-торти на 1 кг коштують 1 250–1 500 грн, стандартні від 2 кг — від 990 до 1 300 грн/кг залежно від начинки. Доступний самовивіз і доставка по Харкову.",
     "websiteUrl": "https://chebakery.com.ua/cake-gallery",
     "categoryUrls": {
       "avtorski-torty-ta-deserty": "https://chebakery.com.ua/cake-gallery",
@@ -406,13 +414,15 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "horikhy-ta-sukhofrukty-v-shokoladi",
     "isBeanToBar": true,
     "isVerified": true,
+    "priceMin": 230,
+    "priceMax": 830,
     "rating": 4.98,
     "reviewsCount": 310,
     "cacaoOrigin": [
       "Колумбія (Fino de Aroma)",
       "Перу"
     ],
-    "description": "Бренд почав історію у Харкові та відновив потужне виробництво у Житомирі. Працюють виключно з какао Fino de Aroma, цільними горіхами власного обсмаження, сухофруктами та бурбонською ваніллю.",
+    "description": "Українська майстерня авторського шоколаду YandMi: класичні й багатошарові плитки (включно з фісташкою та катаїфі), карамелізовані горіхи, фрукти в шоколаді та подарункові бокси. Плитки стартують від 230 грн, набори — від 710 грн, є подарункові сертифікати. Доставка Новою Поштою по Україні.",
     "websiteUrl": "https://yandmi.com",
     "instagramHandle": "@yandmi_ua",
     "instagramUrl": "https://www.instagram.com/yandmi_ua/",
@@ -442,12 +452,13 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "shokoladni-kvity-ta-bukety",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 150,
     "rating": 4.98,
     "reviewsCount": 410,
     "cacaoOrigin": [
       "Бельгія (Veliche Gourmet & Callebaut)"
     ],
-    "description": "Провідна українська майстерня шоколадної флористики. Створюють реалістичні букети з шоколадних півоній, троянд та тюльпанів зі справжнього бельгійського шоколаду Veliche.",
+    "description": "Майстерня Ecojoy із Ковеля (Волинь) виготовляє шоколадні букети, троянди, півонії, подарункові набори та плитки з натурального шоколаду без глазурі. Плитки стартують від 150 грн, капелюшні коробки й великі композиції — від 740 грн. Замовлення пакують для безпечної пересилки Новою Поштою по всій Україні.",
     "websiteUrl": "https://ecojoy.com.ua/ua/shokoladni-buketi/",
     "categoryUrls": {
       "shokoladni-kvity-ta-bukety": "https://ecojoy.com.ua/ua/shokoladni-buketi/",
@@ -483,6 +494,8 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "kraftovyi-zefir-ta-bukety",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 200,
+    "priceMax": 550,
     "rating": 4.98,
     "reviewsCount": 310,
     "cacaoOrigin": [
@@ -490,7 +503,7 @@ export const MAKERS: CraftMaker[] = [
       "Агар-агар",
       "Бельгійський Callebaut"
     ],
-    "description": "Київська крафтова майстерня натурального зефіру без штучних барвників і консервантів: створюють ягідний зефір, зефір у бельгійському шоколаді, зефіро-сендвічі та квіткові зефірні букети.",
+    "description": "Київська майстерня «Чарівний Зефір» готує натуральний ягідний зефір, зефір у бельгійському шоколаді та квіткові коробочки-букети. Міні-формати зефірних квітів стартують від 200 грн, подарункові коробки — 320–550 грн. Набори надійно фіксують і доставляють по Києву та Новою Поштою по всій Україні.",
     "websiteUrl": "https://www.charivnyi-zefir.com",
     "phone": "+38 (066) 200-51-42",
     "address": "м. Київ, вул. Воскресенська, 14Б (ЖК «Паркові озера»)",
@@ -522,13 +535,15 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "avtorski-torty-ta-deserty",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 500,
+    "priceMax": 3700,
     "rating": 4.98,
     "reviewsCount": 520,
     "cacaoOrigin": [
       "Бельгія (Callebaut)",
       "Франція"
     ],
-    "description": "Одна з найбільших крафтових кондитерських студій Києва: створюють дизайнерські торти з фігурками з бельгійського шоколаду, бенто-торти, кенді-бари, зефір та макарони.",
+    "description": "Київська кондитерська Baker Street Bakery: бенто-торти (0,5–0,9 кг), авторські бісквітні й святкові торти, а також подарункові набори макаронс. Бенто стартують від 500 грн, повнорозмірні торти на 1,4–2,5 кг — орієнтовно 1 800–3 700 грн. Замовлення приймають безпосередньо на сайті з доставкою по Києву та самовивозом.",
     "websiteUrl": "https://bakerstreet.ua/catalog/torty",
     "categoryUrls": {
       "avtorski-torty-ta-deserty": "https://bakerstreet.ua/catalog/torty",
@@ -562,13 +577,14 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "korpusni-ta-rozmalovani-tsukerky",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 620,
     "rating": 4.97,
     "reviewsCount": 268,
     "cacaoOrigin": [
       "Бельгійський шоколад Callebaut",
       "Французький кувертюр"
     ],
-    "description": "Одеська майстерня авторського шоколаду ручної роботи. Цукерки виготовляються невеликими партіями з ручним розписом, натуральними ганашами та горіховим праліне.",
+    "description": "Одеська майстерня авторського шоколаду Chocoblues створює подарункові набори корпусних цукерок ручної роботи, трюфелі та шоколадні плитки з натуральними начинками. Набір корпусних цукерок у вітрині CrafoHab коштує 620 грн (220 г). Замовлення приймають онлайн із доставкою по Одесі та Новою Поштою по Україні.",
     "websiteUrl": "https://chocoblues.com.ua/shop/",
     "categoryUrls": {
       "korpusni-ta-rozmalovani-tsukerky": "https://chocoblues.com.ua/shop/",
@@ -650,7 +666,7 @@ export const MAKERS: CraftMaker[] = [
       "Перу (Criollo)",
       "Еквадор"
     ],
-    "description": "Виробник крафтового шоколаду, плиток і батончиків із добірних какао-бобів Criollo без білого цукру та консервантів.",
+    "description": "Крафтова bean-to-bar майстерня Bogi Cacao (Обухів / Київщина) працює з добірними какао-бобами сорту Criollo без замінників какао-масла та штучних добавок. Виготовляє чисті темні плитки, авторські поєднання з горіхами й ягодами та подарункові набори. Актуальні ціни й наявність уточнюйте на офіційному сайті.",
     "websiteUrl": "https://bogicacao.com.ua",
     "instagramHandle": "@bogi.cacao",
     "instagramUrl": "https://www.instagram.com/bogi.cacao/",
@@ -681,6 +697,7 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "plytky-shokoladu",
     "isBeanToBar": true,
     "isVerified": true,
+    "priceMin": 230,
     "rating": 4.97,
     "reviewsCount": 240,
     "cacaoOrigin": [
@@ -688,7 +705,7 @@ export const MAKERS: CraftMaker[] = [
       "Колумбія",
       "Еквадор"
     ],
-    "description": "Лауреат міжнародної премії Academy of Chocolate Awards у Лондоні (срібло за шоколад із пелюстками троянди та виноградом). Повний цикл виробництва від какао-бобів до плитки у Кременчуці.",
+    "description": "Кременчуцька крафтова мануфактура Meetty Chocolate працює у форматі bean-to-bar і експериментує з нестандартними смаками — наприклад, плитки з білими грибами або гречаним чаєм, а також класичний темний, молочний шоколад і драже. Плитки на вітрині стартують від 230 грн (85 г). Відправка по всій Україні.",
     "websiteUrl": "https://meettychocolate.com",
     "instagramHandle": "@meetty_chocolate",
     "instagramUrl": "https://www.instagram.com/meetty_chocolate/",
@@ -721,13 +738,14 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "korpusni-ta-rozmalovani-tsukerky",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 680,
     "rating": 4.97,
     "reviewsCount": 230,
     "cacaoOrigin": [
       "Франція (Valrhona)",
       "Бельгія (Cacao Barry)"
     ],
-    "description": "Київська шоколатерія корпусних цукерок із ручним розписом какао-маслом, шоколадних квіткових наборів та авторських начинок.",
+    "description": "Київська шоколатерія CandyBuffet / Candy Coupe спеціалізується на розписних корпусних цукерках ручної роботи, шоколадних квітах і святкових подарункових наборах. Для розпису використовують темпероване какао-масло, а набори оформлюють у подарункові коробки (від 680 грн у вітрині). Доставка по Києву та Україні.",
     "websiteUrl": "https://candybuffet.kiev.ua",
     "instagramHandle": "@candybuffet_kyiv",
     "instagramUrl": "https://www.instagram.com/candybuffet_kyiv/",
@@ -759,13 +777,15 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "malyna-ta-polunytsia-v-shokoladi",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 1250,
+    "priceMax": 6900,
     "rating": 4.97,
     "reviewsCount": 510,
     "cacaoOrigin": [
       "Франція (Valrhona)",
       "Бельгія"
     ],
-    "description": "Знаменитий київський бренд високого кондитерського та шоколадного мистецтва. Творці культової «Дикої малини в білому шоколаді з матчею та юзу», горіхового драже та колекційних корпусних цукерок.",
+    "description": "Відома київська кондитерська HONEY: авторські мусові й святкові торти, еклери, тістечка та сезонні колекції. Торти в наявності та під замовлення стартують від 1 250 грн, преміальні 1–2 кг позиції — від 2 200 грн. Працюють кав’ярні в Києві та пряма доставка з офіційного сайту.",
     "websiteUrl": "https://honeykyiv.com",
     "instagramHandle": "@honey_cafe",
     "instagramUrl": "https://www.instagram.com/honey_cafe/",
@@ -803,7 +823,7 @@ export const MAKERS: CraftMaker[] = [
       "100% натуральні ягоди та фрукти",
       "Без цукру / Еритритол"
     ],
-    "description": "Дніпровська крафтова майстерня натурального зефіру та пастили: понад 20 смаків ягідного зефіру, зефір без цукру для дітей та подарункові набори пастили.",
+    "description": "Дніпровська майстерня ZefirOly створює зефірні букети, капелюшні коробки та набори натурального ягідного зефіру ручної роботи на агар-агарі. Композиції формують під конкретну дату та бюджет — для подарунків на день народження, 8 Березня чи День матері. Доступний самовивіз у Дніпрі та доставка по Україні.",
     "websiteUrl": "https://zefiroly.com",
     "phone": "+38 (050) 400-05-47",
     "address": "м. Дніпро",
@@ -1019,6 +1039,7 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "plytky-shokoladu",
     "isBeanToBar": true,
     "isVerified": true,
+    "priceMin": 220,
     "rating": 4.96,
     "reviewsCount": 184,
     "cacaoOrigin": [
@@ -1093,6 +1114,7 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "korpusni-ta-rozmalovani-tsukerky",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 520,
     "rating": 4.96,
     "reviewsCount": 276,
     "cacaoOrigin": [
@@ -1177,7 +1199,7 @@ export const MAKERS: CraftMaker[] = [
       "Франція",
       "Бельгія"
     ],
-    "description": "Кондитерський дім шоколатьє Валентина Штефаньо в Ужгороді. Візитівка Закарпаття з авторськими горіхово-шоколадними рецептурами.",
+    "description": "Кондитерський дім шоколатьє Валентина та Валентини Штефаньо в Ужгороді — одна з найвідоміших візитівок Закарпаття. В асортименті авторські цукерки, шоколад ручної роботи, фірмові торти («Ужгород» та інші) і десерти. Замовлення та умови доставки по Україні перевіряйте на офіційних ресурсах кондитерського дому.",
     "websiteUrl": "https://www.instagram.com/shtefanyo_valentin/",
     "instagramHandle": "@shtefanyo_valentin",
     "instagramUrl": "https://www.instagram.com/shtefanyo_valentin/",
@@ -1209,6 +1231,7 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "bez-tsukru-ta-vegan",
     "isBeanToBar": true,
     "isVerified": true,
+    "priceMin": 185,
     "rating": 4.96,
     "reviewsCount": 175,
     "cacaoOrigin": [
@@ -1286,12 +1309,13 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "malyna-ta-polunytsia-v-shokoladi",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 850,
     "rating": 4.96,
     "reviewsCount": 320,
     "cacaoOrigin": [
       "Бельгія (Callebaut Milk, White, Ruby)"
     ],
-    "description": "Київська майстерня свіжої полуниці в бельгійському шоколаді ручної роботи, ягідних букетів та подарункових наборів.",
+    "description": "Київська майстерня Chocobox спеціалізується на свіжій полуниці в бельгійському шоколаді ручної роботи, ягідних букетах і романтичних подарункових боксах. На вітрині CrafoHab великий бокс полуниці (460 г) коштує 850 грн. Доставка здійснюється по Києву в день виготовлення або через самовивіз.",
     "websiteUrl": "https://chocobox.com.ua",
     "phone": "+38 (099) 074-33-90",
     "address": "м. Київ, вул. Приозерна, 8-А (м. Оболонь)",
@@ -1359,6 +1383,7 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "horikhy-ta-sukhofrukty-v-shokoladi",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 380,
     "rating": 4.96,
     "reviewsCount": 340,
     "cacaoOrigin": [
@@ -1440,7 +1465,7 @@ export const MAKERS: CraftMaker[] = [
       "Фруктово-ягідне пюре",
       "Агар-агар"
     ],
-    "description": "Авторська майстерня зефірних квітів та подарункових композицій з доставкою Новою Поштою по всій Україні.",
+    "description": "Авторська майстерня ARTZEFIR створює зефірні квіти (півонії, троянди, тюльпани) та подарункові композиції ручної роботи з натурального ягідного зефіру. Букети й коробки пакують у захисну слюду для збереження ніжної текстури та відправляють Новою Поштою по Україні. Точні ціни й дати уточнюйте в майстра.",
     "websiteUrl": "https://artzefir.com",
     "phone": "+38 (066) 168-60-47 (Viber / Telegram)",
     "address": "м. Кропивницький (відправка по всій Україні)",
@@ -1575,13 +1600,14 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "plytky-shokoladu",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 219,
     "rating": 4.95,
     "reviewsCount": 890,
     "cacaoOrigin": [
       "Бельгійський кувертюр Callebaut",
       "Колумбія"
     ],
-    "description": "Провідний український виробник авторського шоколаду, цукерок ручної роботи, солоної карамелі та корпоративних подарункових боксів.",
+    "description": "Один із найвідоміших українських брендів крафтового шоколаду: авторські плитки з солоною карамеллю, пеканом і ягодами, корпусні цукерки, пасти, драже та святкові подарункові набори. Плитки стартують від ~219 грн, є великі корпоративні та сезонні бокси. Швидке замовлення онлайн із доставкою по всій Україні.",
     "websiteUrl": "https://spellchocolate.com/our-productions/plitki-shokoladu/",
     "categoryUrls": {
       "plytky-shokoladu": "https://spellchocolate.com/our-productions/plitki-shokoladu/",
@@ -1735,7 +1761,7 @@ export const MAKERS: CraftMaker[] = [
       "Італія",
       "Бельгія"
     ],
-    "description": "Лінійка цукерок ручної роботи Una Luna та сухофруктів у шоколаді від мануфактури «Пригощайся» у Гощі.",
+    "description": "Лінійка цукерок ручної роботи Una Luna та сухофруктів у шоколаді від української мануфактури «Пригощайся». Поєднує горіхи, ягоди, фруктові начинки й шоколад у подарункових коробках та вагових форматах. Актуальний каталог, ціни й умови доставки по Україні доступні напряму на сайті виробника.",
     "websiteUrl": "https://gzpt.com.ua",
     "instagramHandle": "@prygoshchaysya",
     "instagramUrl": "https://www.instagram.com/prygoshchaysya/",
@@ -1807,6 +1833,7 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "bez-tsukru-ta-vegan",
     "isBeanToBar": true,
     "isVerified": true,
+    "priceMin": 195,
     "rating": 4.95,
     "reviewsCount": 148,
     "cacaoOrigin": [
@@ -1850,7 +1877,7 @@ export const MAKERS: CraftMaker[] = [
     "cacaoOrigin": [
       "Бельгія (Callebaut)"
     ],
-    "description": "Студія подарункових боксів свіжої полуниці в шоколаді з сублімованою малиною, фісташкою та кокосом.",
+    "description": "Студія FRUTADO створює подарункові бокси зі свіжої полуниці в шоколаді, доповнені сублімованою малиною, фісташкою, мигдалем та іншими натуральними топінгами. Ягоди покривають шоколадом перед видачею, щоб зберегти свіжість — зручно для побачень, 14 лютого й днів народження. Умови доставки та ціни уточнюйте у студії.",
     "websiteUrl": "https://frutado.com.ua",
     "phone": "+38 (096) 26-11-770, +38 (066) 51-99-911",
     "address": "м. Київ",
@@ -1879,6 +1906,7 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "malyna-ta-polunytsia-v-shokoladi",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 360,
     "rating": 4.95,
     "reviewsCount": 230,
     "cacaoOrigin": [
@@ -1920,7 +1948,7 @@ export const MAKERS: CraftMaker[] = [
       "Італія",
       "Європа"
     ],
-    "description": "Закарпатське крафтове виробництво цукерок із екологічно чистого чорносливу з волоським горіхом у шоколаді.",
+    "description": "Закарпатське крафтове виробництво Golden Fruit готує цукерки з добірного чорносливу з волоським горіхом, кураги та інших сухофруктів у шоколаді. Класичні поєднання без зайвої хімії зручно брати додому, у дорогу або як сувенірний набір. Доставка здійснюється Новою Поштою по Україні; ціни уточнюйте у виробника.",
     "websiteUrl": "https://goldenfruit.ub.ua",
     "phone": "+38 (068) 974-92-94, +38 (050) 679-88-58",
     "address": "Закарпатська обл., Тячівський р-н, смт Буштино, вул. Торгова, 3",
@@ -2365,7 +2393,7 @@ export const MAKERS: CraftMaker[] = [
       "Колумбія",
       "Перу"
     ],
-    "description": "Полтавська майстерня натурального авторського шоколаду та цукерок без використання білого цукру та лактози.",
+    "description": "Полтавська майстерня Afrodiziak Chocolate створює натуральний авторський шоколад і цукерки без білого рафінованого цукру. Продукція орієнтована на поціновувачів чистого складу та корисних солодощів — підходить для подарунків і щоденного раціону. Актуальні підсолоджувачі, вагу плиток і ціни уточнюйте напряму в майстерні.",
     "websiteUrl": "https://afrodiziak-chocolate.com.ua",
     "instagramHandle": "@afrodiziak.chocolate",
     "instagramUrl": "https://www.instagram.com/afrodiziak.chocolate/",
@@ -2438,7 +2466,7 @@ export const MAKERS: CraftMaker[] = [
     "cacaoOrigin": [
       "Європа"
     ],
-    "description": "Український виробник натуральних фруктово-горіхових цукерок у шоколаді без консервантів.",
+    "description": "Український виробник ТМ «ASAL» виготовляє натуральні фруктово-горіхові цукерки в шоколаді без консервантів і штучних добавок. Асортимент підходить для щоденного перекусу до кави, дитячих солодощів та подарункових асорті. Актуальні фасування, прайс і умови доставки по Україні уточнюйте напряму у виробника.",
     "websiteUrl": "https://asal.com.ua",
     "phone": "+38 (095) 635-96-73 (роздріб), +38 (093) 225-79-90 (опт)",
     "address": "Україна (відправка зі складу виробника)",
@@ -2472,7 +2500,7 @@ export const MAKERS: CraftMaker[] = [
     "cacaoOrigin": [
       "Бельгія"
     ],
-    "description": "Харківська майстерня крафтового шоколаду та подарункових наборів ручної роботи на Олексіївці.",
+    "description": "Харківська майстерня KHorek Chocolate (район Олексіївки) робить крафтовий шоколад, плитки та подарункові набори ручної роботи під замовлення. Зручний варіант для подарунків близьким і колегам у Харкові (самовивіз або доставка по місту), а також із відправкою Новою Поштою. Наявність і ціни уточнюйте в майстра.",
     "websiteUrl": "https://khorekchocolate.com.ua",
     "phone": "+38 (050) 927-14-07",
     "address": "м. Харків, вул. Ахсарова, 1В",
@@ -2539,6 +2567,7 @@ export const MAKERS: CraftMaker[] = [
     "mainCategory": "korpusni-ta-rozmalovani-tsukerky",
     "isBeanToBar": false,
     "isVerified": true,
+    "priceMin": 50,
     "rating": 4.92,
     "reviewsCount": 1450,
     "cacaoOrigin": [
@@ -2546,7 +2575,7 @@ export const MAKERS: CraftMaker[] = [
       "Гана",
       "Еквадор"
     ],
-    "description": "Найбільша мережа шоколаду ручної роботи в Україні. Понад 60 видів цукерок з марципаном, праліне та горіхами.",
+    "description": "Найбільша українська мережа шоколаду ручної роботи з корінням у Львові: понад 60 видів цукерок із марципаном, праліне й трюфелем, шоколадні фігурки, плитки та майстер-класи. Цукерки поштучно стартують від 50 грн, невеликі фігурки — від 130 грн. Працюють кав’ярні-крамниці по країні та інтернет-магазин.",
     "websiteUrl": "https://www.chocolate.lviv.ua",
     "instagramHandle": "@lvivhandmadechocolate",
     "instagramUrl": "https://www.instagram.com/lvivhandmadechocolate/",
@@ -2622,7 +2651,7 @@ export const MAKERS: CraftMaker[] = [
     "cacaoOrigin": [
       "Європа"
     ],
-    "description": "Дніпровська кондитерська мануфактура, що виготовляє натуральні цукерки з сухофруктів і горіхів у шоколаді.",
+    "description": "Дніпровська кондитерська мануфактура ТМ «Amelia» виготовляє натуральні цукерки із сухофруктів і горіхів у шоколаді (чорнослив, курага, фініки, горіхове асорті). Продукція добре підходить як для роздрібних подарункових наборів, так і для корпоративних замовлень. Актуальний прайс і доставку по Україні уточнюйте напряму.",
     "websiteUrl": "https://ameliasweet.com.ua",
     "phone": "Замовлення через сайт ameliasweet.com.ua",
     "email": "info@ameliasweet.com.ua",
@@ -4182,7 +4211,7 @@ export const MAKERS: CraftMaker[] = [
       "Європа",
       "Україна"
     ],
-    "description": "Харківський виробник шоколадної продукції, цукерок із натуральних сухофруктів і горіхів у шоколаді.",
+    "description": "Харківський виробник ТМ «Шоколадно» спеціалізується на шоколадній продукції та цукерках із натуральних сухофруктів і цільних горіхів у шоколаді. Формати зручні як для домашнього чаювання, так і для великих подарункових коробок. Свіжі ціни та оптові умови можна уточнити напряму через контакти в профілі.",
     "websiteUrl": "https://shokoladno.com.ua",
     "phone": "+38 (097) 20-80-500, +38 (050) 98-108-98",
     "email": "tm.shokoladno@gmail.com",
@@ -4474,7 +4503,7 @@ export const MAKERS: CraftMaker[] = [
       "Гана",
       "Бельгія"
     ],
-    "description": "Улюблена майстерня шоколаду мешканців Франківська. Ручне виготовлення цукерок, драже та авторських шоколадних плит.",
+    "description": "Локальна майстерня-крамниця «Львівська майстерня шоколаду» в Івано-Франківську: цукерки ручної роботи, праліне, трюфелі, драже, фігурки та авторські шоколадні плитки. Можна обрати готовий подарунковий набір на місці або замовити онлайн із доставкою по місту й Україні. Ціни й наявність уточнюйте в закладі.",
     "websiteUrl": "https://chocolate.lviv.ua",
     "phone": "+38 (098) 608-57-09, (0342) 72-44-40",
     "address": "м. Івано-Франківськ, вул. Л. Бачинського, 2",
