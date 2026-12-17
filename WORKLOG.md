@@ -9,6 +9,33 @@
 
 ## Changelog
 
+## 2026-12-17 — Full UI Redesign, P0–P3 UX/i18n Audit, Technical SEO/GEO & Content Sprints 1–3
+- **What changed:**
+  - **UI Redesign & P0–P3 (`1b8ded4`):**
+    - Applied the *Champagne, Deep Belgian Cocoa & Warm Gold* editorial design system across the homepage and all 37 route templates (`tailwind.config.mjs`, `src/app/globals.css`, Playfair Display italic + Inter, crisp 1px borders, removed legacy peach gradients/glows).
+    - Compressed homepage first screen (desktop & mobile horizontal `84×84` cards), added 7 circular Occasion Stories, interactive 4-tab product showcase, balanced Editorial Choice trio, and honest CTA split (`Профіль та ціни →` / `На сайт ↗`).
+    - **P0 (Chrome & UK/RU Parity):** Created unified `SubpageHeader.tsx`, `SubpageHeaderTools.tsx` (lazy Search + Favorites badge), and `SubpageFooter.tsx` across all standalone pages; added missing `/ru/for-makers`, `/ru/privacy`, and localized all 19 `/ru/katalog/[slug]` routes (`src/data/katalogRu.ts`); fixed hardcoded UK links dropping `/ru`.
+    - **P1 (UX & Bounce Rate):** Compressed category first screen so maker cards start above the fold (`y = 328 px`), added pagination (`9` + load more on sections, `24` + load more on `/maysternya`), 0-results Nova Poshta fallback, sticky mobile CTA bar on maker profiles, and launched `/tovary` + `/ru/tovary` (`ProductsCatalogClient.tsx`) sorted by price/100g.
+    - **P2 (Data & Media):** Added 6 bespoke catalog photos in `public/images/catalog/`, removed all `crafo-collage` references, deduplicated 146 maker & product photos (`9/9` unique in top-9 per section), fixed phone truncation (`"(Viber"`), and added honest `Прайс на сайті / Прайс на сайте` pill for makers without `priceMin`.
+    - **P3 (Analytics & Bundle):** Verified lazy loading of `ChocoModalsAndDrawers` / `CommandPaletteModal` (`159 kB` First Load JS) and enabled the missing `generate_lead` Key Event in GA4 (`G-75E2P26L20`) alongside the 5 active `maker_*_click` events.
+  - **Technical SEO, i18n & AI Search (`6e86bd0`):**
+    - Split root layout into Next.js route groups `src/app/(uk)/` and `src/app/(ru)/` sharing `RootDocument.tsx` so all 319 `/ru/*` pages emit `<html lang="ru">`, Russian skip-link, and `inLanguage: 'ru-UA'` while keeping full SSG; added `src/app/(uk)/not-found.tsx`.
+    - Replaced monolithic `src/app/sitemap.ts` with a 2026-standard Sitemap Index (`/sitemap.xml` → 5 content-type child sitemaps under `/sitemaps/{pages,catalog,geo,makers,blog}.xml`, `src/lib/sitemapData.ts`) with reciprocal `xhtml:link hreflang` pairs and without ignored `<priority>` / `<changefreq>`.
+    - Fixed reciprocal `hreflang` on `/for-makers` & `/privacy`, removed double `| CrafoHab` `<title>` on `/tovary`, injected `DEFAULT_OG_IMAGE` across all 22 routes missing `og:image`, and removed obsolete `<meta name="keywords">`.
+    - Upgraded `src/utils/seoSchema.ts`: removed maker domain `crafo.com.ua` from aggregator `Organization.sameAs`, switched logo to `/icon`, added `knowsAbout`, fixed `/ru/` links in `ItemList`, replaced synthetic `highPrice` with honest `Offer`, omitted fallback `AggregateRating` when `reviewsCount` is absent, cleaned `telephone` strings, added `Product` + `UnitPriceSpecification` (price/100g) schema to `/tovary` & `/ru/tovary`, and added `BreadcrumbList` to `/ru/for-makers`.
+    - Updated `/llms.txt`, created `/llms-full.txt` (full Markdown tables for all 164 makers & 21 products), and updated `robots.ts` (disallowed `?fav=`, `?sort=`, `/ru/for-makers?*`; explicitly listed AI crawlers).
+  - **Content SEO Sprints 1–3 (this push):**
+    - **Sprint 1 (E-E-A-T & Hygiene):** Created `/pro-nas` & `/ru/pro-nas` (`AboutPageView.tsx` with 4 verification criteria & live stats) and `EditorialTeamBox.tsx` («Команда редакції / редакции CrafoHab»); removed all raw `crafo.com.ua` self-promo mentions from `blogData.ts` (16 → 0) & `cityCategorySeo.ts` (4 → 0); fixed 4 missing `hrefRu` in `blogData.ts`; added `noindex, follow` and excluded 8 empty 0-local-maker geo pages (`shokoladni-kvity` in Dnipro/Lviv/Poltava/Vinnytsia) from `sitemaps/geo.xml`; shortened `MakerProfileView.tsx` `title`/`description` to `≤ 60/155` chars; extended `BlogArticle` with `tldr`, `table`, `checklist`, `updatedAt`, and honest `estimateReadTimeMinutes`.
+    - **Sprint 2 (Blog Depth):** Rewrote and expanded all **9/9** blog articles (UK + RU, ~520–1,014 words per language) with Answer-First TL;DR, comparison tables, checklists, 5 FAQs each, verified database stats, and `updatedAt: '2026-12-17'`.
+    - **Sprint 3 (Seasonal & Niche Landings):** Added 5 bilingual pages (10 new SSG routes): `/podarunky/na-14-liutoho`, `/podarunky/na-den-materi`, `/podarunky/na-velykden`, `/katalog/makarons`, `/katalog/chizkeiky` (with RU translations in `src/data/katalogRu.ts`).
+    - Added workspace rule `.agents/rules/worklog.md` requiring all future changes to be logged in `WORKLOG.md` and enforcing push/guardrail boundaries.
+- **Verification:**
+  - `tsc --noEmit`: Exited `0`.
+  - `next build`: Exited `0`, **669/669** static pages generated (`/api/lead` untouched).
+  - Automated audit across all built HTML & XML files: `0` `html lang` mismatches, `0` missing `og:image`, `0` double `| CrafoHab` titles, `0` missing `hreflang`, `0` invalid JSON-LD, `9/9` blog articles with TL;DR + table + editorial box, `sitemaps/catalog.xml` = 72 URLs, `sitemaps/geo.xml` = 176 URLs, `sitemaps/pages.xml` = 46 URLs, `sitemaps/blog.xml` = 18 URLs (`2026-12-17`).
+- **GitHub & Deploy:**
+  - Target branch: `main` (`https://www.crafohab.com.ua`).
+
 ## 2026-12-15 — SEO Crawl Budget Fix: Block Parameterized /for-makers?* Duplicates
 - **What changed:**
   - `src/app/robots.ts`: Added `'/for-makers?*'` to both `disallow` rule lists (`*` and AI search bots) so Googlebot stops crawling parameterized owner-update URLs while keeping `/for-makers` itself open for indexing.
