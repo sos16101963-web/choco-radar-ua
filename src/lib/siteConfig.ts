@@ -5,7 +5,7 @@ export const SITE_URL = (
 export const SITE_NAME = 'CrafoHab';
 export const SITE_DOMAIN_LABEL = 'crafohab.com.ua';
 export const SITE_EMAIL = 'crafohab@ukr.net';
-export const SITE_LAST_UPDATED = '2026-12-14';
+export const SITE_LAST_UPDATED = '2026-12-17';
 export const INDEXNOW_KEY = 'c7f4a9e2b1d84f6a9c3e5b7d2a8f1e4c';
 export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_ID || 'G-75E2P26L20';
 
@@ -47,6 +47,59 @@ export function extractPhoneDigits(phone?: string | null): string | null {
   if (rawDigits.startsWith('380')) return rawDigits;
   if (rawDigits.startsWith('0')) return `38${rawDigits}`;
   return rawDigits;
+}
+
+export const DEFAULT_OG_IMAGE = {
+  url: `${SITE_URL}/opengraph-image`,
+  width: 1200,
+  height: 630,
+  alt: 'CrafoHab — Крафтовий шоколад, торти та зефір України',
+} as const;
+
+export function truncateSeo(text: string, maxLen: number): string {
+  const clean = text.replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const slice = clean.slice(0, maxLen - 1);
+  const lastSpace = slice.lastIndexOf(' ');
+  const cut = lastSpace > Math.floor(maxLen * 0.65) ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[,:;—–\-.\s]+$/, '')}…`;
+}
+
+export function buildSocialMetadata(opts: {
+  title: string;
+  description: string;
+  url: string;
+  lang?: 'uk' | 'ru';
+  image?: string | { url: string; width?: number; height?: number; alt?: string };
+  type?: 'website' | 'article';
+}) {
+  const isRu = opts.lang === 'ru';
+  const imgObj =
+    typeof opts.image === 'string'
+      ? { url: toAbsoluteUrl(opts.image), alt: opts.title }
+      : opts.image || {
+          ...DEFAULT_OG_IMAGE,
+          alt: isRu
+            ? 'CrafoHab — Крафтовый шоколад, торты и зефир Украины'
+            : DEFAULT_OG_IMAGE.alt,
+        };
+  return {
+    openGraph: {
+      title: opts.title,
+      description: opts.description,
+      url: opts.url,
+      siteName: SITE_NAME,
+      locale: isRu ? 'ru_UA' : 'uk_UA',
+      type: opts.type || 'website',
+      images: [imgObj],
+    },
+    twitter: {
+      card: 'summary_large_image' as const,
+      title: opts.title,
+      description: opts.description,
+      images: [imgObj.url],
+    },
+  };
 }
 
 export function toAbsoluteUrl(pathOrUrl?: string | null): string {

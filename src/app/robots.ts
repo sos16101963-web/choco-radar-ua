@@ -2,13 +2,28 @@ import { MetadataRoute } from 'next';
 import { SITE_URL } from '@/lib/siteConfig';
 
 export default function robots(): MetadataRoute.Robots {
-  const aiSearchBots = [
+  const disallowed = [
+    '/api/',
+    '/partner/',
+    '/for-makers?*',
+    '/ru/for-makers?*',
+    '/*?q=',
+    '/*?city=',
+    '/*?fav=',
+    '/*?sort=',
+  ];
+
+  const aiBots = [
     'OAI-SearchBot',
     'ChatGPT-User',
+    'GPTBot',
     'PerplexityBot',
+    'Perplexity-User',
     'Claude-SearchBot',
+    'Claude-User',
     'ClaudeBot',
     'Google-Extended',
+    'Applebot-Extended',
   ];
 
   return {
@@ -16,15 +31,14 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        disallow: ['/api/', '/partner/', '/for-makers?*', '/*?q=', '/*?city='],
+        disallow: disallowed,
       },
-      ...aiSearchBots.map((bot) => ({
+      ...aiBots.map((bot) => ({
         userAgent: bot,
         allow: '/',
-        disallow: ['/api/', '/partner/', '/for-makers?*', '/*?q=', '/*?city='],
+        disallow: disallowed,
       })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,
-    host: SITE_URL,
   };
 }

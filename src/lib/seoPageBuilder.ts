@@ -18,7 +18,7 @@ import {
 import type { MacroSectionId } from '@/data/sectionVariants';
 import { CAKE_VARIANTS, CHOCOLATE_VARIANTS, ZEFIR_VARIANTS } from '@/data/sectionVariants';
 import type { PageSeoOverride } from '@/components/ChocoRadarApp';
-import { buildHreflangAlternates, SITE_NAME, SITE_URL } from '@/lib/siteConfig';
+import { buildHreflangAlternates, SITE_NAME, SITE_URL, DEFAULT_OG_IMAGE, truncateSeo } from '@/lib/siteConfig';
 import {
   generateBreadcrumbSchema,
   generateCityCategoryItemListSchema,
@@ -86,7 +86,9 @@ export function buildGeoSectionMetadata(
       title,
       description,
       alternates: { canonical, languages: buildHreflangAlternates(ukPath) },
-      openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale, type: 'website' },
+      openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale, type: 'website',
+      images: [DEFAULT_OG_IMAGE],
+    },
     };
   }
 
@@ -98,7 +100,9 @@ export function buildGeoSectionMetadata(
       title,
       description,
       alternates: { canonical, languages: buildHreflangAlternates(ukPath) },
-      openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale, type: 'website' },
+      openGraph: { title, description, url: canonical, siteName: SITE_NAME, locale, type: 'website',
+      images: [DEFAULT_OG_IMAGE],
+    },
     };
   }
 
@@ -391,8 +395,8 @@ export function buildGiftLandingMetadata(slug: string, lang: 'uk' | 'ru'): Metad
   const description = lang === 'ru' ? gift.metaDescRu : gift.metaDescUk;
 
   return {
-    title,
-    description,
+    title: truncateSeo(title, 54),
+    description: truncateSeo(description, 155),
     alternates: { canonical, languages: buildHreflangAlternates(ukPath) },
     openGraph: {
       title,
@@ -401,6 +405,7 @@ export function buildGiftLandingMetadata(slug: string, lang: 'uk' | 'ru'): Metad
       siteName: SITE_NAME,
       locale: lang === 'ru' ? 'ru_UA' : 'uk_UA',
       type: 'website',
+      images: [DEFAULT_OG_IMAGE],
     },
   };
 }
@@ -503,8 +508,8 @@ export function buildKatalogMetadata(slug: string, lang: 'uk' | 'ru' = 'uk'): Me
     const title = lang === 'ru' && ru ? ru.seoH1Ru : cat.seoH1;
     const description = lang === 'ru' && ru ? ru.seoDescriptionRu : cat.seoDescription;
     return {
-      title,
-      description,
+      title: truncateSeo(title, 54),
+      description: truncateSeo(description, 155),
       alternates: { canonical: url, languages },
       openGraph: {
         title,
@@ -513,6 +518,13 @@ export function buildKatalogMetadata(slug: string, lang: 'uk' | 'ru' = 'uk'): Me
         siteName: SITE_NAME,
         locale: lang === 'ru' ? 'ru_UA' : 'uk_UA',
         type: 'website',
+        images: [DEFAULT_OG_IMAGE],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: truncateSeo(title, 60),
+        description: truncateSeo(description, 155),
+        images: [DEFAULT_OG_IMAGE.url],
       },
     };
   }
@@ -523,8 +535,8 @@ export function buildKatalogMetadata(slug: string, lang: 'uk' | 'ru' = 'uk'): Me
     const title = lang === 'ru' && ru ? ru.titleRu : trend.titleUk;
     const description = lang === 'ru' && ru ? ru.metaDescRu : trend.metaDescUk;
     return {
-      title,
-      description,
+      title: truncateSeo(title, 54),
+      description: truncateSeo(description, 155),
       alternates: { canonical: url, languages },
       openGraph: {
         title,
@@ -533,6 +545,13 @@ export function buildKatalogMetadata(slug: string, lang: 'uk' | 'ru' = 'uk'): Me
         siteName: SITE_NAME,
         locale: lang === 'ru' ? 'ru_UA' : 'uk_UA',
         type: 'website',
+        images: [DEFAULT_OG_IMAGE],
+      },
+      twitter: {
+        card: 'summary_large_image',
+        title: truncateSeo(title, 60),
+        description: truncateSeo(description, 155),
+        images: [DEFAULT_OG_IMAGE.url],
       },
     };
   }

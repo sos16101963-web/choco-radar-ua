@@ -17,14 +17,7 @@ import { DISCOVERED_CATEGORY_URLS } from '@/data/categoryLinks';
 import { MAKERS_RU } from '@/data/makersRu';
 import { PROFILE_PHRASES_RU } from '@/data/profileExtrasRu';
 import { localizeText } from '@/lib/homePreviewData';
-import {
-  buildHreflangAlternates,
-  extractPhoneDigits,
-  SITE_EMAIL,
-  SITE_NAME,
-  SITE_URL,
-  toAbsoluteUrl,
-} from '@/lib/siteConfig';
+import { buildHreflangAlternates, extractPhoneDigits, SITE_EMAIL, SITE_NAME, SITE_URL, toAbsoluteUrl, truncateSeo } from '@/lib/siteConfig';
 import { generateMakerProfileSchema } from '@/utils/seoSchema';
 import OptimizedImage from '@/components/OptimizedImage';
 import MakerProfileActions from '@/components/MakerProfileActions';
@@ -292,7 +285,7 @@ export default function MakerProfileView({
 
   const jsonLd = generateMakerProfileSchema(maker, localizedMakerProducts, cityHub, makerFaq, lang, {
     name: dispName,
-    description: dispDesc,
+    description: truncateSeo(dispDesc, 155),
     city: dispCity,
     address: dispAddr,
   });

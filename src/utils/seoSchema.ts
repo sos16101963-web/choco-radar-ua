@@ -4,10 +4,19 @@ import { SITE_EMAIL, SITE_NAME, SITE_URL, toAbsoluteUrl } from '@/lib/siteConfig
 
 function getValidPhone(phone?: string): string | undefined {
   if (!phone || phone.startsWith('Замовлення')) return undefined;
-  return phone;
+  const cleaned = phone
+    .replace(/\s*\([^0-9)]*\)\s*/g, ' ')
+    .split(',')[0]
+    .replace(/\s*\([^)]*$/, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  const digits = cleaned.replace(/[^\d]/g, '');
+  if (digits.length < 9) return undefined;
+  return cleaned;
 }
 
-export function generateGlobalEntityGraph() {
+export function generateGlobalEntityGraph(lang: 'uk' | 'ru' = 'uk') {
+  const isRu = lang === 'ru';
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -15,20 +24,28 @@ export function generateGlobalEntityGraph() {
         '@type': 'Organization',
         '@id': `${SITE_URL}/#organization`,
         name: SITE_NAME,
-        alternateName: 'CrafoHab Україна',
+        alternateName: isRu ? 'CrafoHab Украина' : 'CrafoHab Україна',
         url: SITE_URL,
         email: SITE_EMAIL,
         logo: {
           '@type': 'ImageObject',
-          url: `${SITE_URL}/images/catalog/crafo-single-photo.jpg`,
+          url: `${SITE_URL}/icon`,
         },
-        description:
-          'Каталог перевірених українських майстерень крафтового шоколаду, авторських тортів і зефіру ручної роботи.',
+        description: isRu
+          ? 'Каталог проверенных украинских мастерских крафтового шоколада, авторских тортов и зефира ручной работы с честным сравнением цены за 100 г и 0% комиссии.'
+          : 'Каталог перевірених українських майстерень крафтового шоколаду, авторських тортів і зефіру ручної роботи з чесним порівнянням ціни за 100 г та 0% комісії.',
+        knowsAbout: [
+          'Craft chocolate Ukraine',
+          'Bean-to-bar chocolate',
+          'Custom cakes and bento cakes',
+          'Handmade zefir bouquets',
+          'Belgian chocolate Callebaut',
+          'Dubai pistachio kataifi chocolate',
+        ],
         areaServed: {
           '@type': 'Country',
           name: 'Ukraine',
         },
-        sameAs: ['https://crafo.com.ua', 'https://instagram.com/crafo.choco'],
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: '+380954002027',
@@ -41,12 +58,14 @@ export function generateGlobalEntityGraph() {
       {
         '@type': 'WebSite',
         '@id': `${SITE_URL}/#website`,
-        url: SITE_URL,
-        name: 'CrafoHab — Каталог крафтового шоколаду, зефіру та тортів України',
+        url: isRu ? `${SITE_URL}/ru` : SITE_URL,
+        name: isRu
+          ? 'CrafoHab — Каталог крафтового шоколада, зефира и тортов Украины'
+          : 'CrafoHab — Каталог крафтового шоколаду, зефіру та тортів України',
         publisher: {
           '@id': `${SITE_URL}/#organization`,
         },
-        inLanguage: 'uk-UA',
+        inLanguage: isRu ? 'ru-UA' : 'uk-UA',
       },
     ],
   };
@@ -60,10 +79,9 @@ export function generateOrganizationSchema() {
     name: SITE_NAME,
     url: SITE_URL,
     email: SITE_EMAIL,
-    logo: `${SITE_URL}/images/catalog/crafo-single-photo.jpg`,
+    logo: `${SITE_URL}/icon`,
     description:
       'Каталог перевірених українських майстерень крафтового шоколаду, авторських тортів і зефіру ручної роботи.',
-    sameAs: ['https://crafo.com.ua', 'https://instagram.com/crafo.choco'],
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+380954002027',
@@ -178,13 +196,17 @@ export function generateMakerProfileSchema(
       foundingDate: String(maker.foundedYear),
       areaServed: 'UA',
       priceRange: '₴₴',
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: maker.rating || 4.95,
-        reviewCount: maker.reviewsCount || 48,
-        bestRating: 5,
-        worstRating: 1,
-      },
+      ...(maker.rating && maker.reviewsCount && maker.reviewsCount > 0
+        ? {
+            aggregateRating: {
+              '@type': 'AggregateRating',
+              ratingValue: maker.rating,
+              reviewCount: maker.reviewsCount,
+              bestRating: 5,
+              worstRating: 1,
+            },
+          }
+        : {}),
     },
     {
       '@type': 'BreadcrumbList',
@@ -216,14 +238,22 @@ export function generateMakerProfileSchema(
             '@type': 'Brand',
             name: dispName,
           },
-          offers: {
-            '@type': 'AggregateOffer',
-            priceCurrency: 'UAH',
-            lowPrice: product.priceUah,
-            highPrice: Math.round(product.priceUah * (product.offersCount > 1 ? 1.35 : 1.15)),
-            offerCount: product.offersCount,
-            availability: 'https://schema.org/InStock',
-          },
+          offers:
+            product.offersCount > 1
+              ? {
+                  '@type': 'AggregateOffer',
+                  priceCurrency: 'UAH',
+                  lowPrice: product.priceUah,
+                  offerCount: product.offersCount,
+                  availability: 'https://schema.org/InStock',
+                }
+              : {
+                  '@type': 'Offer',
+                  priceCurrency: 'UAH',
+                  price: product.priceUah,
+                  availability: 'https://schema.org/InStock',
+                  url: profileUrl,
+                },
           aggregateRating: {
             '@type': 'AggregateRating',
             ratingValue: product.rating,
@@ -278,7 +308,7 @@ export function generateCityCategoryItemListSchema(
         item: {
           '@type': 'LocalBusiness',
           name: m.name,
-          url: `${SITE_URL}/maysternya/${m.slug}`,
+          url: `${SITE_URL}${lang === 'ru' ? '/ru' : ''}/maysternya/${m.slug}`,
           image: toAbsoluteUrl(m.imageUrl),
           ...(validPhone ? { telephone: validPhone } : {}),
           address: {
@@ -286,13 +316,17 @@ export function generateCityCategoryItemListSchema(
             addressLocality: m.city,
             addressCountry: 'UA',
           },
-          aggregateRating: {
-            '@type': 'AggregateRating',
-            ratingValue: m.rating || 4.9,
-            reviewCount: m.reviewsCount || 35,
-            bestRating: 5,
-            worstRating: 1,
-          },
+      ...(m.rating && m.reviewsCount && m.reviewsCount > 0
+            ? {
+                aggregateRating: {
+                  '@type': 'AggregateRating',
+                  ratingValue: m.rating,
+                  reviewCount: m.reviewsCount,
+                  bestRating: 5,
+                  worstRating: 1,
+                },
+              }
+            : {}),
         },
       };
     }),
@@ -403,5 +437,98 @@ export function generateBlogArticleSchema(
   return {
     '@context': 'https://schema.org',
     '@graph': graph,
+  };
+}
+
+export interface ProductSchemaItem {
+  id: string;
+  titleUk: string;
+  titleRu: string;
+  makerName: string;
+  makerSlug: string;
+  priceUah: number;
+  weightGrams: number;
+  pricePer100g: number;
+  imageUrl: string;
+}
+
+export function generateProductsCatalogSchema(
+  items: ProductSchemaItem[],
+  lang: 'uk' | 'ru' = 'uk'
+) {
+  const isRu = lang === 'ru';
+  const pageUrl = isRu ? `${SITE_URL}/ru/tovary` : `${SITE_URL}/tovary`;
+  const homeUrl = isRu ? `${SITE_URL}/ru` : SITE_URL;
+  const pageName = isRu
+    ? 'Все крафтовые товары с честной ценой за 100 г'
+    : 'Усі крафтові товари з чесною ціною за 100 г';
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}#webpage`,
+        url: pageUrl,
+        name: pageName,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        about: { '@id': `${SITE_URL}/#organization` },
+        inLanguage: isRu ? 'ru-UA' : 'uk-UA',
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          {
+            '@type': 'ListItem',
+            position: 1,
+            name: isRu ? 'Крафтовые сладости Украины' : 'Крафтові солодощі України',
+            item: homeUrl,
+          },
+          {
+            '@type': 'ListItem',
+            position: 2,
+            name: isRu ? 'Товары с ценой за 100 г' : 'Товари з ціною за 100 г',
+            item: pageUrl,
+          },
+        ],
+      },
+      {
+        '@type': 'ItemList',
+        name: pageName,
+        numberOfItems: items.length,
+        itemListElement: items.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          item: {
+            '@type': 'Product',
+            name: isRu ? item.titleRu : item.titleUk,
+            image: toAbsoluteUrl(item.imageUrl),
+            brand: { '@type': 'Brand', name: item.makerName },
+            weight: {
+              '@type': 'QuantitativeValue',
+              value: item.weightGrams,
+              unitCode: 'GRM',
+            },
+            offers: {
+              '@type': 'Offer',
+              priceCurrency: 'UAH',
+              price: item.priceUah,
+              availability: 'https://schema.org/InStock',
+              url: `${SITE_URL}${isRu ? '/ru' : ''}/maysternya/${item.makerSlug}`,
+              priceSpecification: {
+                '@type': 'UnitPriceSpecification',
+                price: item.pricePer100g,
+                priceCurrency: 'UAH',
+                referenceQuantity: {
+                  '@type': 'QuantitativeValue',
+                  value: 100,
+                  unitCode: 'GRM',
+                },
+              },
+            },
+          },
+        })),
+      },
+    ],
   };
 }
