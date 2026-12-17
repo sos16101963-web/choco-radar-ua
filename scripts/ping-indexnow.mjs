@@ -1,17 +1,40 @@
 const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.crafohab.com.ua').replace(/\/$/, '');
 const INDEXNOW_KEY = 'c7f4a9e2b1d84f6a9c3e5b7d2a8f1e4c';
 
+function extractLocs(xml) {
+  return Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g)).map((m) => m[1].trim());
+}
+
+async function fetchText(url) {
+  const res = await fetch(url);
+  if (!res.ok) {
+    throw new Error(`Failed to fetch ${url}: HTTP ${res.status}`);
+  }
+  return res.text();
+}
+
+async function collectSitemapUrls(sitemapUrl) {
+  const xml = await fetchText(sitemapUrl);
+  const locs = extractLocs(xml);
+
+  if (xml.includes('<sitemapindex')) {
+    const nested = [];
+    for (const childUrl of locs) {
+      console.log(`  Fetching child sitemap: ${childUrl}`);
+      const childUrls = await collectSitemapUrls(childUrl);
+      nested.push(...childUrls);
+    }
+    return nested;
+  }
+
+  return locs;
+}
+
 async function main() {
   const sitemapUrl = `${SITE_URL}/sitemap.xml`;
   console.log(`Fetching sitemap from ${sitemapUrl}...`);
 
-  const sitemapRes = await fetch(sitemapUrl);
-  if (!sitemapRes.ok) {
-    throw new Error(`Failed to fetch sitemap: HTTP ${sitemapRes.status}`);
-  }
-
-  const xml = await sitemapRes.text();
-  const urls = Array.from(xml.matchAll(/<loc>(.*?)<\/loc>/g)).map((m) => m[1].trim());
+  const urls = Array.from(new Set(await collectSitemapUrls(sitemapUrl)));
 
   if (urls.length === 0) {
     throw new Error('No <loc> URLs found in sitemap.xml');
@@ -25,7 +48,7 @@ async function main() {
     urlList: urls,
   };
 
-  console.log(`Submitting ${urls.length} URLs for host ${host} to IndexNow...`);
+  console.log(`Submitting ${urls.length} unique URLs for host ${host} to IndexNow...`);
 
   const res = await fetch('https://api.indexnow.org/IndexNow', {
     method: 'POST',

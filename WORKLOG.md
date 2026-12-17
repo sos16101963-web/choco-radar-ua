@@ -29,6 +29,7 @@
     - **Sprint 2 (Blog Depth):** Rewrote and expanded all **9/9** blog articles (UK + RU, ~520–1,014 words per language) with Answer-First TL;DR, comparison tables, checklists, 5 FAQs each, verified database stats, and `updatedAt: '2026-12-17'`.
     - **Sprint 3 (Seasonal & Niche Landings):** Added 5 bilingual pages (10 new SSG routes): `/podarunky/na-14-liutoho`, `/podarunky/na-den-materi`, `/podarunky/na-velykden`, `/katalog/makarons`, `/katalog/chizkeiky` (with RU translations in `src/data/katalogRu.ts`).
     - Added workspace rule `.agents/rules/worklog.md` requiring all future changes to be logged in `WORKLOG.md` and enforcing push/guardrail boundaries.
+    - Updated `scripts/ping-indexnow.mjs` to recursively parse `<sitemapindex>` and its 5 child sitemaps (otherwise it would have sent only the 5 `.xml` URLs instead of all 640 page URLs).
 - **Verification:**
   - `tsc --noEmit`: Exited `0`.
   - `next build`: Exited `0`, **669/669** static pages generated (`/api/lead` untouched).
