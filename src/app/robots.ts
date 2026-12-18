@@ -11,6 +11,7 @@ export default function robots(): MetadataRoute.Robots {
     '/*?city=',
     '/*?fav=',
     '/*?sort=',
+    '/*?no_ga=',
   ];
 
   const aiBots = [

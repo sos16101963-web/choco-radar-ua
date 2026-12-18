@@ -9,6 +9,17 @@
 
 ## Changelog
 
+## 2026-12-18 — Restrict GA4 to Production Domain & Add ?no_ga=1 Opt-Out
+- **What changed:**
+  - `src/components/GoogleAnalytics.tsx`: Added `isAllowedAnalyticsHost()` guard (loads GA4 `G-75E2P26L20` only when `NODE_ENV === 'production'` on `www.crafohab.com.ua` / `crafohab.com.ua`, excluding `localhost:3200` and `*.vercel.app`) and persistent `localStorage` opt-out (`crafohab_no_ga`) toggled via `?no_ga=1` / `?no_ga=0` for owner/team visits on production (even with dynamic IPs).
+  - `src/app/robots.ts`: Added `'/*?no_ga='` to `disallow`.
+- **Reason / Decision:**
+  - GA4 intraday audit on 2026-12-18 showed live `Organic Search` at 13.6–25% bounce rate and `AI Assistant` (`chatgpt.com`) driving 39% of 7-day traffic (78/200 sessions, 47 key events), while `Direct` (80% bounce, 2s) and `choco-radar-ua.vercel.app / referral` (90.9% bounce over 7 days) were inflated by local/preview testing.
+- **Verification:**
+  - `tsc --noEmit`: Exited `0` (`/api/lead` untouched).
+- **GitHub & Deploy:**
+  - Target branch: `main` (`https://www.crafohab.com.ua`).
+
 ## 2026-12-18 — Fix 7 Broken Maker Links, p-14 Product Relation & Section Variant 404s
 - **What changed:**
   - `src/data/chocolateData.ts`:
