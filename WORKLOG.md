@@ -9,6 +9,16 @@
 
 ## Changelog
 
+## 2026-12-19 — Connect /api/lead & /api/analytics to Directus Backend
+- **What changed:**
+  - `src/lib/directus.ts`: Added Directus REST client (`directusRequest`, `getAppSettings` with safe `BETA_FREE` fallback) using `DIRECTUS_URL` and `DIRECTUS_STATIC_TOKEN`.
+  - `src/app/api/analytics/route.ts`: Switched `POST` to persist events into Directus `/items/analytics_events` (accepts `event_type`, `eventType`, and legacy `type` from `src/utils/analytics.ts`).
+  - `src/app/api/lead/route.ts`: Switched `POST` to persist leads into Directus `/items/leads` using `app_settings` (`monetization_stage`, `b2c_lead_price`, `b2b_lead_price`, `max_unlocks_per_tender`), keeping honeypot `hp` protection, camelCase/snake_case field compatibility, and `GET` health check (`directusConfigured`).
+- **Verification:**
+  - `tsc --noEmit`: Exited `0`.
+- **GitHub & Deploy:**
+  - Local only (awaiting push command). Remember to set `DIRECTUS_URL` and `DIRECTUS_STATIC_TOKEN` in Vercel Environment Variables.
+
 ## 2026-12-18 — Restrict GA4 to Production Domain & Add ?no_ga=1 Opt-Out
 - **What changed:**
   - `src/components/GoogleAnalytics.tsx`: Added `isAllowedAnalyticsHost()` guard (loads GA4 `G-75E2P26L20` only when `NODE_ENV === 'production'` on `www.crafohab.com.ua` / `crafohab.com.ua`, excluding `localhost:3200` and `*.vercel.app`) and persistent `localStorage` opt-out (`crafohab_no_ga`) toggled via `?no_ga=1` / `?no_ga=0` for owner/team visits on production (even with dynamic IPs).
